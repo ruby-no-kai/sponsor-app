@@ -11,13 +11,15 @@ import type { EditingHistoryEntry } from "./editing_history_pb.ts";
 import { file_rubykaigi_sponsor_app_editing_history } from "./editing_history_pb.ts";
 import type { FallbackOption } from "./form_description_pb.ts";
 import { file_rubykaigi_sponsor_app_form_description } from "./form_description_pb.ts";
+import type { SponsorshipStaffNote } from "./sponsorship_staff_note_pb.ts";
+import { file_rubykaigi_sponsor_app_sponsorship_staff_note } from "./sponsorship_staff_note_pb.ts";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file rubykaigi/sponsor_app/admin_sponsorships.proto.
  */
 export const file_rubykaigi_sponsor_app_admin_sponsorships: GenFile = /*@__PURE__*/
-  fileDesc("Ci5ydWJ5a2FpZ2kvc3BvbnNvcl9hcHAvYWRtaW5fc3BvbnNvcnNoaXBzLnByb3RvEhVydWJ5a2FpZ2kuc3BvbnNvcl9hcHAiiQgKFUFkbWluU3BvbnNvcnNoaXBJbnB1dBIdCgdwbGFuX2lkGAEgASgDQge6SAQiAiAASACIAQESFAoEbmFtZRgCIAEoCUIGukgDyAEBEhMKA3VybBgDIAEoCUIGukgDyAEBEhcKB3Byb2ZpbGUYBCABKAlCBrpIA8gBARIXCg9ib290aF9yZXF1ZXN0ZWQYBSABKAgSFgoOYm9vdGhfYXNzaWduZWQYBiABKAgSIAoPZmFsbGJhY2tfb3B0aW9uGAcgASgJQge6SARyAhhkEhUKDWN1c3RvbWl6YXRpb24YCCABKAgSHwoSY3VzdG9taXphdGlvbl9uYW1lGAkgASgJSAGIAQESEQoJc3VzcGVuZGVkGAogASgIEhAKCGFjY2VwdGVkGAsgASgIEjQKHm51bWJlcl9vZl9hZGRpdGlvbmFsX2F0dGVuZGVlcxgMIAEoBUIHukgEGgIoAEgCiAEBEk0KB2NvbnRhY3QYDSABKAsyNC5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuQWRtaW5TcG9uc29yc2hpcElucHV0LkNvbnRhY3RCBrpIA8gBARJjChlhbHRlcm5hdGVfYmlsbGluZ19jb250YWN0GA4gASgLMjsucnVieWthaWdpLnNwb25zb3JfYXBwLkFkbWluU3BvbnNvcnNoaXBJbnB1dC5CaWxsaW5nQ29udGFjdEgDiAEBEh0KFWN1c3RvbWl6YXRpb25fcmVxdWVzdBgPIAEoCRIXCg9iaWxsaW5nX3JlcXVlc3QYECABKAkSDAoEbm90ZRgRIAEoCRqxAQoHQ29udGFjdBIZCgVlbWFpbBgBIAEoCUIKukgHyAEBcgJgARIVCghlbWFpbF9jYxgCIAEoCUgAiAEBEhcKB2FkZHJlc3MYAyABKAlCBrpIA8gBARIcCgxvcmdhbml6YXRpb24YBCABKAlCBrpIA8gBARIRCgR1bml0GAUgASgJSAGIAQESFAoEbmFtZRgGIAEoCUIGukgDyAEBQgsKCV9lbWFpbF9jY0IHCgVfdW5pdBqUAQoOQmlsbGluZ0NvbnRhY3QSGQoFZW1haWwYASABKAlCCrpIB8gBAXICYAESFwoHYWRkcmVzcxgCIAEoCUIGukgDyAEBEhwKDG9yZ2FuaXphdGlvbhgDIAEoCUIGukgDyAEBEhEKBHVuaXQYBCABKAlIAIgBARIUCgRuYW1lGAUgASgJQga6SAPIAQFCBwoFX3VuaXRCCgoIX3BsYW5faWRCFQoTX2N1c3RvbWl6YXRpb25fbmFtZUIhCh9fbnVtYmVyX29mX2FkZGl0aW9uYWxfYXR0ZW5kZWVzQhwKGl9hbHRlcm5hdGVfYmlsbGluZ19jb250YWN0InYKGkFkbWluR2V0U3BvbnNvcnNoaXBSZXF1ZXN0EjcKD2NvbmZlcmVuY2Vfc2x1ZxgBIAEoCUIeukgbchkQATIVXlthLXowLTldW2EtejAtOV8tXSokEh8KDnNwb25zb3JzaGlwX2lkGAIgASgDQge6SAQiAiAAIucBChtBZG1pbkdldFNwb25zb3JzaGlwUmVzcG9uc2USPAoLc3BvbnNvcnNoaXAYASABKAsyJy5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuQWRtaW5TcG9uc29yc2hpcBJCCgxwbGFuX2Nob2ljZXMYBCADKAsyLC5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuQWRtaW5TcG9uc29yc2hpcC5QbGFuEkYKF2ZhbGxiYWNrX29wdGlvbl9jaG9pY2VzGAUgAygLMiUucnVieWthaWdpLnNwb25zb3JfYXBwLkZhbGxiYWNrT3B0aW9uIr4BCh1BZG1pblVwZGF0ZVNwb25zb3JzaGlwUmVxdWVzdBI3Cg9jb25mZXJlbmNlX3NsdWcYASABKAlCHrpIG3IZEAEyFV5bYS16MC05XVthLXowLTlfLV0qJBIfCg5zcG9uc29yc2hpcF9pZBgCIAEoA0IHukgEIgIgABJDCgVpbnB1dBgDIAEoCzIsLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5BZG1pblNwb25zb3JzaGlwSW5wdXRCBrpIA8gBASJeCh5BZG1pblVwZGF0ZVNwb25zb3JzaGlwUmVzcG9uc2USPAoLc3BvbnNvcnNoaXAYASABKAsyJy5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuQWRtaW5TcG9uc29yc2hpcCJ7Ch9BZG1pbldpdGhkcmF3U3BvbnNvcnNoaXBSZXF1ZXN0EjcKD2NvbmZlcmVuY2Vfc2x1ZxgBIAEoCUIeukgbchkQATIVXlthLXowLTldW2EtejAtOV8tXSokEh8KDnNwb25zb3JzaGlwX2lkGAIgASgDQge6SAQiAiAAImAKIEFkbWluV2l0aGRyYXdTcG9uc29yc2hpcFJlc3BvbnNlEjwKC3Nwb25zb3JzaGlwGAEgASgLMicucnVieWthaWdpLnNwb25zb3JfYXBwLkFkbWluU3BvbnNvcnNoaXAihQEKKUFkbWluTGlzdFNwb25zb3JzaGlwRWRpdGluZ0hpc3RvcnlSZXF1ZXN0EjcKD2NvbmZlcmVuY2Vfc2x1ZxgBIAEoCUIeukgbchkQATIVXlthLXowLTldW2EtejAtOV8tXSokEh8KDnNwb25zb3JzaGlwX2lkGAIgASgDQge6SAQiAiAAImkKKkFkbWluTGlzdFNwb25zb3JzaGlwRWRpdGluZ0hpc3RvcnlSZXNwb25zZRI7CgdlbnRyaWVzGAEgAygLMioucnVieWthaWdpLnNwb25zb3JfYXBwLkVkaXRpbmdIaXN0b3J5RW50cnlCEeoCDlJrOjpTcG9uc29yQXBwYgZwcm90bzM", [file_buf_validate_validate, file_rubykaigi_sponsor_app_admin_sponsorship, file_rubykaigi_sponsor_app_editing_history, file_rubykaigi_sponsor_app_form_description]);
+  fileDesc("Ci5ydWJ5a2FpZ2kvc3BvbnNvcl9hcHAvYWRtaW5fc3BvbnNvcnNoaXBzLnByb3RvEhVydWJ5a2FpZ2kuc3BvbnNvcl9hcHAiiQgKFUFkbWluU3BvbnNvcnNoaXBJbnB1dBIdCgdwbGFuX2lkGAEgASgDQge6SAQiAiAASACIAQESFAoEbmFtZRgCIAEoCUIGukgDyAEBEhMKA3VybBgDIAEoCUIGukgDyAEBEhcKB3Byb2ZpbGUYBCABKAlCBrpIA8gBARIXCg9ib290aF9yZXF1ZXN0ZWQYBSABKAgSFgoOYm9vdGhfYXNzaWduZWQYBiABKAgSIAoPZmFsbGJhY2tfb3B0aW9uGAcgASgJQge6SARyAhhkEhUKDWN1c3RvbWl6YXRpb24YCCABKAgSHwoSY3VzdG9taXphdGlvbl9uYW1lGAkgASgJSAGIAQESEQoJc3VzcGVuZGVkGAogASgIEhAKCGFjY2VwdGVkGAsgASgIEjQKHm51bWJlcl9vZl9hZGRpdGlvbmFsX2F0dGVuZGVlcxgMIAEoBUIHukgEGgIoAEgCiAEBEk0KB2NvbnRhY3QYDSABKAsyNC5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuQWRtaW5TcG9uc29yc2hpcElucHV0LkNvbnRhY3RCBrpIA8gBARJjChlhbHRlcm5hdGVfYmlsbGluZ19jb250YWN0GA4gASgLMjsucnVieWthaWdpLnNwb25zb3JfYXBwLkFkbWluU3BvbnNvcnNoaXBJbnB1dC5CaWxsaW5nQ29udGFjdEgDiAEBEh0KFWN1c3RvbWl6YXRpb25fcmVxdWVzdBgPIAEoCRIXCg9iaWxsaW5nX3JlcXVlc3QYECABKAkSDAoEbm90ZRgRIAEoCRqxAQoHQ29udGFjdBIZCgVlbWFpbBgBIAEoCUIKukgHyAEBcgJgARIVCghlbWFpbF9jYxgCIAEoCUgAiAEBEhcKB2FkZHJlc3MYAyABKAlCBrpIA8gBARIcCgxvcmdhbml6YXRpb24YBCABKAlCBrpIA8gBARIRCgR1bml0GAUgASgJSAGIAQESFAoEbmFtZRgGIAEoCUIGukgDyAEBQgsKCV9lbWFpbF9jY0IHCgVfdW5pdBqUAQoOQmlsbGluZ0NvbnRhY3QSGQoFZW1haWwYASABKAlCCrpIB8gBAXICYAESFwoHYWRkcmVzcxgCIAEoCUIGukgDyAEBEhwKDG9yZ2FuaXphdGlvbhgDIAEoCUIGukgDyAEBEhEKBHVuaXQYBCABKAlIAIgBARIUCgRuYW1lGAUgASgJQga6SAPIAQFCBwoFX3VuaXRCCgoIX3BsYW5faWRCFQoTX2N1c3RvbWl6YXRpb25fbmFtZUIhCh9fbnVtYmVyX29mX2FkZGl0aW9uYWxfYXR0ZW5kZWVzQhwKGl9hbHRlcm5hdGVfYmlsbGluZ19jb250YWN0Ip0BChlTcG9uc29yc2hpcFN0YWZmTm90ZUlucHV0EnAKBGJvZHkYASABKAlCYrpIX7oBWQorc3BvbnNvcnNoaXBfc3RhZmZfbm90ZV9pbnB1dC5ib2R5Lm5vdF9ibGFuaxIXdmFsdWUgbXVzdCBub3QgYmUgYmxhbmsaEXRoaXMudHJpbSgpICE9ICcnyAEBEg4KBnBpbm5lZBgCIAEoCCJ2ChpBZG1pbkdldFNwb25zb3JzaGlwUmVxdWVzdBI3Cg9jb25mZXJlbmNlX3NsdWcYASABKAlCHrpIG3IZEAEyFV5bYS16MC05XVthLXowLTlfLV0qJBIfCg5zcG9uc29yc2hpcF9pZBgCIAEoA0IHukgEIgIgACL5AgobQWRtaW5HZXRTcG9uc29yc2hpcFJlc3BvbnNlEjwKC3Nwb25zb3JzaGlwGAEgASgLMicucnVieWthaWdpLnNwb25zb3JfYXBwLkFkbWluU3BvbnNvcnNoaXASRwoScGlubmVkX3N0YWZmX25vdGVzGAIgAygLMisucnVieWthaWdpLnNwb25zb3JfYXBwLlNwb25zb3JzaGlwU3RhZmZOb3RlEkcKEnJlY2VudF9zdGFmZl9ub3RlcxgDIAMoCzIrLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5TcG9uc29yc2hpcFN0YWZmTm90ZRJCCgxwbGFuX2Nob2ljZXMYBCADKAsyLC5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuQWRtaW5TcG9uc29yc2hpcC5QbGFuEkYKF2ZhbGxiYWNrX29wdGlvbl9jaG9pY2VzGAUgAygLMiUucnVieWthaWdpLnNwb25zb3JfYXBwLkZhbGxiYWNrT3B0aW9uIr4BCh1BZG1pblVwZGF0ZVNwb25zb3JzaGlwUmVxdWVzdBI3Cg9jb25mZXJlbmNlX3NsdWcYASABKAlCHrpIG3IZEAEyFV5bYS16MC05XVthLXowLTlfLV0qJBIfCg5zcG9uc29yc2hpcF9pZBgCIAEoA0IHukgEIgIgABJDCgVpbnB1dBgDIAEoCzIsLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5BZG1pblNwb25zb3JzaGlwSW5wdXRCBrpIA8gBASJeCh5BZG1pblVwZGF0ZVNwb25zb3JzaGlwUmVzcG9uc2USPAoLc3BvbnNvcnNoaXAYASABKAsyJy5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuQWRtaW5TcG9uc29yc2hpcCJ7Ch9BZG1pbldpdGhkcmF3U3BvbnNvcnNoaXBSZXF1ZXN0EjcKD2NvbmZlcmVuY2Vfc2x1ZxgBIAEoCUIeukgbchkQATIVXlthLXowLTldW2EtejAtOV8tXSokEh8KDnNwb25zb3JzaGlwX2lkGAIgASgDQge6SAQiAiAAImAKIEFkbWluV2l0aGRyYXdTcG9uc29yc2hpcFJlc3BvbnNlEjwKC3Nwb25zb3JzaGlwGAEgASgLMicucnVieWthaWdpLnNwb25zb3JfYXBwLkFkbWluU3BvbnNvcnNoaXAihQEKKUFkbWluTGlzdFNwb25zb3JzaGlwRWRpdGluZ0hpc3RvcnlSZXF1ZXN0EjcKD2NvbmZlcmVuY2Vfc2x1ZxgBIAEoCUIeukgbchkQATIVXlthLXowLTldW2EtejAtOV8tXSokEh8KDnNwb25zb3JzaGlwX2lkGAIgASgDQge6SAQiAiAAImkKKkFkbWluTGlzdFNwb25zb3JzaGlwRWRpdGluZ0hpc3RvcnlSZXNwb25zZRI7CgdlbnRyaWVzGAEgAygLMioucnVieWthaWdpLnNwb25zb3JfYXBwLkVkaXRpbmdIaXN0b3J5RW50cnkigQEKJUFkbWluTGlzdFNwb25zb3JzaGlwU3RhZmZOb3Rlc1JlcXVlc3QSNwoPY29uZmVyZW5jZV9zbHVnGAEgASgJQh66SBtyGRABMhVeW2EtejAtOV1bYS16MC05Xy1dKiQSHwoOc3BvbnNvcnNoaXBfaWQYAiABKANCB7pIBCICIAAiagomQWRtaW5MaXN0U3BvbnNvcnNoaXBTdGFmZk5vdGVzUmVzcG9uc2USQAoLc3RhZmZfbm90ZXMYASADKAsyKy5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuU3BvbnNvcnNoaXBTdGFmZk5vdGUiywEKJkFkbWluQ3JlYXRlU3BvbnNvcnNoaXBTdGFmZk5vdGVSZXF1ZXN0EjcKD2NvbmZlcmVuY2Vfc2x1ZxgBIAEoCUIeukgbchkQATIVXlthLXowLTldW2EtejAtOV8tXSokEh8KDnNwb25zb3JzaGlwX2lkGAIgASgDQge6SAQiAiAAEkcKBWlucHV0GAMgASgLMjAucnVieWthaWdpLnNwb25zb3JfYXBwLlNwb25zb3JzaGlwU3RhZmZOb3RlSW5wdXRCBrpIA8gBASJqCidBZG1pbkNyZWF0ZVNwb25zb3JzaGlwU3RhZmZOb3RlUmVzcG9uc2USPwoKc3RhZmZfbm90ZRgBIAEoCzIrLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5TcG9uc29yc2hpcFN0YWZmTm90ZSLrAQomQWRtaW5VcGRhdGVTcG9uc29yc2hpcFN0YWZmTm90ZVJlcXVlc3QSNwoPY29uZmVyZW5jZV9zbHVnGAEgASgJQh66SBtyGRABMhVeW2EtejAtOV1bYS16MC05Xy1dKiQSHwoOc3BvbnNvcnNoaXBfaWQYAiABKANCB7pIBCICIAASHgoNc3RhZmZfbm90ZV9pZBgDIAEoA0IHukgEIgIgABJHCgVpbnB1dBgEIAEoCzIwLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5TcG9uc29yc2hpcFN0YWZmTm90ZUlucHV0Qga6SAPIAQEiagonQWRtaW5VcGRhdGVTcG9uc29yc2hpcFN0YWZmTm90ZVJlc3BvbnNlEj8KCnN0YWZmX25vdGUYASABKAsyKy5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuU3BvbnNvcnNoaXBTdGFmZk5vdGUiogEKJkFkbWluRGVsZXRlU3BvbnNvcnNoaXBTdGFmZk5vdGVSZXF1ZXN0EjcKD2NvbmZlcmVuY2Vfc2x1ZxgBIAEoCUIeukgbchkQATIVXlthLXowLTldW2EtejAtOV8tXSokEh8KDnNwb25zb3JzaGlwX2lkGAIgASgDQge6SAQiAiAAEh4KDXN0YWZmX25vdGVfaWQYAyABKANCB7pIBCICIAAiKQonQWRtaW5EZWxldGVTcG9uc29yc2hpcFN0YWZmTm90ZVJlc3BvbnNlQhHqAg5Sazo6U3BvbnNvckFwcGIGcHJvdG8z", [file_buf_validate_validate, file_rubykaigi_sponsor_app_admin_sponsorship, file_rubykaigi_sponsor_app_editing_history, file_rubykaigi_sponsor_app_form_description, file_rubykaigi_sponsor_app_sponsorship_staff_note]);
 
 /**
  * The fields of a sponsorship organizers can change, taken by AdminService.UpdateSponsorship.
@@ -262,6 +264,35 @@ export const AdminSponsorshipInput_BillingContactSchema: GenMessage<AdminSponsor
   messageDesc(file_rubykaigi_sponsor_app_admin_sponsorships, 0, 1);
 
 /**
+ * The writable fields of a staff note, taken by AdminService.CreateSponsorshipStaffNote and
+ * UpdateSponsorshipStaffNote.
+ *
+ * @generated from message rubykaigi.sponsor_app.SponsorshipStaffNoteInput
+ */
+export type SponsorshipStaffNoteInput = Message<"rubykaigi.sponsor_app.SponsorshipStaffNoteInput"> & {
+  /**
+   * The note in Markdown.
+   *
+   * @generated from field: string body = 1;
+   */
+  body: string;
+
+  /**
+   * Whether to pin the note, which lists it ahead of the unpinned ones.
+   *
+   * @generated from field: bool pinned = 2;
+   */
+  pinned: boolean;
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.SponsorshipStaffNoteInput.
+ * Use `create(SponsorshipStaffNoteInputSchema)` to create a new message.
+ */
+export const SponsorshipStaffNoteInputSchema: GenMessage<SponsorshipStaffNoteInput> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_admin_sponsorships, 1);
+
+/**
  * Request for AdminService.GetSponsorship.
  *
  * @generated from message rubykaigi.sponsor_app.AdminGetSponsorshipRequest
@@ -287,10 +318,11 @@ export type AdminGetSponsorshipRequest = Message<"rubykaigi.sponsor_app.AdminGet
  * Use `create(AdminGetSponsorshipRequestSchema)` to create a new message.
  */
 export const AdminGetSponsorshipRequestSchema: GenMessage<AdminGetSponsorshipRequest> = /*@__PURE__*/
-  messageDesc(file_rubykaigi_sponsor_app_admin_sponsorships, 1);
+  messageDesc(file_rubykaigi_sponsor_app_admin_sponsorships, 2);
 
 /**
- * Response for AdminService.GetSponsorship: the sponsorship and what an editor of it offers.
+ * Response for AdminService.GetSponsorship: the sponsorship, the staff notes its page shows, and
+ * what an editor of it offers.
  *
  * @generated from message rubykaigi.sponsor_app.AdminGetSponsorshipResponse
  */
@@ -301,6 +333,21 @@ export type AdminGetSponsorshipResponse = Message<"rubykaigi.sponsor_app.AdminGe
    * @generated from field: rubykaigi.sponsor_app.AdminSponsorship sponsorship = 1;
    */
   sponsorship?: AdminSponsorship | undefined;
+
+  /**
+   * Every pinned staff note, highest pinning priority first, then most recently written first.
+   *
+   * @generated from field: repeated rubykaigi.sponsor_app.SponsorshipStaffNote pinned_staff_notes = 2;
+   */
+  pinnedStaffNotes: SponsorshipStaffNote[];
+
+  /**
+   * The five unpinned staff notes written last, most recent first. ListSponsorshipStaffNotes
+   * returns all of them.
+   *
+   * @generated from field: repeated rubykaigi.sponsor_app.SponsorshipStaffNote recent_staff_notes = 3;
+   */
+  recentStaffNotes: SponsorshipStaffNote[];
 
   /**
    * The plans the sponsorship can be put on: every plan of the conference, lowest rank first.
@@ -323,7 +370,7 @@ export type AdminGetSponsorshipResponse = Message<"rubykaigi.sponsor_app.AdminGe
  * Use `create(AdminGetSponsorshipResponseSchema)` to create a new message.
  */
 export const AdminGetSponsorshipResponseSchema: GenMessage<AdminGetSponsorshipResponse> = /*@__PURE__*/
-  messageDesc(file_rubykaigi_sponsor_app_admin_sponsorships, 2);
+  messageDesc(file_rubykaigi_sponsor_app_admin_sponsorships, 3);
 
 /**
  * Request for AdminService.UpdateSponsorship.
@@ -358,7 +405,7 @@ export type AdminUpdateSponsorshipRequest = Message<"rubykaigi.sponsor_app.Admin
  * Use `create(AdminUpdateSponsorshipRequestSchema)` to create a new message.
  */
 export const AdminUpdateSponsorshipRequestSchema: GenMessage<AdminUpdateSponsorshipRequest> = /*@__PURE__*/
-  messageDesc(file_rubykaigi_sponsor_app_admin_sponsorships, 3);
+  messageDesc(file_rubykaigi_sponsor_app_admin_sponsorships, 4);
 
 /**
  * Response for AdminService.UpdateSponsorship.
@@ -379,7 +426,7 @@ export type AdminUpdateSponsorshipResponse = Message<"rubykaigi.sponsor_app.Admi
  * Use `create(AdminUpdateSponsorshipResponseSchema)` to create a new message.
  */
 export const AdminUpdateSponsorshipResponseSchema: GenMessage<AdminUpdateSponsorshipResponse> = /*@__PURE__*/
-  messageDesc(file_rubykaigi_sponsor_app_admin_sponsorships, 4);
+  messageDesc(file_rubykaigi_sponsor_app_admin_sponsorships, 5);
 
 /**
  * Request for AdminService.WithdrawSponsorship.
@@ -407,7 +454,7 @@ export type AdminWithdrawSponsorshipRequest = Message<"rubykaigi.sponsor_app.Adm
  * Use `create(AdminWithdrawSponsorshipRequestSchema)` to create a new message.
  */
 export const AdminWithdrawSponsorshipRequestSchema: GenMessage<AdminWithdrawSponsorshipRequest> = /*@__PURE__*/
-  messageDesc(file_rubykaigi_sponsor_app_admin_sponsorships, 5);
+  messageDesc(file_rubykaigi_sponsor_app_admin_sponsorships, 6);
 
 /**
  * Response for AdminService.WithdrawSponsorship.
@@ -428,7 +475,7 @@ export type AdminWithdrawSponsorshipResponse = Message<"rubykaigi.sponsor_app.Ad
  * Use `create(AdminWithdrawSponsorshipResponseSchema)` to create a new message.
  */
 export const AdminWithdrawSponsorshipResponseSchema: GenMessage<AdminWithdrawSponsorshipResponse> = /*@__PURE__*/
-  messageDesc(file_rubykaigi_sponsor_app_admin_sponsorships, 6);
+  messageDesc(file_rubykaigi_sponsor_app_admin_sponsorships, 7);
 
 /**
  * Request for AdminService.ListSponsorshipEditingHistory.
@@ -456,7 +503,7 @@ export type AdminListSponsorshipEditingHistoryRequest = Message<"rubykaigi.spons
  * Use `create(AdminListSponsorshipEditingHistoryRequestSchema)` to create a new message.
  */
 export const AdminListSponsorshipEditingHistoryRequestSchema: GenMessage<AdminListSponsorshipEditingHistoryRequest> = /*@__PURE__*/
-  messageDesc(file_rubykaigi_sponsor_app_admin_sponsorships, 7);
+  messageDesc(file_rubykaigi_sponsor_app_admin_sponsorships, 8);
 
 /**
  * Response for AdminService.ListSponsorshipEditingHistory.
@@ -478,5 +525,224 @@ export type AdminListSponsorshipEditingHistoryResponse = Message<"rubykaigi.spon
  * Use `create(AdminListSponsorshipEditingHistoryResponseSchema)` to create a new message.
  */
 export const AdminListSponsorshipEditingHistoryResponseSchema: GenMessage<AdminListSponsorshipEditingHistoryResponse> = /*@__PURE__*/
-  messageDesc(file_rubykaigi_sponsor_app_admin_sponsorships, 8);
+  messageDesc(file_rubykaigi_sponsor_app_admin_sponsorships, 9);
+
+/**
+ * Request for AdminService.ListSponsorshipStaffNotes.
+ *
+ * @generated from message rubykaigi.sponsor_app.AdminListSponsorshipStaffNotesRequest
+ */
+export type AdminListSponsorshipStaffNotesRequest = Message<"rubykaigi.sponsor_app.AdminListSponsorshipStaffNotesRequest"> & {
+  /**
+   * Slug of the conference, such as "rubykaigi2048".
+   *
+   * @generated from field: string conference_slug = 1;
+   */
+  conferenceSlug: string;
+
+  /**
+   * ID of a sponsorship of the conference.
+   *
+   * @generated from field: int64 sponsorship_id = 2;
+   */
+  sponsorshipId: bigint;
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.AdminListSponsorshipStaffNotesRequest.
+ * Use `create(AdminListSponsorshipStaffNotesRequestSchema)` to create a new message.
+ */
+export const AdminListSponsorshipStaffNotesRequestSchema: GenMessage<AdminListSponsorshipStaffNotesRequest> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_admin_sponsorships, 10);
+
+/**
+ * Response for AdminService.ListSponsorshipStaffNotes.
+ *
+ * @generated from message rubykaigi.sponsor_app.AdminListSponsorshipStaffNotesResponse
+ */
+export type AdminListSponsorshipStaffNotesResponse = Message<"rubykaigi.sponsor_app.AdminListSponsorshipStaffNotesResponse"> & {
+  /**
+   * Every staff note on the sponsorship, pinned ones first by their pinning priority, each group
+   * then most recently written first. Not paginated.
+   *
+   * @generated from field: repeated rubykaigi.sponsor_app.SponsorshipStaffNote staff_notes = 1;
+   */
+  staffNotes: SponsorshipStaffNote[];
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.AdminListSponsorshipStaffNotesResponse.
+ * Use `create(AdminListSponsorshipStaffNotesResponseSchema)` to create a new message.
+ */
+export const AdminListSponsorshipStaffNotesResponseSchema: GenMessage<AdminListSponsorshipStaffNotesResponse> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_admin_sponsorships, 11);
+
+/**
+ * Request for AdminService.CreateSponsorshipStaffNote.
+ *
+ * @generated from message rubykaigi.sponsor_app.AdminCreateSponsorshipStaffNoteRequest
+ */
+export type AdminCreateSponsorshipStaffNoteRequest = Message<"rubykaigi.sponsor_app.AdminCreateSponsorshipStaffNoteRequest"> & {
+  /**
+   * Slug of the conference, such as "rubykaigi2048".
+   *
+   * @generated from field: string conference_slug = 1;
+   */
+  conferenceSlug: string;
+
+  /**
+   * ID of a sponsorship of the conference.
+   *
+   * @generated from field: int64 sponsorship_id = 2;
+   */
+  sponsorshipId: bigint;
+
+  /**
+   * The note to write, signed by the staff member signed in.
+   *
+   * @generated from field: rubykaigi.sponsor_app.SponsorshipStaffNoteInput input = 3;
+   */
+  input?: SponsorshipStaffNoteInput | undefined;
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.AdminCreateSponsorshipStaffNoteRequest.
+ * Use `create(AdminCreateSponsorshipStaffNoteRequestSchema)` to create a new message.
+ */
+export const AdminCreateSponsorshipStaffNoteRequestSchema: GenMessage<AdminCreateSponsorshipStaffNoteRequest> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_admin_sponsorships, 12);
+
+/**
+ * Response for AdminService.CreateSponsorshipStaffNote.
+ *
+ * @generated from message rubykaigi.sponsor_app.AdminCreateSponsorshipStaffNoteResponse
+ */
+export type AdminCreateSponsorshipStaffNoteResponse = Message<"rubykaigi.sponsor_app.AdminCreateSponsorshipStaffNoteResponse"> & {
+  /**
+   * The note written, with its body rendered.
+   *
+   * @generated from field: rubykaigi.sponsor_app.SponsorshipStaffNote staff_note = 1;
+   */
+  staffNote?: SponsorshipStaffNote | undefined;
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.AdminCreateSponsorshipStaffNoteResponse.
+ * Use `create(AdminCreateSponsorshipStaffNoteResponseSchema)` to create a new message.
+ */
+export const AdminCreateSponsorshipStaffNoteResponseSchema: GenMessage<AdminCreateSponsorshipStaffNoteResponse> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_admin_sponsorships, 13);
+
+/**
+ * Request for AdminService.UpdateSponsorshipStaffNote.
+ *
+ * @generated from message rubykaigi.sponsor_app.AdminUpdateSponsorshipStaffNoteRequest
+ */
+export type AdminUpdateSponsorshipStaffNoteRequest = Message<"rubykaigi.sponsor_app.AdminUpdateSponsorshipStaffNoteRequest"> & {
+  /**
+   * Slug of the conference, such as "rubykaigi2048".
+   *
+   * @generated from field: string conference_slug = 1;
+   */
+  conferenceSlug: string;
+
+  /**
+   * ID of a sponsorship of the conference.
+   *
+   * @generated from field: int64 sponsorship_id = 2;
+   */
+  sponsorshipId: bigint;
+
+  /**
+   * ID of a staff note on the sponsorship.
+   *
+   * @generated from field: int64 staff_note_id = 3;
+   */
+  staffNoteId: bigint;
+
+  /**
+   * Every writable field, replacing what is stored. The note keeps its author.
+   *
+   * @generated from field: rubykaigi.sponsor_app.SponsorshipStaffNoteInput input = 4;
+   */
+  input?: SponsorshipStaffNoteInput | undefined;
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.AdminUpdateSponsorshipStaffNoteRequest.
+ * Use `create(AdminUpdateSponsorshipStaffNoteRequestSchema)` to create a new message.
+ */
+export const AdminUpdateSponsorshipStaffNoteRequestSchema: GenMessage<AdminUpdateSponsorshipStaffNoteRequest> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_admin_sponsorships, 14);
+
+/**
+ * Response for AdminService.UpdateSponsorshipStaffNote.
+ *
+ * @generated from message rubykaigi.sponsor_app.AdminUpdateSponsorshipStaffNoteResponse
+ */
+export type AdminUpdateSponsorshipStaffNoteResponse = Message<"rubykaigi.sponsor_app.AdminUpdateSponsorshipStaffNoteResponse"> & {
+  /**
+   * The note as updated, with its body rendered.
+   *
+   * @generated from field: rubykaigi.sponsor_app.SponsorshipStaffNote staff_note = 1;
+   */
+  staffNote?: SponsorshipStaffNote | undefined;
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.AdminUpdateSponsorshipStaffNoteResponse.
+ * Use `create(AdminUpdateSponsorshipStaffNoteResponseSchema)` to create a new message.
+ */
+export const AdminUpdateSponsorshipStaffNoteResponseSchema: GenMessage<AdminUpdateSponsorshipStaffNoteResponse> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_admin_sponsorships, 15);
+
+/**
+ * Request for AdminService.DeleteSponsorshipStaffNote.
+ *
+ * @generated from message rubykaigi.sponsor_app.AdminDeleteSponsorshipStaffNoteRequest
+ */
+export type AdminDeleteSponsorshipStaffNoteRequest = Message<"rubykaigi.sponsor_app.AdminDeleteSponsorshipStaffNoteRequest"> & {
+  /**
+   * Slug of the conference, such as "rubykaigi2048".
+   *
+   * @generated from field: string conference_slug = 1;
+   */
+  conferenceSlug: string;
+
+  /**
+   * ID of a sponsorship of the conference.
+   *
+   * @generated from field: int64 sponsorship_id = 2;
+   */
+  sponsorshipId: bigint;
+
+  /**
+   * ID of a staff note on the sponsorship.
+   *
+   * @generated from field: int64 staff_note_id = 3;
+   */
+  staffNoteId: bigint;
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.AdminDeleteSponsorshipStaffNoteRequest.
+ * Use `create(AdminDeleteSponsorshipStaffNoteRequestSchema)` to create a new message.
+ */
+export const AdminDeleteSponsorshipStaffNoteRequestSchema: GenMessage<AdminDeleteSponsorshipStaffNoteRequest> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_admin_sponsorships, 16);
+
+/**
+ * Response for AdminService.DeleteSponsorshipStaffNote.
+ *
+ * @generated from message rubykaigi.sponsor_app.AdminDeleteSponsorshipStaffNoteResponse
+ */
+export type AdminDeleteSponsorshipStaffNoteResponse = Message<"rubykaigi.sponsor_app.AdminDeleteSponsorshipStaffNoteResponse"> & {
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.AdminDeleteSponsorshipStaffNoteResponse.
+ * Use `create(AdminDeleteSponsorshipStaffNoteResponseSchema)` to create a new message.
+ */
+export const AdminDeleteSponsorshipStaffNoteResponseSchema: GenMessage<AdminDeleteSponsorshipStaffNoteResponse> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_admin_sponsorships, 17);
 
