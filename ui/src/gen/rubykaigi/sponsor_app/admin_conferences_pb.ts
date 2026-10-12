@@ -5,6 +5,8 @@
 import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
 import { file_buf_validate_validate } from "../../buf/validate/validate_pb.ts";
+import type { Timestamp } from "@bufbuild/protobuf/wkt";
+import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
 import type { AdminConference } from "./admin_conference_pb.ts";
 import { file_rubykaigi_sponsor_app_admin_conference } from "./admin_conference_pb.ts";
 import type { PlanSummary } from "./plan_summary_pb.ts";
@@ -17,7 +19,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file rubykaigi/sponsor_app/admin_conferences.proto.
  */
 export const file_rubykaigi_sponsor_app_admin_conferences: GenFile = /*@__PURE__*/
-  fileDesc("Ci1ydWJ5a2FpZ2kvc3BvbnNvcl9hcHAvYWRtaW5fY29uZmVyZW5jZXMucHJvdG8SFXJ1YnlrYWlnaS5zcG9uc29yX2FwcCIdChtBZG1pbkxpc3RDb25mZXJlbmNlc1JlcXVlc3QiWwocQWRtaW5MaXN0Q29uZmVyZW5jZXNSZXNwb25zZRI7Cgtjb25mZXJlbmNlcxgBIAMoCzImLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5BZG1pbkNvbmZlcmVuY2UiVAoZQWRtaW5HZXRDb25mZXJlbmNlUmVxdWVzdBI3Cg9jb25mZXJlbmNlX3NsdWcYASABKAlCHrpIG3IZEAEyFV5bYS16MC05XVthLXowLTlfLV0qJCLuAQoaQWRtaW5HZXRDb25mZXJlbmNlUmVzcG9uc2USOgoKY29uZmVyZW5jZRgBIAEoCzImLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5BZG1pbkNvbmZlcmVuY2USIAoYZm9ybV9kZXNjcmlwdGlvbl9sb2NhbGVzGAIgAygJEjEKBXBsYW5zGAMgAygLMiIucnVieWthaWdpLnNwb25zb3JfYXBwLlBsYW5TdW1tYXJ5Ej8KDHNwb25zb3JzaGlwcxgEIAMoCzIpLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5TcG9uc29yc2hpcFN1bW1hcnlCEeoCDlJrOjpTcG9uc29yQXBwYgZwcm90bzM", [file_buf_validate_validate, file_rubykaigi_sponsor_app_admin_conference, file_rubykaigi_sponsor_app_plan_summary, file_rubykaigi_sponsor_app_sponsorship_summary]);
+  fileDesc("Ci1ydWJ5a2FpZ2kvc3BvbnNvcl9hcHAvYWRtaW5fY29uZmVyZW5jZXMucHJvdG8SFXJ1YnlrYWlnaS5zcG9uc29yX2FwcCIdChtBZG1pbkxpc3RDb25mZXJlbmNlc1JlcXVlc3QiWwocQWRtaW5MaXN0Q29uZmVyZW5jZXNSZXNwb25zZRI7Cgtjb25mZXJlbmNlcxgBIAMoCzImLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5BZG1pbkNvbmZlcmVuY2UiVAoZQWRtaW5HZXRDb25mZXJlbmNlUmVxdWVzdBI3Cg9jb25mZXJlbmNlX3NsdWcYASABKAlCHrpIG3IZEAEyFV5bYS16MC05XVthLXowLTlfLV0qJCLuAQoaQWRtaW5HZXRDb25mZXJlbmNlUmVzcG9uc2USOgoKY29uZmVyZW5jZRgBIAEoCzImLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5BZG1pbkNvbmZlcmVuY2USIAoYZm9ybV9kZXNjcmlwdGlvbl9sb2NhbGVzGAIgAygJEjEKBXBsYW5zGAMgAygLMiIucnVieWthaWdpLnNwb25zb3JfYXBwLlBsYW5TdW1tYXJ5Ej8KDHNwb25zb3JzaGlwcxgEIAMoCzIpLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5TcG9uc29yc2hpcFN1bW1hcnkilAwKD0NvbmZlcmVuY2VJbnB1dBJjCgRuYW1lGAEgASgJQlW6SFK6AUcKGWNvbmZlcmVuY2UubmFtZS5ub3RfYmxhbmsSF3ZhbHVlIG11c3Qgbm90IGJlIGJsYW5rGhF0aGlzLnRyaW0oKSAhPSAnJ8gBAXIDGP8BEi8KBHNsdWcYAiABKAlCIbpIHsgBAXIZGEAyFV5bYS16MC05XVthLXowLTlfLV0qJBIsChVjb250YWN0X2VtYWlsX2FkZHJlc3MYAyABKAlCDbpICsgBAXIFGP8BYAESPQoUYXBwbGljYXRpb25fb3BlbnNfYXQYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wSACIAQESPgoVYXBwbGljYXRpb25fY2xvc2VzX2F0GAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEgBiAEBEjwKE2FtZW5kbWVudF9jbG9zZXNfYXQYBiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wSAKIAQESQwoaZXZlbnRfc3VibWlzc2lvbl9zdGFydHNfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wSAOIAQESRgoddGlja2V0X2Rpc3RyaWJ1dGlvbl9zdGFydHNfYXQYCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wSASIAQESRAobcGFzc19yZXRyYWN0aW9uX2Rpc2FibGVzX2F0GAkgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEgFiAEBEhcKD25vX3BsYW5fYWxsb3dlZBgKIAEoCBInCg5ib290aF9jYXBhY2l0eRgLIAEoBUIKukgHyAEBGgIoAEgGiAEBEi4KJmFkZGl0aW9uYWxfYXR0ZW5kZWVzX3JlZ2lzdHJhdGlvbl9vcGVuGAwgASgIEg4KBmhpZGRlbhgNIAEoCBIfChdhbGxvd19yZXN0cmljdGVkX2FjY2VzcxgOIAEoCBKQAQoLZ2l0aHViX3JlcG8YDyABKAlCdrpIc7oBawodY29uZmVyZW5jZS5naXRodWJfcmVwby5mb3JtYXQSIG11c3QgYmUgb3duZXIvcmVwb1tAYnJhbmNoXTpwYXRoGih0aGlzLm1hdGNoZXMoJ14oLis/KSg/OkAoLis/KSk/OiguKz8pJCcpcgMY/wFIB4gBARIwChdnaXRodWJfcmVwb19pbWFnZXNfcGF0aBgQIAEoCUIKukgHcgUQARj/AUgIiAEBEoABCgl0aXRvX3NsdWcYESABKAlCaLpIZboBXQobY29uZmVyZW5jZS50aXRvX3NsdWcuZm9ybWF0Eh9tdXN0IGJlIGFjY291bnRfc2x1Zy9ldmVudF9zbHVnGh10aGlzLm1hdGNoZXMoJ15bXi9dKy9bXi9dKyQnKXIDGP8BSAmIAQESyAEKJHRpdG9fYm9vdGhfcGFpZF9mbGF0X2Rpc2NvdW50X2Ftb3VudBgSIAEoCUKZAbpIlQG6AZEBCjZjb25mZXJlbmNlLnRpdG9fYm9vdGhfcGFpZF9mbGF0X2Rpc2NvdW50X2Ftb3VudC5mb3JtYXQSKW11c3QgYmUgYW4gYW1vdW50IHN1Y2ggYXMgMTAwMCBvciAxMDAwLjUwGix0aGlzLm1hdGNoZXMoJ15bMC05XXsxLDZ9KFsuXVswLTldezEsMn0pPyQnKUIXChVfYXBwbGljYXRpb25fb3BlbnNfYXRCGAoWX2FwcGxpY2F0aW9uX2Nsb3Nlc19hdEIWChRfYW1lbmRtZW50X2Nsb3Nlc19hdEIdChtfZXZlbnRfc3VibWlzc2lvbl9zdGFydHNfYXRCIAoeX3RpY2tldF9kaXN0cmlidXRpb25fc3RhcnRzX2F0Qh4KHF9wYXNzX3JldHJhY3Rpb25fZGlzYWJsZXNfYXRCEQoPX2Jvb3RoX2NhcGFjaXR5Qg4KDF9naXRodWJfcmVwb0IaChhfZ2l0aHViX3JlcG9faW1hZ2VzX3BhdGhCDAoKX3RpdG9fc2x1ZyJdChxBZG1pbkNyZWF0ZUNvbmZlcmVuY2VSZXF1ZXN0Ej0KBWlucHV0GAEgASgLMiYucnVieWthaWdpLnNwb25zb3JfYXBwLkNvbmZlcmVuY2VJbnB1dEIGukgDyAEBIlsKHUFkbWluQ3JlYXRlQ29uZmVyZW5jZVJlc3BvbnNlEjoKCmNvbmZlcmVuY2UYASABKAsyJi5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuQWRtaW5Db25mZXJlbmNlIpYBChxBZG1pblVwZGF0ZUNvbmZlcmVuY2VSZXF1ZXN0EjcKD2NvbmZlcmVuY2Vfc2x1ZxgBIAEoCUIeukgbchkQATIVXlthLXowLTldW2EtejAtOV8tXSokEj0KBWlucHV0GAIgASgLMiYucnVieWthaWdpLnNwb25zb3JfYXBwLkNvbmZlcmVuY2VJbnB1dEIGukgDyAEBIlsKHUFkbWluVXBkYXRlQ29uZmVyZW5jZVJlc3BvbnNlEjoKCmNvbmZlcmVuY2UYASABKAsyJi5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuQWRtaW5Db25mZXJlbmNlIlkKHkFkbWluR2V0QXR0ZW5kZWVzS2VlcGVyUmVxdWVzdBI3Cg9jb25mZXJlbmNlX3NsdWcYASABKAlCHrpIG3IZEAEyFV5bYS16MC05XVthLXowLTlfLV0qJCK3AQofQWRtaW5HZXRBdHRlbmRlZXNLZWVwZXJSZXNwb25zZRIaChJpbmNsdWRlZF9hdHRlbmRlZXMYASABKAUSHAoUYWRkaXRpb25hbF9hdHRlbmRlZXMYAiABKAUSFwoPdG90YWxfYXR0ZW5kZWVzGAMgASgFEkEKDHNwb25zb3JzaGlwcxgEIAMoCzIrLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5TcG9uc29yc2hpcEF0dGVuZGVlcyKpAQoUU3BvbnNvcnNoaXBBdHRlbmRlZXMSPgoLc3BvbnNvcnNoaXAYASABKAsyKS5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuU3BvbnNvcnNoaXBTdW1tYXJ5EhoKEmluY2x1ZGVkX2F0dGVuZGVlcxgCIAEoBRIcChRhZGRpdGlvbmFsX2F0dGVuZGVlcxgDIAEoBRIXCg90b3RhbF9hdHRlbmRlZXMYBCABKAUiXwokQWRtaW5MaXN0U3BvbnNvcnNoaXBUYWJsZVJvd3NSZXF1ZXN0EjcKD2NvbmZlcmVuY2Vfc2x1ZxgBIAEoCUIeukgbchkQATIVXlthLXowLTldW2EtejAtOV8tXSokInMKJUFkbWluTGlzdFNwb25zb3JzaGlwVGFibGVSb3dzUmVzcG9uc2USSgoWc3BvbnNvcnNoaXBfdGFibGVfcm93cxgBIAMoCzIqLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5TcG9uc29yc2hpcFRhYmxlUm93IsECChNTcG9uc29yc2hpcFRhYmxlUm93Ej4KC3Nwb25zb3JzaGlwGAEgASgLMikucnVieWthaWdpLnNwb25zb3JfYXBwLlNwb25zb3JzaGlwU3VtbWFyeRIWCglwbGFuX25hbWUYAiABKAlIAIgBARIgChNkaXNwbGF5ZWRfcGxhbl9uYW1lGAMgASgJSAGIAQESHAoPYmlsbGluZ19yZXF1ZXN0GAQgASgJSAKIAQESIgoVY3VzdG9taXphdGlvbl9yZXF1ZXN0GAUgASgJSAOIAQESEQoEbm90ZRgGIAEoCUgEiAEBQgwKCl9wbGFuX25hbWVCFgoUX2Rpc3BsYXllZF9wbGFuX25hbWVCEgoQX2JpbGxpbmdfcmVxdWVzdEIYChZfY3VzdG9taXphdGlvbl9yZXF1ZXN0QgcKBV9ub3RlQhHqAg5Sazo6U3BvbnNvckFwcGIGcHJvdG8z", [file_buf_validate_validate, file_google_protobuf_timestamp, file_rubykaigi_sponsor_app_admin_conference, file_rubykaigi_sponsor_app_plan_summary, file_rubykaigi_sponsor_app_sponsorship_summary]);
 
 /**
  * Request for AdminService.ListConferences.
@@ -121,4 +123,459 @@ export type AdminGetConferenceResponse = Message<"rubykaigi.sponsor_app.AdminGet
  */
 export const AdminGetConferenceResponseSchema: GenMessage<AdminGetConferenceResponse> = /*@__PURE__*/
   messageDesc(file_rubykaigi_sponsor_app_admin_conferences, 3);
+
+/**
+ * The writable fields of a conference, taken by AdminService.CreateConference and
+ * UpdateConference.
+ *
+ * The server generates a hidden conference's invite code, which application_form_url carries.
+ *
+ * @generated from message rubykaigi.sponsor_app.ConferenceInput
+ */
+export type ConferenceInput = Message<"rubykaigi.sponsor_app.ConferenceInput"> & {
+  /**
+   * Display name, such as "RubyKaigi 2026".
+   *
+   * @generated from field: string name = 1;
+   */
+  name: string;
+
+  /**
+   * Identifier used in URLs and in requests that name the conference, such as "rubykaigi2048":
+   * lowercase letters, digits, "-" and "_". A slug another conference has is answered with
+   * PROBLEM_TYPE_INVALID_RECORD.
+   *
+   * @generated from field: string slug = 2;
+   */
+  slug: string;
+
+  /**
+   * Email address where sponsors reach the organizers.
+   *
+   * @generated from field: string contact_email_address = 3;
+   */
+  contactEmailAddress: string;
+
+  /**
+   * When sponsors can start applying. Absent leaves applications closed.
+   *
+   * @generated from field: optional google.protobuf.Timestamp application_opens_at = 4;
+   */
+  applicationOpensAt?: Timestamp | undefined;
+
+  /**
+   * When applications stop being accepted. Absent keeps them open once application_opens_at has
+   * passed.
+   *
+   * @generated from field: optional google.protobuf.Timestamp application_closes_at = 5;
+   */
+  applicationClosesAt?: Timestamp | undefined;
+
+  /**
+   * When sponsors can no longer edit their application. Absent means editing has no deadline.
+   *
+   * @generated from field: optional google.protobuf.Timestamp amendment_closes_at = 6;
+   */
+  amendmentClosesAt?: Timestamp | undefined;
+
+  /**
+   * When accepted sponsors can start submitting sponsor-hosted events. Absent keeps event
+   * submission closed.
+   *
+   * @generated from field: optional google.protobuf.Timestamp event_submission_starts_at = 7;
+   */
+  eventSubmissionStartsAt?: Timestamp | undefined;
+
+  /**
+   * When accepted sponsors can start claiming their tickets. Absent keeps tickets undistributed.
+   *
+   * @generated from field: optional google.protobuf.Timestamp ticket_distribution_starts_at = 8;
+   */
+  ticketDistributionStartsAt?: Timestamp | undefined;
+
+  /**
+   * When sponsors can no longer void a redeemed pass themselves. Absent keeps voiding available.
+   *
+   * @generated from field: optional google.protobuf.Timestamp pass_retraction_disables_at = 9;
+   */
+  passRetractionDisablesAt?: Timestamp | undefined;
+
+  /**
+   * Whether an application may be submitted without choosing a plan.
+   *
+   * @generated from field: bool no_plan_allowed = 10;
+   */
+  noPlanAllowed: boolean;
+
+  /**
+   * Number of booths available to exhibitors. Zero offers no booths, and the application form then
+   * asks for no booth request.
+   *
+   * @generated from field: optional int32 booth_capacity = 11;
+   */
+  boothCapacity?: number | undefined;
+
+  /**
+   * Whether sponsors are invited to request tickets beyond those their plan includes.
+   *
+   * @generated from field: bool additional_attendees_registration_open = 12;
+   */
+  additionalAttendeesRegistrationOpen: boolean;
+
+  /**
+   * Whether the conference is left out of the public conference list. Applying then needs the
+   * invite code that application_form_url carries.
+   *
+   * @generated from field: bool hidden = 13;
+   */
+  hidden: boolean;
+
+  /**
+   * Whether staff restricted to some conferences may manage this one, given read access to
+   * github_repo.
+   *
+   * @generated from field: bool allow_restricted_access = 14;
+   */
+  allowRestrictedAccess: boolean;
+
+  /**
+   * Where the sponsor list is published, as "owner/repo@branch:path", such as
+   * "ruby-no-kai/rubykaigi.org@master:data/year_2026/sponsors.yml". The branch is optional.
+   * Absent leaves the sponsor list unpublished.
+   *
+   * @generated from field: optional string github_repo = 15;
+   */
+  githubRepo?: string | undefined;
+
+  /**
+   * Directory of github_repo under which the images of accepted sponsor events are committed, such
+   * as "images". Absent leaves the images unpublished.
+   *
+   * @generated from field: optional string github_repo_images_path = 16;
+   */
+  githubRepoImagesPath?: string | undefined;
+
+  /**
+   * Ti.to event that sponsors' tickets are issued through, as "account/event". Absent issues no
+   * tickets through Ti.to.
+   *
+   * @generated from field: optional string tito_slug = 17;
+   */
+  titoSlug?: string | undefined;
+
+  /**
+   * Amount taken off each booth staff ticket an exhibitor pays for, in the Ti.to event's currency:
+   * a decimal of up to six digits and two decimal places, such as "15000" or "15000.50".
+   *
+   * @generated from field: string tito_booth_paid_flat_discount_amount = 18;
+   */
+  titoBoothPaidFlatDiscountAmount: string;
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.ConferenceInput.
+ * Use `create(ConferenceInputSchema)` to create a new message.
+ */
+export const ConferenceInputSchema: GenMessage<ConferenceInput> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_admin_conferences, 4);
+
+/**
+ * Request for AdminService.CreateConference.
+ *
+ * @generated from message rubykaigi.sponsor_app.AdminCreateConferenceRequest
+ */
+export type AdminCreateConferenceRequest = Message<"rubykaigi.sponsor_app.AdminCreateConferenceRequest"> & {
+  /**
+   * The conference to create.
+   *
+   * @generated from field: rubykaigi.sponsor_app.ConferenceInput input = 1;
+   */
+  input?: ConferenceInput | undefined;
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.AdminCreateConferenceRequest.
+ * Use `create(AdminCreateConferenceRequestSchema)` to create a new message.
+ */
+export const AdminCreateConferenceRequestSchema: GenMessage<AdminCreateConferenceRequest> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_admin_conferences, 5);
+
+/**
+ * Response for AdminService.CreateConference.
+ *
+ * @generated from message rubykaigi.sponsor_app.AdminCreateConferenceResponse
+ */
+export type AdminCreateConferenceResponse = Message<"rubykaigi.sponsor_app.AdminCreateConferenceResponse"> & {
+  /**
+   * The conference created, with what the server generated for it.
+   *
+   * @generated from field: rubykaigi.sponsor_app.AdminConference conference = 1;
+   */
+  conference?: AdminConference | undefined;
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.AdminCreateConferenceResponse.
+ * Use `create(AdminCreateConferenceResponseSchema)` to create a new message.
+ */
+export const AdminCreateConferenceResponseSchema: GenMessage<AdminCreateConferenceResponse> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_admin_conferences, 6);
+
+/**
+ * Request for AdminService.UpdateConference.
+ *
+ * @generated from message rubykaigi.sponsor_app.AdminUpdateConferenceRequest
+ */
+export type AdminUpdateConferenceRequest = Message<"rubykaigi.sponsor_app.AdminUpdateConferenceRequest"> & {
+  /**
+   * Slug of the conference to update, such as "rubykaigi2048".
+   *
+   * @generated from field: string conference_slug = 1;
+   */
+  conferenceSlug: string;
+
+  /**
+   * Every writable field, replacing what is stored. The slug may change.
+   *
+   * @generated from field: rubykaigi.sponsor_app.ConferenceInput input = 2;
+   */
+  input?: ConferenceInput | undefined;
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.AdminUpdateConferenceRequest.
+ * Use `create(AdminUpdateConferenceRequestSchema)` to create a new message.
+ */
+export const AdminUpdateConferenceRequestSchema: GenMessage<AdminUpdateConferenceRequest> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_admin_conferences, 7);
+
+/**
+ * Response for AdminService.UpdateConference.
+ *
+ * @generated from message rubykaigi.sponsor_app.AdminUpdateConferenceResponse
+ */
+export type AdminUpdateConferenceResponse = Message<"rubykaigi.sponsor_app.AdminUpdateConferenceResponse"> & {
+  /**
+   * The conference as updated.
+   *
+   * @generated from field: rubykaigi.sponsor_app.AdminConference conference = 1;
+   */
+  conference?: AdminConference | undefined;
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.AdminUpdateConferenceResponse.
+ * Use `create(AdminUpdateConferenceResponseSchema)` to create a new message.
+ */
+export const AdminUpdateConferenceResponseSchema: GenMessage<AdminUpdateConferenceResponse> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_admin_conferences, 8);
+
+/**
+ * Request for AdminService.GetAttendeesKeeper.
+ *
+ * @generated from message rubykaigi.sponsor_app.AdminGetAttendeesKeeperRequest
+ */
+export type AdminGetAttendeesKeeperRequest = Message<"rubykaigi.sponsor_app.AdminGetAttendeesKeeperRequest"> & {
+  /**
+   * Slug of the conference, such as "rubykaigi2048".
+   *
+   * @generated from field: string conference_slug = 1;
+   */
+  conferenceSlug: string;
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.AdminGetAttendeesKeeperRequest.
+ * Use `create(AdminGetAttendeesKeeperRequestSchema)` to create a new message.
+ */
+export const AdminGetAttendeesKeeperRequestSchema: GenMessage<AdminGetAttendeesKeeperRequest> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_admin_conferences, 9);
+
+/**
+ * Response for AdminService.GetAttendeesKeeper: the conference tickets that active sponsorships
+ * receive, which the organizers keep seats for.
+ *
+ * @generated from message rubykaigi.sponsor_app.AdminGetAttendeesKeeperResponse
+ */
+export type AdminGetAttendeesKeeperResponse = Message<"rubykaigi.sponsor_app.AdminGetAttendeesKeeperResponse"> & {
+  /**
+   * Tickets the plans of all active sponsorships include.
+   *
+   * @generated from field: int32 included_attendees = 1;
+   */
+  includedAttendees: number;
+
+  /**
+   * Tickets all active sponsorships requested beyond those their plans include.
+   *
+   * @generated from field: int32 additional_attendees = 2;
+   */
+  additionalAttendees: number;
+
+  /**
+   * included_attendees plus additional_attendees.
+   *
+   * @generated from field: int32 total_attendees = 3;
+   */
+  totalAttendees: number;
+
+  /**
+   * Every active sponsorship of the conference, most tickets first, then oldest application
+   * first.
+   *
+   * @generated from field: repeated rubykaigi.sponsor_app.SponsorshipAttendees sponsorships = 4;
+   */
+  sponsorships: SponsorshipAttendees[];
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.AdminGetAttendeesKeeperResponse.
+ * Use `create(AdminGetAttendeesKeeperResponseSchema)` to create a new message.
+ */
+export const AdminGetAttendeesKeeperResponseSchema: GenMessage<AdminGetAttendeesKeeperResponse> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_admin_conferences, 10);
+
+/**
+ * The conference tickets one active sponsorship receives.
+ *
+ * @generated from message rubykaigi.sponsor_app.SponsorshipAttendees
+ */
+export type SponsorshipAttendees = Message<"rubykaigi.sponsor_app.SponsorshipAttendees"> & {
+  /**
+   * The sponsorship.
+   *
+   * @generated from field: rubykaigi.sponsor_app.SponsorshipSummary sponsorship = 1;
+   */
+  sponsorship?: SponsorshipSummary | undefined;
+
+  /**
+   * Tickets its plan includes. Zero while the plan is undetermined.
+   *
+   * @generated from field: int32 included_attendees = 2;
+   */
+  includedAttendees: number;
+
+  /**
+   * Tickets it requested beyond those its plan includes.
+   *
+   * @generated from field: int32 additional_attendees = 3;
+   */
+  additionalAttendees: number;
+
+  /**
+   * included_attendees plus additional_attendees.
+   *
+   * @generated from field: int32 total_attendees = 4;
+   */
+  totalAttendees: number;
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.SponsorshipAttendees.
+ * Use `create(SponsorshipAttendeesSchema)` to create a new message.
+ */
+export const SponsorshipAttendeesSchema: GenMessage<SponsorshipAttendees> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_admin_conferences, 11);
+
+/**
+ * Request for AdminService.ListSponsorshipTableRows.
+ *
+ * @generated from message rubykaigi.sponsor_app.AdminListSponsorshipTableRowsRequest
+ */
+export type AdminListSponsorshipTableRowsRequest = Message<"rubykaigi.sponsor_app.AdminListSponsorshipTableRowsRequest"> & {
+  /**
+   * Slug of the conference, such as "rubykaigi2048".
+   *
+   * @generated from field: string conference_slug = 1;
+   */
+  conferenceSlug: string;
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.AdminListSponsorshipTableRowsRequest.
+ * Use `create(AdminListSponsorshipTableRowsRequestSchema)` to create a new message.
+ */
+export const AdminListSponsorshipTableRowsRequestSchema: GenMessage<AdminListSponsorshipTableRowsRequest> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_admin_conferences, 12);
+
+/**
+ * Response for AdminService.ListSponsorshipTableRows.
+ *
+ * @generated from message rubykaigi.sponsor_app.AdminListSponsorshipTableRowsResponse
+ */
+export type AdminListSponsorshipTableRowsResponse = Message<"rubykaigi.sponsor_app.AdminListSponsorshipTableRowsResponse"> & {
+  /**
+   * One row per sponsorship of the conference, withdrawn ones included, oldest application first.
+   * Not paginated, as a conference has a few hundred sponsorships at most.
+   *
+   * @generated from field: repeated rubykaigi.sponsor_app.SponsorshipTableRow sponsorship_table_rows = 1;
+   */
+  sponsorshipTableRows: SponsorshipTableRow[];
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.AdminListSponsorshipTableRowsResponse.
+ * Use `create(AdminListSponsorshipTableRowsResponseSchema)` to create a new message.
+ */
+export const AdminListSponsorshipTableRowsResponseSchema: GenMessage<AdminListSponsorshipTableRowsResponse> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_admin_conferences, 13);
+
+/**
+ * A sponsorship with its plan and the notes its application carries, for reading many
+ * sponsorships side by side.
+ *
+ * @generated from message rubykaigi.sponsor_app.SponsorshipTableRow
+ */
+export type SponsorshipTableRow = Message<"rubykaigi.sponsor_app.SponsorshipTableRow"> & {
+  /**
+   * The sponsorship.
+   *
+   * @generated from field: rubykaigi.sponsor_app.SponsorshipSummary sponsorship = 1;
+   */
+  sponsorship?: SponsorshipSummary | undefined;
+
+  /**
+   * Name of the plan sponsored. Absent while the plan is undetermined.
+   *
+   * @generated from field: optional string plan_name = 2;
+   */
+  planName?: string | undefined;
+
+  /**
+   * Name the sponsor is published under: the custom package's name once it is confirmed,
+   * otherwise plan_name. Absent while the plan is undetermined and no custom package is confirmed.
+   *
+   * @generated from field: optional string displayed_plan_name = 3;
+   */
+  displayedPlanName?: string | undefined;
+
+  /**
+   * The sponsor's note for billing, such as a contract to sign or a due date, as written. Absent
+   * when there is none.
+   *
+   * @generated from field: optional string billing_request = 4;
+   */
+  billingRequest?: string | undefined;
+
+  /**
+   * The sponsor's note on their plan, as written. Absent when there is none.
+   *
+   * @generated from field: optional string customization_request = 5;
+   */
+  customizationRequest?: string | undefined;
+
+  /**
+   * Any other note from the sponsor, as written. Absent when there is none.
+   *
+   * @generated from field: optional string note = 6;
+   */
+  note?: string | undefined;
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.SponsorshipTableRow.
+ * Use `create(SponsorshipTableRowSchema)` to create a new message.
+ */
+export const SponsorshipTableRowSchema: GenMessage<SponsorshipTableRow> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_admin_conferences, 14);
 
