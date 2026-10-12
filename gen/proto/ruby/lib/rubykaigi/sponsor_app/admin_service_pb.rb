@@ -4,10 +4,11 @@
 
 require 'google/protobuf'
 
+require 'rubykaigi/sponsor_app/admin_conferences_pb'
 require 'rubykaigi/sponsor_app/admin_viewer_pb'
 
 
-descriptor_data = "\n)rubykaigi/sponsor_app/admin_service.proto\x12\x15rubykaigi.sponsor_app\x1a(rubykaigi/sponsor_app/admin_viewer.proto2\xe1\x01\n\x0c\x41\x64minService\x12m\n\tGetViewer\x12,.rubykaigi.sponsor_app.AdminGetViewerRequest\x1a-.rubykaigi.sponsor_app.AdminGetViewerResponse\"\x03\x90\x02\x01\x12\x62\n\x07SignOut\x12*.rubykaigi.sponsor_app.AdminSignOutRequest\x1a+.rubykaigi.sponsor_app.AdminSignOutResponseB\x11\xea\x02\x0eRk::SponsorAppb\x06proto3"
+descriptor_data = "\n)rubykaigi/sponsor_app/admin_service.proto\x12\x15rubykaigi.sponsor_app\x1a-rubykaigi/sponsor_app/admin_conferences.proto\x1a(rubykaigi/sponsor_app/admin_viewer.proto2\xdd\x03\n\x0c\x41\x64minService\x12\x7f\n\x0fListConferences\x12\x32.rubykaigi.sponsor_app.AdminListConferencesRequest\x1a\x33.rubykaigi.sponsor_app.AdminListConferencesResponse\"\x03\x90\x02\x01\x12y\n\rGetConference\x12\x30.rubykaigi.sponsor_app.AdminGetConferenceRequest\x1a\x31.rubykaigi.sponsor_app.AdminGetConferenceResponse\"\x03\x90\x02\x01\x12m\n\tGetViewer\x12,.rubykaigi.sponsor_app.AdminGetViewerRequest\x1a-.rubykaigi.sponsor_app.AdminGetViewerResponse\"\x03\x90\x02\x01\x12\x62\n\x07SignOut\x12*.rubykaigi.sponsor_app.AdminSignOutRequest\x1a+.rubykaigi.sponsor_app.AdminSignOutResponseB\x11\xea\x02\x0eRk::SponsorAppb\x06proto3"
 
 pool = ::Google::Protobuf::DescriptorPool.generated_pool
 pool.add_serialized_file(descriptor_data)
