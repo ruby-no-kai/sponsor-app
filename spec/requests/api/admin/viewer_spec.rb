@@ -70,7 +70,9 @@ RSpec.describe 'AdminService viewer', type: :request do
 
       expect(connect_call(rpc, Rk::SponsorApp::AdminSignOutRequest.new)).to eq(Rk::SponsorApp::AdminSignOutResponse.new)
       expect(connect_call(get_viewer, Rk::SponsorApp::AdminGetViewerRequest.new)).to have_attributes(code: 'unauthenticated')
-      expect(session[:sponsorship_ids]).to eq([sponsorship.id])
+
+      viewer = connect_call(connect_method('SponsorService', 'GetViewer'), Rk::SponsorApp::GetViewerRequest.new).viewer
+      expect(viewer.sponsorships.map(&:id)).to eq([sponsorship.id])
     end
 
     it 'answers a binary call' do
