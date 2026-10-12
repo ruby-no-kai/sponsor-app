@@ -4,7 +4,7 @@
 
 import type { GenFile, GenService } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { AdminGetConferenceRequestSchema, AdminGetConferenceResponseSchema, AdminListConferencesRequestSchema, AdminListConferencesResponseSchema } from "./admin_conferences_pb.ts";
+import type { AdminCreateConferenceRequestSchema, AdminCreateConferenceResponseSchema, AdminGetAttendeesKeeperRequestSchema, AdminGetAttendeesKeeperResponseSchema, AdminGetConferenceRequestSchema, AdminGetConferenceResponseSchema, AdminListConferencesRequestSchema, AdminListConferencesResponseSchema, AdminListSponsorshipTableRowsRequestSchema, AdminListSponsorshipTableRowsResponseSchema, AdminUpdateConferenceRequestSchema, AdminUpdateConferenceResponseSchema } from "./admin_conferences_pb.ts";
 import { file_rubykaigi_sponsor_app_admin_conferences } from "./admin_conferences_pb.ts";
 import type { AdminCreateFormDescriptionRequestSchema, AdminCreateFormDescriptionResponseSchema, AdminGetFormDescriptionRequestSchema, AdminGetFormDescriptionResponseSchema, AdminUpdateFormDescriptionRequestSchema, AdminUpdateFormDescriptionResponseSchema } from "./admin_form_descriptions_pb.ts";
 import { file_rubykaigi_sponsor_app_admin_form_descriptions } from "./admin_form_descriptions_pb.ts";
@@ -15,7 +15,7 @@ import { file_rubykaigi_sponsor_app_admin_viewer } from "./admin_viewer_pb.ts";
  * Describes the file rubykaigi/sponsor_app/admin_service.proto.
  */
 export const file_rubykaigi_sponsor_app_admin_service: GenFile = /*@__PURE__*/
-  fileDesc("CilydWJ5a2FpZ2kvc3BvbnNvcl9hcHAvYWRtaW5fc2VydmljZS5wcm90bxIVcnVieWthaWdpLnNwb25zb3JfYXBwMoYHCgxBZG1pblNlcnZpY2USfwoPTGlzdENvbmZlcmVuY2VzEjIucnVieWthaWdpLnNwb25zb3JfYXBwLkFkbWluTGlzdENvbmZlcmVuY2VzUmVxdWVzdBozLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5BZG1pbkxpc3RDb25mZXJlbmNlc1Jlc3BvbnNlIgOQAgESeQoNR2V0Q29uZmVyZW5jZRIwLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5BZG1pbkdldENvbmZlcmVuY2VSZXF1ZXN0GjEucnVieWthaWdpLnNwb25zb3JfYXBwLkFkbWluR2V0Q29uZmVyZW5jZVJlc3BvbnNlIgOQAgESiAEKEkdldEZvcm1EZXNjcmlwdGlvbhI1LnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5BZG1pbkdldEZvcm1EZXNjcmlwdGlvblJlcXVlc3QaNi5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuQWRtaW5HZXRGb3JtRGVzY3JpcHRpb25SZXNwb25zZSIDkAIBEowBChVDcmVhdGVGb3JtRGVzY3JpcHRpb24SOC5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuQWRtaW5DcmVhdGVGb3JtRGVzY3JpcHRpb25SZXF1ZXN0GjkucnVieWthaWdpLnNwb25zb3JfYXBwLkFkbWluQ3JlYXRlRm9ybURlc2NyaXB0aW9uUmVzcG9uc2USjAEKFVVwZGF0ZUZvcm1EZXNjcmlwdGlvbhI4LnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5BZG1pblVwZGF0ZUZvcm1EZXNjcmlwdGlvblJlcXVlc3QaOS5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuQWRtaW5VcGRhdGVGb3JtRGVzY3JpcHRpb25SZXNwb25zZRJtCglHZXRWaWV3ZXISLC5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuQWRtaW5HZXRWaWV3ZXJSZXF1ZXN0Gi0ucnVieWthaWdpLnNwb25zb3JfYXBwLkFkbWluR2V0Vmlld2VyUmVzcG9uc2UiA5ACARJiCgdTaWduT3V0EioucnVieWthaWdpLnNwb25zb3JfYXBwLkFkbWluU2lnbk91dFJlcXVlc3QaKy5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuQWRtaW5TaWduT3V0UmVzcG9uc2VCEeoCDlJrOjpTcG9uc29yQXBwYgZwcm90bzM", [file_rubykaigi_sponsor_app_admin_conferences, file_rubykaigi_sponsor_app_admin_form_descriptions, file_rubykaigi_sponsor_app_admin_viewer]);
+  fileDesc("CilydWJ5a2FpZ2kvc3BvbnNvcl9hcHAvYWRtaW5fc2VydmljZS5wcm90bxIVcnVieWthaWdpLnNwb25zb3JfYXBwMqwLCgxBZG1pblNlcnZpY2USfwoPTGlzdENvbmZlcmVuY2VzEjIucnVieWthaWdpLnNwb25zb3JfYXBwLkFkbWluTGlzdENvbmZlcmVuY2VzUmVxdWVzdBozLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5BZG1pbkxpc3RDb25mZXJlbmNlc1Jlc3BvbnNlIgOQAgESeQoNR2V0Q29uZmVyZW5jZRIwLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5BZG1pbkdldENvbmZlcmVuY2VSZXF1ZXN0GjEucnVieWthaWdpLnNwb25zb3JfYXBwLkFkbWluR2V0Q29uZmVyZW5jZVJlc3BvbnNlIgOQAgESfQoQQ3JlYXRlQ29uZmVyZW5jZRIzLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5BZG1pbkNyZWF0ZUNvbmZlcmVuY2VSZXF1ZXN0GjQucnVieWthaWdpLnNwb25zb3JfYXBwLkFkbWluQ3JlYXRlQ29uZmVyZW5jZVJlc3BvbnNlEn0KEFVwZGF0ZUNvbmZlcmVuY2USMy5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuQWRtaW5VcGRhdGVDb25mZXJlbmNlUmVxdWVzdBo0LnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5BZG1pblVwZGF0ZUNvbmZlcmVuY2VSZXNwb25zZRKIAQoSR2V0QXR0ZW5kZWVzS2VlcGVyEjUucnVieWthaWdpLnNwb25zb3JfYXBwLkFkbWluR2V0QXR0ZW5kZWVzS2VlcGVyUmVxdWVzdBo2LnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5BZG1pbkdldEF0dGVuZGVlc0tlZXBlclJlc3BvbnNlIgOQAgESmgEKGExpc3RTcG9uc29yc2hpcFRhYmxlUm93cxI7LnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5BZG1pbkxpc3RTcG9uc29yc2hpcFRhYmxlUm93c1JlcXVlc3QaPC5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuQWRtaW5MaXN0U3BvbnNvcnNoaXBUYWJsZVJvd3NSZXNwb25zZSIDkAIBEogBChJHZXRGb3JtRGVzY3JpcHRpb24SNS5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuQWRtaW5HZXRGb3JtRGVzY3JpcHRpb25SZXF1ZXN0GjYucnVieWthaWdpLnNwb25zb3JfYXBwLkFkbWluR2V0Rm9ybURlc2NyaXB0aW9uUmVzcG9uc2UiA5ACARKMAQoVQ3JlYXRlRm9ybURlc2NyaXB0aW9uEjgucnVieWthaWdpLnNwb25zb3JfYXBwLkFkbWluQ3JlYXRlRm9ybURlc2NyaXB0aW9uUmVxdWVzdBo5LnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5BZG1pbkNyZWF0ZUZvcm1EZXNjcmlwdGlvblJlc3BvbnNlEowBChVVcGRhdGVGb3JtRGVzY3JpcHRpb24SOC5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuQWRtaW5VcGRhdGVGb3JtRGVzY3JpcHRpb25SZXF1ZXN0GjkucnVieWthaWdpLnNwb25zb3JfYXBwLkFkbWluVXBkYXRlRm9ybURlc2NyaXB0aW9uUmVzcG9uc2USbQoJR2V0Vmlld2VyEiwucnVieWthaWdpLnNwb25zb3JfYXBwLkFkbWluR2V0Vmlld2VyUmVxdWVzdBotLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5BZG1pbkdldFZpZXdlclJlc3BvbnNlIgOQAgESYgoHU2lnbk91dBIqLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5BZG1pblNpZ25PdXRSZXF1ZXN0GisucnVieWthaWdpLnNwb25zb3JfYXBwLkFkbWluU2lnbk91dFJlc3BvbnNlQhHqAg5Sazo6U3BvbnNvckFwcGIGcHJvdG8z", [file_rubykaigi_sponsor_app_admin_conferences, file_rubykaigi_sponsor_app_admin_form_descriptions, file_rubykaigi_sponsor_app_admin_viewer]);
 
 /**
  * The staff area: conferences, their sponsorships and everything organizers manage.
@@ -59,6 +59,49 @@ export const AdminService: GenService<{
     methodKind: "unary";
     input: typeof AdminGetConferenceRequestSchema;
     output: typeof AdminGetConferenceResponseSchema;
+  },
+  /**
+   * Creates a conference. Restricted staff are answered `permission_denied`. A slug another
+   * conference has is answered with PROBLEM_TYPE_INVALID_RECORD.
+   *
+   * @generated from rpc rubykaigi.sponsor_app.AdminService.CreateConference
+   */
+  createConference: {
+    methodKind: "unary";
+    input: typeof AdminCreateConferenceRequestSchema;
+    output: typeof AdminCreateConferenceResponseSchema;
+  },
+  /**
+   * Replaces every writable field of a conference. Restricted staff are answered
+   * `permission_denied`. A slug another conference has is answered with
+   * PROBLEM_TYPE_INVALID_RECORD.
+   *
+   * @generated from rpc rubykaigi.sponsor_app.AdminService.UpdateConference
+   */
+  updateConference: {
+    methodKind: "unary";
+    input: typeof AdminUpdateConferenceRequestSchema;
+    output: typeof AdminUpdateConferenceResponseSchema;
+  },
+  /**
+   * Returns the conference tickets that each active sponsorship of a conference receives.
+   *
+   * @generated from rpc rubykaigi.sponsor_app.AdminService.GetAttendeesKeeper
+   */
+  getAttendeesKeeper: {
+    methodKind: "unary";
+    input: typeof AdminGetAttendeesKeeperRequestSchema;
+    output: typeof AdminGetAttendeesKeeperResponseSchema;
+  },
+  /**
+   * Lists every sponsorship of a conference with its plan and the notes its application carries.
+   *
+   * @generated from rpc rubykaigi.sponsor_app.AdminService.ListSponsorshipTableRows
+   */
+  listSponsorshipTableRows: {
+    methodKind: "unary";
+    input: typeof AdminListSponsorshipTableRowsRequestSchema;
+    output: typeof AdminListSponsorshipTableRowsResponseSchema;
   },
   /**
    * Returns a conference's application form description in one locale.
