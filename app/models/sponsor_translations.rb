@@ -28,8 +28,10 @@ module SponsorTranslations
 
     # Exhibitions and events
     'exhibitions',
+    'sponsor_events',
+    'views.sponsor_events',
     'activerecord.attributes.exhibition',
-    'sponsor_events.form',
+    'activerecord.attributes.sponsor_event',
 
     # Broadcasts and passes
     'broadcasts',
