@@ -463,6 +463,9 @@ en:
       header: 'Booth Details'
       help: 'Please submit your booth plans in advance. Organizers will review your plan to ensure it complies with the venue rules. We may contact you if we have something to advise.'
       submit: 'Submit'
+      not_saved: 'Your booth details were not saved.'
+      unavailable: 'Booth details open once a booth is assigned to your sponsorship.'
+      placeholder: 'For example: booth size, power needs, food and drink, demos'
 
   sponsor_events:
     event_submission_not_open: 'Event submission is not open yet.'
@@ -499,6 +502,9 @@ en:
       capacity_placeholder: 'e.g., 100'
       price_placeholder: 'e.g., Free, 1000 JPY'
       submit: Submit
+      back_to_portal: 'Back to the sponsorship portal'
+      errors:
+        required: 'This field is required'
 
   views:
     sponsor_events:

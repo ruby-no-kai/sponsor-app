@@ -27,6 +27,9 @@ module SponsorTranslations
     'helpers.label.sponsorship',
 
     # Exhibitions and events
+    'exhibitions',
+    'activerecord.attributes.exhibition',
+    'sponsor_events.form',
 
     # Broadcasts and passes
     'broadcasts',

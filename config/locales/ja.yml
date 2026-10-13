@@ -464,6 +464,9 @@ ja:
       header: 'ブース詳細'
       help: '会場の利用ルールなどに抵触しないか事前に確認するため、ブース出展内容の詳細をお知らせください。何かしら確認が必要な内容があった場合はこちらからご連絡を差し上げます。'
       submit: '送信'
+      not_saved: 'ブース詳細を保存できませんでした。'
+      unavailable: 'ブース詳細は、スポンサーシップにブースが割り当てられた後に提出できます。'
+      placeholder: '例: ブースの規模、電源の要否、飲食物の提供、デモの内容'
 
   sponsor_events:
     event_submission_not_open: 'イベント登録はまだ開始されていません。'
@@ -500,6 +503,9 @@ ja:
       capacity_placeholder: '例: 100'
       price_placeholder: '例: Free, 1000 JPY'
       submit: 送信
+      back_to_portal: 'スポンサーポータルに戻る'
+      errors:
+        required: '入力してください'
 
   views:
     sponsor_events:
