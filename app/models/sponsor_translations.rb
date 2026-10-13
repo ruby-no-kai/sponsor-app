@@ -14,6 +14,17 @@ module SponsorTranslations
     'activerecord.attributes.expense_report/status',
 
     # Applications
+    'sponsorships.new',
+    'sponsorships.edit',
+    'sponsorships.form',
+    'sponsorships.closed',
+    'sponsorships.create',
+    'activerecord.attributes.sponsorship',
+    'activerecord.attributes.sponsorship/note',
+    'activerecord.attributes.sponsorship/customization_request',
+    'activerecord.attributes.sponsorship/billing_request',
+    'activerecord.attributes.contact',
+    'helpers.label.sponsorship',
 
     # Exhibitions and events
 
