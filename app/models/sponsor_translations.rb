@@ -30,6 +30,7 @@ module SponsorTranslations
 
     # Broadcasts and passes
     'broadcasts',
+    'pass_redemptions',
 
     # Expense reports
   ].freeze #: Array[String]
