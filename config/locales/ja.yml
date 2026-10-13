@@ -95,6 +95,7 @@ ja:
         en: 'English'
         ja: '日本語'
       staff_mode: 'STAFF MODE'
+      expense_report_not_created: '経費報告はまだ作成されていません。'
       not_found:
         title: 'ページが見つかりません'
         description: 'このアドレスにページはありません。'
@@ -245,8 +246,8 @@ ja:
         one: '1 枚'
         other: '%{count} 枚'
       booth:
-        assigned: 'ブース有り'
-        requested: 'ブース対応 (申し込み済)'
+        assigned: 'ブースあり'
+        requested: 'ブース申込済'
         eligible: 'ブース対応 (申し込み無し)'
       undetermined_plan: '未決定'
       undetermined_plan_help: "スポンサーシップのプランがまだ確定していません。運営チームとご相談ください。"
@@ -261,7 +262,7 @@ ja:
       events:
         title: 'スポンサー開催イベント'
         no_events: 'まだイベントは登録されていません。'
-        submit_new: '新しいイベントを登録'
+        submit_new: 'イベントを登録する'
         status_pending: '確認待ち'
         status_accepted: '承認済'
         status_rejected: '却下'
@@ -290,6 +291,17 @@ ja:
         description: 'その他、メールにて配信された過去のアナウンスを確認できます。'
         view_all: '全てのメールを見る'
       announcements: 'お知らせ'
+      todo:
+        title: 'やること'
+        booth_details: 'ブース詳細を提出してください'
+        booth_details_action: 'ブース詳細を提出する'
+        expense_draft: '経費報告を提出してください'
+        expense_rejected: '経費報告が差し戻されました'
+        expense_action: '経費報告を開く'
+        event_changes: '「%{title}」の内容修正が依頼されています'
+        event_action: 'イベントを開く'
+        not_confirmed: '申し込みはまだ確定していません'
+        not_confirmed_action: '申込内容を修正する'
     edit:
       amendment_availability: "%{ts} まで修正することができます。"
   expense_reports:
