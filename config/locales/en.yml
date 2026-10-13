@@ -512,6 +512,9 @@ en:
         not_individual_emails_html: 'Individual email conversations and transcripts with %{contact_email} are not included.'
         sponsorship_portal: 'sponsorship portal'
         announcements_updated_html: 'The announcements list on the %{link} is continuously updated and reflects the current status as a summary. When viewing this page, please note that past emails may contain outdated information.'
+      back: 'Back to the sponsorship portal'
+      intro: 'Announcements the organizers sent you by email, newest first. Their current status is on the %{link}.'
+      portal: 'sponsorship portal'
 
   pass_redemptions:
     index:
@@ -586,10 +589,6 @@ en:
       reason: 'Reason'
       registration_reference: 'Registration'
       back: 'Back to Pass Redemptions'
-
-    # Exhibitions and events
-
-    # Broadcasts and passes
 
     # Expense reports
 

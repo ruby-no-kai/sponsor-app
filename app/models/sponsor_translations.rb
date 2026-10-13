@@ -29,6 +29,7 @@ module SponsorTranslations
     # Exhibitions and events
 
     # Broadcasts and passes
+    'broadcasts',
 
     # Expense reports
   ].freeze #: Array[String]

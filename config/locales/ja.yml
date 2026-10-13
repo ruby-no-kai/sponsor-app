@@ -513,6 +513,9 @@ ja:
         not_individual_emails_html: '%{contact_email} 等との個別のメールでのやり取りや記録は含まれていません。'
         sponsorship_portal: 'スポンサーポータル'
         announcements_updated_html: '%{link}のお知らせ一覧はメール配信と平行して、最新の情報を反映するよう更新しています。本ページを参照する際は、過去のメールには古くなった内容を含む可能性があるためご注意ください。'
+      back: 'スポンサーポータルへ戻る'
+      intro: '運営チームからメールで配信したお知らせを新しい順に表示しています。最新の状況は%{link}をご確認ください。'
+      portal: 'スポンサーポータル'
 
   pass_redemptions:
     index:
@@ -587,10 +590,6 @@ ja:
       reason: '理由'
       registration_reference: '登録'
       back: '利用状況へ戻る'
-
-    # Exhibitions and events
-
-    # Broadcasts and passes
 
     # Expense reports
 
