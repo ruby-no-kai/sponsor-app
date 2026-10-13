@@ -4,7 +4,7 @@
 
 import type { GenFile, GenService } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { CompleteSponsorshipAssetUploadRequestSchema, CompleteSponsorshipAssetUploadResponseSchema, CreateSponsorshipAssetUploadRequestSchema, CreateSponsorshipAssetUploadResponseSchema, InitiateSponsorshipAssetUpdateRequestSchema, InitiateSponsorshipAssetUpdateResponseSchema } from "./sponsor_applications_pb.ts";
+import type { CompleteSponsorshipAssetUploadRequestSchema, CompleteSponsorshipAssetUploadResponseSchema, CreateSponsorshipAssetUploadRequestSchema, CreateSponsorshipAssetUploadResponseSchema, CreateSponsorshipRequestSchema, CreateSponsorshipResponseSchema, GetApplicationFormRequestSchema, GetApplicationFormResponseSchema, InitiateSponsorshipAssetUpdateRequestSchema, InitiateSponsorshipAssetUpdateResponseSchema } from "./sponsor_applications_pb.ts";
 import { file_rubykaigi_sponsor_app_sponsor_applications } from "./sponsor_applications_pb.ts";
 import type { GetSponsorshipRequestSchema, GetSponsorshipResponseSchema, GetTranslationsRequestSchema, GetTranslationsResponseSchema, ListOpenConferencesRequestSchema, ListOpenConferencesResponseSchema, SetLocaleRequestSchema, SetLocaleResponseSchema } from "./sponsor_shell_pb.ts";
 import { file_rubykaigi_sponsor_app_sponsor_shell } from "./sponsor_shell_pb.ts";
@@ -15,7 +15,7 @@ import { file_rubykaigi_sponsor_app_sponsor_viewer } from "./sponsor_viewer_pb.t
  * Describes the file rubykaigi/sponsor_app/sponsor_service.proto.
  */
 export const file_rubykaigi_sponsor_app_sponsor_service: GenFile = /*@__PURE__*/
-  fileDesc("CitydWJ5a2FpZ2kvc3BvbnNvcl9hcHAvc3BvbnNvcl9zZXJ2aWNlLnByb3RvEhVydWJ5a2FpZ2kuc3BvbnNvcl9hcHAy+AgKDlNwb25zb3JTZXJ2aWNlEnUKD0dldFRyYW5zbGF0aW9ucxItLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5HZXRUcmFuc2xhdGlvbnNSZXF1ZXN0Gi4ucnVieWthaWdpLnNwb25zb3JfYXBwLkdldFRyYW5zbGF0aW9uc1Jlc3BvbnNlIgOQAgESXgoJU2V0TG9jYWxlEicucnVieWthaWdpLnNwb25zb3JfYXBwLlNldExvY2FsZVJlcXVlc3QaKC5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuU2V0TG9jYWxlUmVzcG9uc2USgQEKE0xpc3RPcGVuQ29uZmVyZW5jZXMSMS5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuTGlzdE9wZW5Db25mZXJlbmNlc1JlcXVlc3QaMi5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuTGlzdE9wZW5Db25mZXJlbmNlc1Jlc3BvbnNlIgOQAgEScgoOR2V0U3BvbnNvcnNoaXASLC5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuR2V0U3BvbnNvcnNoaXBSZXF1ZXN0Gi0ucnVieWthaWdpLnNwb25zb3JfYXBwLkdldFNwb25zb3JzaGlwUmVzcG9uc2UiA5ACARKXAQocQ3JlYXRlU3BvbnNvcnNoaXBBc3NldFVwbG9hZBI6LnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5DcmVhdGVTcG9uc29yc2hpcEFzc2V0VXBsb2FkUmVxdWVzdBo7LnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5DcmVhdGVTcG9uc29yc2hpcEFzc2V0VXBsb2FkUmVzcG9uc2USnQEKHkluaXRpYXRlU3BvbnNvcnNoaXBBc3NldFVwZGF0ZRI8LnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5Jbml0aWF0ZVNwb25zb3JzaGlwQXNzZXRVcGRhdGVSZXF1ZXN0Gj0ucnVieWthaWdpLnNwb25zb3JfYXBwLkluaXRpYXRlU3BvbnNvcnNoaXBBc3NldFVwZGF0ZVJlc3BvbnNlEp0BCh5Db21wbGV0ZVNwb25zb3JzaGlwQXNzZXRVcGxvYWQSPC5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuQ29tcGxldGVTcG9uc29yc2hpcEFzc2V0VXBsb2FkUmVxdWVzdBo9LnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5Db21wbGV0ZVNwb25zb3JzaGlwQXNzZXRVcGxvYWRSZXNwb25zZRJjCglHZXRWaWV3ZXISJy5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuR2V0Vmlld2VyUmVxdWVzdBooLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5HZXRWaWV3ZXJSZXNwb25zZSIDkAIBElgKB1NpZ25PdXQSJS5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuU2lnbk91dFJlcXVlc3QaJi5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuU2lnbk91dFJlc3BvbnNlQhHqAg5Sazo6U3BvbnNvckFwcGIGcHJvdG8z", [file_rubykaigi_sponsor_app_sponsor_applications, file_rubykaigi_sponsor_app_sponsor_shell, file_rubykaigi_sponsor_app_sponsor_viewer]);
+  fileDesc("CitydWJ5a2FpZ2kvc3BvbnNvcl9hcHAvc3BvbnNvcl9zZXJ2aWNlLnByb3RvEhVydWJ5a2FpZ2kuc3BvbnNvcl9hcHAy8AoKDlNwb25zb3JTZXJ2aWNlEnUKD0dldFRyYW5zbGF0aW9ucxItLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5HZXRUcmFuc2xhdGlvbnNSZXF1ZXN0Gi4ucnVieWthaWdpLnNwb25zb3JfYXBwLkdldFRyYW5zbGF0aW9uc1Jlc3BvbnNlIgOQAgESXgoJU2V0TG9jYWxlEicucnVieWthaWdpLnNwb25zb3JfYXBwLlNldExvY2FsZVJlcXVlc3QaKC5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuU2V0TG9jYWxlUmVzcG9uc2USgQEKE0xpc3RPcGVuQ29uZmVyZW5jZXMSMS5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuTGlzdE9wZW5Db25mZXJlbmNlc1JlcXVlc3QaMi5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuTGlzdE9wZW5Db25mZXJlbmNlc1Jlc3BvbnNlIgOQAgEScgoOR2V0U3BvbnNvcnNoaXASLC5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuR2V0U3BvbnNvcnNoaXBSZXF1ZXN0Gi0ucnVieWthaWdpLnNwb25zb3JfYXBwLkdldFNwb25zb3JzaGlwUmVzcG9uc2UiA5ACARJ+ChJHZXRBcHBsaWNhdGlvbkZvcm0SMC5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuR2V0QXBwbGljYXRpb25Gb3JtUmVxdWVzdBoxLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5HZXRBcHBsaWNhdGlvbkZvcm1SZXNwb25zZSIDkAIBEnYKEUNyZWF0ZVNwb25zb3JzaGlwEi8ucnVieWthaWdpLnNwb25zb3JfYXBwLkNyZWF0ZVNwb25zb3JzaGlwUmVxdWVzdBowLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5DcmVhdGVTcG9uc29yc2hpcFJlc3BvbnNlEpcBChxDcmVhdGVTcG9uc29yc2hpcEFzc2V0VXBsb2FkEjoucnVieWthaWdpLnNwb25zb3JfYXBwLkNyZWF0ZVNwb25zb3JzaGlwQXNzZXRVcGxvYWRSZXF1ZXN0GjsucnVieWthaWdpLnNwb25zb3JfYXBwLkNyZWF0ZVNwb25zb3JzaGlwQXNzZXRVcGxvYWRSZXNwb25zZRKdAQoeSW5pdGlhdGVTcG9uc29yc2hpcEFzc2V0VXBkYXRlEjwucnVieWthaWdpLnNwb25zb3JfYXBwLkluaXRpYXRlU3BvbnNvcnNoaXBBc3NldFVwZGF0ZVJlcXVlc3QaPS5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuSW5pdGlhdGVTcG9uc29yc2hpcEFzc2V0VXBkYXRlUmVzcG9uc2USnQEKHkNvbXBsZXRlU3BvbnNvcnNoaXBBc3NldFVwbG9hZBI8LnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5Db21wbGV0ZVNwb25zb3JzaGlwQXNzZXRVcGxvYWRSZXF1ZXN0Gj0ucnVieWthaWdpLnNwb25zb3JfYXBwLkNvbXBsZXRlU3BvbnNvcnNoaXBBc3NldFVwbG9hZFJlc3BvbnNlEmMKCUdldFZpZXdlchInLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5HZXRWaWV3ZXJSZXF1ZXN0GigucnVieWthaWdpLnNwb25zb3JfYXBwLkdldFZpZXdlclJlc3BvbnNlIgOQAgESWAoHU2lnbk91dBIlLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5TaWduT3V0UmVxdWVzdBomLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5TaWduT3V0UmVzcG9uc2VCEeoCDlJrOjpTcG9uc29yQXBwYgZwcm90bzM", [file_rubykaigi_sponsor_app_sponsor_applications, file_rubykaigi_sponsor_app_sponsor_shell, file_rubykaigi_sponsor_app_sponsor_viewer]);
 
 /**
  * The sponsor area: applying for a sponsorship and managing it afterwards.
@@ -84,6 +84,35 @@ export const SponsorService: GenService<{
     methodKind: "unary";
     input: typeof GetSponsorshipRequestSchema;
     output: typeof GetSponsorshipResponseSchema;
+  },
+  /**
+   * Returns a conference's application form, with what a new application starts from. Answers
+   * without a session too. A hidden conference answers `not_found`, as an unknown one does, unless
+   * the request carries its invitation code or the signed-in contact sponsors it already. Answers
+   * `failed_precondition` while the organizers have not described the form, unless it has only its
+   * conference.
+   *
+   * @generated from rpc rubykaigi.sponsor_app.SponsorService.GetApplicationForm
+   */
+  getApplicationForm: {
+    methodKind: "unary";
+    input: typeof GetApplicationFormRequestSchema;
+    output: typeof GetApplicationFormResponseSchema;
+  },
+  /**
+   * Applies for a sponsorship of a conference, and signs this browser in as its contact. Answers
+   * without a session too, and a hidden conference takes its invitation code as
+   * GetApplicationForm does. Answers `failed_precondition` when the signed-in contact has applied
+   * already, the conference takes no applications (unless this browser is signed in to the staff
+   * area too) or its form is not described, and `aborted` when an application from the same
+   * organization lands first.
+   *
+   * @generated from rpc rubykaigi.sponsor_app.SponsorService.CreateSponsorship
+   */
+  createSponsorship: {
+    methodKind: "unary";
+    input: typeof CreateSponsorshipRequestSchema;
+    output: typeof CreateSponsorshipResponseSchema;
   },
   /**
    * Starts uploading a logo for a new application. Answers without a session too, keeping the file
