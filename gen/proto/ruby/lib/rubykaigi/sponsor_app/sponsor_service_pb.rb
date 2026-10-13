@@ -4,10 +4,11 @@
 
 require 'google/protobuf'
 
+require 'rubykaigi/sponsor_app/sponsor_shell_pb'
 require 'rubykaigi/sponsor_app/sponsor_viewer_pb'
 
 
-descriptor_data = "\n+rubykaigi/sponsor_app/sponsor_service.proto\x12\x15rubykaigi.sponsor_app\x1a*rubykaigi/sponsor_app/sponsor_viewer.proto2u\n\x0eSponsorService\x12\x63\n\tGetViewer\x12\'.rubykaigi.sponsor_app.GetViewerRequest\x1a(.rubykaigi.sponsor_app.GetViewerResponse\"\x03\x90\x02\x01\x42\x11\xea\x02\x0eRk::SponsorAppb\x06proto3"
+descriptor_data = "\n+rubykaigi/sponsor_app/sponsor_service.proto\x12\x15rubykaigi.sponsor_app\x1a)rubykaigi/sponsor_app/sponsor_shell.proto\x1a*rubykaigi/sponsor_app/sponsor_viewer.proto2\xcc\x02\n\x0eSponsorService\x12u\n\x0fGetTranslations\x12-.rubykaigi.sponsor_app.GetTranslationsRequest\x1a..rubykaigi.sponsor_app.GetTranslationsResponse\"\x03\x90\x02\x01\x12^\n\tSetLocale\x12\'.rubykaigi.sponsor_app.SetLocaleRequest\x1a(.rubykaigi.sponsor_app.SetLocaleResponse\x12\x63\n\tGetViewer\x12\'.rubykaigi.sponsor_app.GetViewerRequest\x1a(.rubykaigi.sponsor_app.GetViewerResponse\"\x03\x90\x02\x01\x42\x11\xea\x02\x0eRk::SponsorAppb\x06proto3"
 
 pool = ::Google::Protobuf::DescriptorPool.generated_pool
 pool.add_serialized_file(descriptor_data)

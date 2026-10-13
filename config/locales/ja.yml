@@ -87,6 +87,22 @@ ja:
       sponsorships_switch: '申込済みのスポンサーシップ'
       login: 'ログイン'
       logout: 'ログアウト'
+      site_name: '%{org_name} スポンサーポータル'
+      menu: 'メニュー'
+      back_to_portal: 'スポンサーポータルへ戻る'
+      language: '言語'
+      language_names:
+        en: 'English'
+        ja: '日本語'
+      staff_mode: 'STAFF MODE'
+      not_found:
+        title: 'ページが見つかりません'
+        description: 'このアドレスにページはありません。'
+      error:
+        title: 'エラーが発生しました'
+        description: '時間をおいて再度お試しください。解決しない場合は、「詳細」にあるリクエスト ID を添えて運営チームへお問い合わせください。'
+        details: '詳細'
+        request_id: 'リクエスト ID: %{request_id}'
 
   root:
     index:
@@ -506,6 +522,14 @@ ja:
       reason: '理由'
       registration_reference: '登録'
       back: '利用状況へ戻る'
+
+    # Applications
+
+    # Exhibitions and events
+
+    # Broadcasts and passes
+
+    # Expense reports
 
   # Keyed by the identifier each ProblemType value publishes, with dashes as underscores.
   problem_details:
