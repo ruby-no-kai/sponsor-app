@@ -148,6 +148,7 @@ ja:
       title: スポンサー申込
     edit:
       title: 申込内容の編集
+      amendment_availability: "%{ts} まで修正することができます。"
     form:
       optional: '(任意)'
       header: '%{name} スポンサーシップ申込フォーム'
@@ -206,6 +207,10 @@ ja:
         複数ファイルになる場合、zip 形式で圧縮ください (ロゴのガイドラインがある場合や、RGB/CMYK 両方のカラーモードでの提供を希望する場合など)。ファイルを1つのみ提出される場合は RGB カラーモードのファイルをご提出ください。
       others_help: |
         その他に連絡事項があれば下記へご記入ください。
+      tickets: 'チケット'
+      tickets_included_in_plan: 'プランに含まれる枚数'
+      tickets_additionally_request: '追加で希望する枚数'
+      tickets_total: '合計'
       note: 'その他の連絡事項'
       policies: 'ポリシー'
       submit: '送信'
@@ -302,8 +307,6 @@ ja:
         event_action: 'イベントを開く'
         not_confirmed: '申し込みはまだ確定していません'
         not_confirmed_action: '申込内容を修正する'
-    edit:
-      amendment_availability: "%{ts} まで修正することができます。"
   expense_reports:
     show:
       title: 経費報告
