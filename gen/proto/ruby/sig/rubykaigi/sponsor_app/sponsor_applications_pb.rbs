@@ -1020,6 +1020,133 @@ module Rk
           ("sponsorship" name, ::Rk::SponsorApp::Sponsorship? value) -> void
     end
 
+    # Request for SponsorService.GetSponsorshipApplication.
+    class GetSponsorshipApplicationRequest < ::Google::Protobuf::AbstractMessage
+      include ::Google::Protobuf::_MessageClass[::Rk::SponsorApp::GetSponsorshipApplicationRequest]
+
+      # Slug of the conference, such as "rubykaigi2048".
+      attr_reader conference_slug(): ::String
+      attr_writer conference_slug(): ::String | ::Symbol
+      def clear_conference_slug: () -> void
+
+      type init_map = {
+        conference_slug: (::String | ::Symbol)?,
+        "conference_slug" => (::String | ::Symbol)?,
+      }
+
+      def initialize: (?init_map initial_value) -> void
+
+      def []:
+          ("conference_slug" name) -> ::String
+
+      def []=:
+          ("conference_slug" name, (::String | ::Symbol) value) -> void
+    end
+
+    # Response for SponsorService.GetSponsorshipApplication.
+    class GetSponsorshipApplicationResponse < ::Google::Protobuf::AbstractMessage
+      include ::Google::Protobuf::_MessageClass[::Rk::SponsorApp::GetSponsorshipApplicationResponse]
+
+      # The form.
+      attr_accessor form(): ::Rk::SponsorApp::ApplicationForm?
+      def has_form?: () -> bool
+      def clear_form: () -> void
+
+      # The answers as they stand.
+      attr_accessor application(): ::Rk::SponsorApp::SponsorshipApplication?
+      def has_application?: () -> bool
+      def clear_application: () -> void
+
+      # Whether the sponsor may still change the application. Once false, UpdateSponsorship refuses
+      # every change.
+      attr_accessor amendment_open(): bool
+      def clear_amendment_open: () -> void
+
+      # Whether the application is accepted, which fixes its plan.
+      attr_accessor accepted(): bool
+      def clear_accepted: () -> void
+
+      type init_map = {
+        form: (::Rk::SponsorApp::ApplicationForm | ::Rk::SponsorApp::ApplicationForm::init_map)?,
+        "form" => (::Rk::SponsorApp::ApplicationForm | ::Rk::SponsorApp::ApplicationForm::init_map)?,
+        application: (::Rk::SponsorApp::SponsorshipApplication | ::Rk::SponsorApp::SponsorshipApplication::init_map)?,
+        "application" => (::Rk::SponsorApp::SponsorshipApplication | ::Rk::SponsorApp::SponsorshipApplication::init_map)?,
+        amendment_open: bool?,
+        "amendment_open" => bool?,
+        accepted: bool?,
+        "accepted" => bool?,
+      }
+
+      def initialize: (?init_map initial_value) -> void
+
+      def []:
+          ("form" name) -> ::Rk::SponsorApp::ApplicationForm?
+        | ("application" name) -> ::Rk::SponsorApp::SponsorshipApplication?
+        | ("amendment_open" name) -> bool
+        | ("accepted" name) -> bool
+
+      def []=:
+          ("form" name, ::Rk::SponsorApp::ApplicationForm? value) -> void
+        | ("application" name, ::Rk::SponsorApp::SponsorshipApplication? value) -> void
+        | ("amendment_open" name, bool value) -> void
+        | ("accepted" name, bool value) -> void
+    end
+
+    # Request for SponsorService.UpdateSponsorship.
+    class UpdateSponsorshipRequest < ::Google::Protobuf::AbstractMessage
+      include ::Google::Protobuf::_MessageClass[::Rk::SponsorApp::UpdateSponsorshipRequest]
+
+      # Slug of the conference, such as "rubykaigi2048".
+      attr_reader conference_slug(): ::String
+      attr_writer conference_slug(): ::String | ::Symbol
+      def clear_conference_slug: () -> void
+
+      # Every answer, replacing what is stored.
+      attr_accessor input(): ::Rk::SponsorApp::SponsorshipInput?
+      def has_input?: () -> bool
+      def clear_input: () -> void
+
+      type init_map = {
+        conference_slug: (::String | ::Symbol)?,
+        "conference_slug" => (::String | ::Symbol)?,
+        input: (::Rk::SponsorApp::SponsorshipInput | ::Rk::SponsorApp::SponsorshipInput::init_map)?,
+        "input" => (::Rk::SponsorApp::SponsorshipInput | ::Rk::SponsorApp::SponsorshipInput::init_map)?,
+      }
+
+      def initialize: (?init_map initial_value) -> void
+
+      def []:
+          ("conference_slug" name) -> ::String
+        | ("input" name) -> ::Rk::SponsorApp::SponsorshipInput?
+
+      def []=:
+          ("conference_slug" name, (::String | ::Symbol) value) -> void
+        | ("input" name, ::Rk::SponsorApp::SponsorshipInput? value) -> void
+    end
+
+    # Response for SponsorService.UpdateSponsorship.
+    class UpdateSponsorshipResponse < ::Google::Protobuf::AbstractMessage
+      include ::Google::Protobuf::_MessageClass[::Rk::SponsorApp::UpdateSponsorshipResponse]
+
+      # The sponsorship as updated.
+      attr_accessor sponsorship(): ::Rk::SponsorApp::Sponsorship?
+      def has_sponsorship?: () -> bool
+      def clear_sponsorship: () -> void
+
+      type init_map = {
+        sponsorship: (::Rk::SponsorApp::Sponsorship | ::Rk::SponsorApp::Sponsorship::init_map)?,
+        "sponsorship" => (::Rk::SponsorApp::Sponsorship | ::Rk::SponsorApp::Sponsorship::init_map)?,
+      }
+
+      def initialize: (?init_map initial_value) -> void
+
+      def []:
+          ("sponsorship" name) -> ::Rk::SponsorApp::Sponsorship?
+
+      def []=:
+          ("sponsorship" name, ::Rk::SponsorApp::Sponsorship? value) -> void
+    end
+
     # Request for SponsorService.CreateSponsorshipAssetUpload.
     class CreateSponsorshipAssetUploadRequest < ::Google::Protobuf::AbstractMessage
       include ::Google::Protobuf::_MessageClass[::Rk::SponsorApp::CreateSponsorshipAssetUploadRequest]
@@ -1254,6 +1381,10 @@ module Google
         | ("rubykaigi.sponsor_app.GetApplicationFormResponse" name) -> (::Google::Protobuf::Descriptor & ::Google::Protobuf::_SpecificDescriptor[singleton(::Rk::SponsorApp::GetApplicationFormResponse)])
         | ("rubykaigi.sponsor_app.CreateSponsorshipRequest" name) -> (::Google::Protobuf::Descriptor & ::Google::Protobuf::_SpecificDescriptor[singleton(::Rk::SponsorApp::CreateSponsorshipRequest)])
         | ("rubykaigi.sponsor_app.CreateSponsorshipResponse" name) -> (::Google::Protobuf::Descriptor & ::Google::Protobuf::_SpecificDescriptor[singleton(::Rk::SponsorApp::CreateSponsorshipResponse)])
+        | ("rubykaigi.sponsor_app.GetSponsorshipApplicationRequest" name) -> (::Google::Protobuf::Descriptor & ::Google::Protobuf::_SpecificDescriptor[singleton(::Rk::SponsorApp::GetSponsorshipApplicationRequest)])
+        | ("rubykaigi.sponsor_app.GetSponsorshipApplicationResponse" name) -> (::Google::Protobuf::Descriptor & ::Google::Protobuf::_SpecificDescriptor[singleton(::Rk::SponsorApp::GetSponsorshipApplicationResponse)])
+        | ("rubykaigi.sponsor_app.UpdateSponsorshipRequest" name) -> (::Google::Protobuf::Descriptor & ::Google::Protobuf::_SpecificDescriptor[singleton(::Rk::SponsorApp::UpdateSponsorshipRequest)])
+        | ("rubykaigi.sponsor_app.UpdateSponsorshipResponse" name) -> (::Google::Protobuf::Descriptor & ::Google::Protobuf::_SpecificDescriptor[singleton(::Rk::SponsorApp::UpdateSponsorshipResponse)])
         | ("rubykaigi.sponsor_app.CreateSponsorshipAssetUploadRequest" name) -> (::Google::Protobuf::Descriptor & ::Google::Protobuf::_SpecificDescriptor[singleton(::Rk::SponsorApp::CreateSponsorshipAssetUploadRequest)])
         | ("rubykaigi.sponsor_app.CreateSponsorshipAssetUploadResponse" name) -> (::Google::Protobuf::Descriptor & ::Google::Protobuf::_SpecificDescriptor[singleton(::Rk::SponsorApp::CreateSponsorshipAssetUploadResponse)])
         | ("rubykaigi.sponsor_app.InitiateSponsorshipAssetUpdateRequest" name) -> (::Google::Protobuf::Descriptor & ::Google::Protobuf::_SpecificDescriptor[singleton(::Rk::SponsorApp::InitiateSponsorshipAssetUpdateRequest)])
