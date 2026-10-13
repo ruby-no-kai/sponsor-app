@@ -144,6 +144,290 @@ module Rk
       def []=:
           ("report" name, ::Rk::SponsorApp::ExpenseReport? value) -> void
     end
+
+    # Request for SponsorService.CreateExpenseLineItem.
+    class CreateExpenseLineItemRequest < ::Google::Protobuf::AbstractMessage
+      include ::Google::Protobuf::_MessageClass[::Rk::SponsorApp::CreateExpenseLineItemRequest]
+
+      # Slug of the conference, such as "rubykaigi2048".
+      attr_reader conference_slug(): ::String
+      attr_writer conference_slug(): ::String | ::Symbol
+      def clear_conference_slug: () -> void
+
+      # The line item to add.
+      attr_accessor input(): ::Rk::SponsorApp::ExpenseLineItemInput?
+      def has_input?: () -> bool
+      def clear_input: () -> void
+
+      type init_map = {
+        conference_slug: (::String | ::Symbol)?,
+        "conference_slug" => (::String | ::Symbol)?,
+        input: (::Rk::SponsorApp::ExpenseLineItemInput | ::Rk::SponsorApp::ExpenseLineItemInput::init_map)?,
+        "input" => (::Rk::SponsorApp::ExpenseLineItemInput | ::Rk::SponsorApp::ExpenseLineItemInput::init_map)?,
+      }
+
+      def initialize: (?init_map initial_value) -> void
+
+      def []:
+          ("conference_slug" name) -> ::String
+        | ("input" name) -> ::Rk::SponsorApp::ExpenseLineItemInput?
+
+      def []=:
+          ("conference_slug" name, (::String | ::Symbol) value) -> void
+        | ("input" name, ::Rk::SponsorApp::ExpenseLineItemInput? value) -> void
+    end
+
+    # Response for SponsorService.CreateExpenseLineItem.
+    class CreateExpenseLineItemResponse < ::Google::Protobuf::AbstractMessage
+      include ::Google::Protobuf::_MessageClass[::Rk::SponsorApp::CreateExpenseLineItemResponse]
+
+      # The line item added.
+      attr_accessor line_item(): ::Rk::SponsorApp::ExpenseLineItem?
+      def has_line_item?: () -> bool
+      def clear_line_item: () -> void
+
+      # The report as changed, with its totals recalculated.
+      attr_accessor report(): ::Rk::SponsorApp::ExpenseReport?
+      def has_report?: () -> bool
+      def clear_report: () -> void
+
+      type init_map = {
+        line_item: (::Rk::SponsorApp::ExpenseLineItem | ::Rk::SponsorApp::ExpenseLineItem::init_map)?,
+        "line_item" => (::Rk::SponsorApp::ExpenseLineItem | ::Rk::SponsorApp::ExpenseLineItem::init_map)?,
+        report: (::Rk::SponsorApp::ExpenseReport | ::Rk::SponsorApp::ExpenseReport::init_map)?,
+        "report" => (::Rk::SponsorApp::ExpenseReport | ::Rk::SponsorApp::ExpenseReport::init_map)?,
+      }
+
+      def initialize: (?init_map initial_value) -> void
+
+      def []:
+          ("line_item" name) -> ::Rk::SponsorApp::ExpenseLineItem?
+        | ("report" name) -> ::Rk::SponsorApp::ExpenseReport?
+
+      def []=:
+          ("line_item" name, ::Rk::SponsorApp::ExpenseLineItem? value) -> void
+        | ("report" name, ::Rk::SponsorApp::ExpenseReport? value) -> void
+    end
+
+    # Request for SponsorService.UpdateExpenseLineItem.
+    class UpdateExpenseLineItemRequest < ::Google::Protobuf::AbstractMessage
+      include ::Google::Protobuf::_MessageClass[::Rk::SponsorApp::UpdateExpenseLineItemRequest]
+
+      # Slug of the conference, such as "rubykaigi2048".
+      attr_reader conference_slug(): ::String
+      attr_writer conference_slug(): ::String | ::Symbol
+      def clear_conference_slug: () -> void
+
+      # ID of a line item of the sponsorship's expense report.
+      attr_reader line_item_id(): ::Integer
+      attr_writer line_item_id(): ::Integer | ::Float
+      def clear_line_item_id: () -> void
+
+      # The line item's writable fields.
+      attr_accessor input(): ::Rk::SponsorApp::ExpenseLineItemInput?
+      def has_input?: () -> bool
+      def clear_input: () -> void
+
+      type init_map = {
+        conference_slug: (::String | ::Symbol)?,
+        "conference_slug" => (::String | ::Symbol)?,
+        line_item_id: (::Integer | ::Float)?,
+        "line_item_id" => (::Integer | ::Float)?,
+        input: (::Rk::SponsorApp::ExpenseLineItemInput | ::Rk::SponsorApp::ExpenseLineItemInput::init_map)?,
+        "input" => (::Rk::SponsorApp::ExpenseLineItemInput | ::Rk::SponsorApp::ExpenseLineItemInput::init_map)?,
+      }
+
+      def initialize: (?init_map initial_value) -> void
+
+      def []:
+          ("conference_slug" name) -> ::String
+        | ("line_item_id" name) -> ::Integer
+        | ("input" name) -> ::Rk::SponsorApp::ExpenseLineItemInput?
+
+      def []=:
+          ("conference_slug" name, (::String | ::Symbol) value) -> void
+        | ("line_item_id" name, (::Integer | ::Float) value) -> void
+        | ("input" name, ::Rk::SponsorApp::ExpenseLineItemInput? value) -> void
+    end
+
+    # Response for SponsorService.UpdateExpenseLineItem.
+    class UpdateExpenseLineItemResponse < ::Google::Protobuf::AbstractMessage
+      include ::Google::Protobuf::_MessageClass[::Rk::SponsorApp::UpdateExpenseLineItemResponse]
+
+      # The line item as updated.
+      attr_accessor line_item(): ::Rk::SponsorApp::ExpenseLineItem?
+      def has_line_item?: () -> bool
+      def clear_line_item: () -> void
+
+      # The report as changed, with its totals recalculated.
+      attr_accessor report(): ::Rk::SponsorApp::ExpenseReport?
+      def has_report?: () -> bool
+      def clear_report: () -> void
+
+      type init_map = {
+        line_item: (::Rk::SponsorApp::ExpenseLineItem | ::Rk::SponsorApp::ExpenseLineItem::init_map)?,
+        "line_item" => (::Rk::SponsorApp::ExpenseLineItem | ::Rk::SponsorApp::ExpenseLineItem::init_map)?,
+        report: (::Rk::SponsorApp::ExpenseReport | ::Rk::SponsorApp::ExpenseReport::init_map)?,
+        "report" => (::Rk::SponsorApp::ExpenseReport | ::Rk::SponsorApp::ExpenseReport::init_map)?,
+      }
+
+      def initialize: (?init_map initial_value) -> void
+
+      def []:
+          ("line_item" name) -> ::Rk::SponsorApp::ExpenseLineItem?
+        | ("report" name) -> ::Rk::SponsorApp::ExpenseReport?
+
+      def []=:
+          ("line_item" name, ::Rk::SponsorApp::ExpenseLineItem? value) -> void
+        | ("report" name, ::Rk::SponsorApp::ExpenseReport? value) -> void
+    end
+
+    # Request for SponsorService.DeleteExpenseLineItem.
+    class DeleteExpenseLineItemRequest < ::Google::Protobuf::AbstractMessage
+      include ::Google::Protobuf::_MessageClass[::Rk::SponsorApp::DeleteExpenseLineItemRequest]
+
+      # Slug of the conference, such as "rubykaigi2048".
+      attr_reader conference_slug(): ::String
+      attr_writer conference_slug(): ::String | ::Symbol
+      def clear_conference_slug: () -> void
+
+      # ID of a line item of the sponsorship's expense report.
+      attr_reader line_item_id(): ::Integer
+      attr_writer line_item_id(): ::Integer | ::Float
+      def clear_line_item_id: () -> void
+
+      type init_map = {
+        conference_slug: (::String | ::Symbol)?,
+        "conference_slug" => (::String | ::Symbol)?,
+        line_item_id: (::Integer | ::Float)?,
+        "line_item_id" => (::Integer | ::Float)?,
+      }
+
+      def initialize: (?init_map initial_value) -> void
+
+      def []:
+          ("conference_slug" name) -> ::String
+        | ("line_item_id" name) -> ::Integer
+
+      def []=:
+          ("conference_slug" name, (::String | ::Symbol) value) -> void
+        | ("line_item_id" name, (::Integer | ::Float) value) -> void
+    end
+
+    # Response for SponsorService.DeleteExpenseLineItem.
+    class DeleteExpenseLineItemResponse < ::Google::Protobuf::AbstractMessage
+      include ::Google::Protobuf::_MessageClass[::Rk::SponsorApp::DeleteExpenseLineItemResponse]
+
+      # The report as changed, with its totals recalculated.
+      attr_accessor report(): ::Rk::SponsorApp::ExpenseReport?
+      def has_report?: () -> bool
+      def clear_report: () -> void
+
+      type init_map = {
+        report: (::Rk::SponsorApp::ExpenseReport | ::Rk::SponsorApp::ExpenseReport::init_map)?,
+        "report" => (::Rk::SponsorApp::ExpenseReport | ::Rk::SponsorApp::ExpenseReport::init_map)?,
+      }
+
+      def initialize: (?init_map initial_value) -> void
+
+      def []:
+          ("report" name) -> ::Rk::SponsorApp::ExpenseReport?
+
+      def []=:
+          ("report" name, ::Rk::SponsorApp::ExpenseReport? value) -> void
+    end
+
+    # Request for SponsorService.SubmitExpenseReport.
+    class SubmitExpenseReportRequest < ::Google::Protobuf::AbstractMessage
+      include ::Google::Protobuf::_MessageClass[::Rk::SponsorApp::SubmitExpenseReportRequest]
+
+      # Slug of the conference, such as "rubykaigi2048".
+      attr_reader conference_slug(): ::String
+      attr_writer conference_slug(): ::String | ::Symbol
+      def clear_conference_slug: () -> void
+
+      type init_map = {
+        conference_slug: (::String | ::Symbol)?,
+        "conference_slug" => (::String | ::Symbol)?,
+      }
+
+      def initialize: (?init_map initial_value) -> void
+
+      def []:
+          ("conference_slug" name) -> ::String
+
+      def []=:
+          ("conference_slug" name, (::String | ::Symbol) value) -> void
+    end
+
+    # Response for SponsorService.SubmitExpenseReport.
+    class SubmitExpenseReportResponse < ::Google::Protobuf::AbstractMessage
+      include ::Google::Protobuf::_MessageClass[::Rk::SponsorApp::SubmitExpenseReportResponse]
+
+      # The report as submitted, with its revision counted up.
+      attr_accessor report(): ::Rk::SponsorApp::ExpenseReport?
+      def has_report?: () -> bool
+      def clear_report: () -> void
+
+      type init_map = {
+        report: (::Rk::SponsorApp::ExpenseReport | ::Rk::SponsorApp::ExpenseReport::init_map)?,
+        "report" => (::Rk::SponsorApp::ExpenseReport | ::Rk::SponsorApp::ExpenseReport::init_map)?,
+      }
+
+      def initialize: (?init_map initial_value) -> void
+
+      def []:
+          ("report" name) -> ::Rk::SponsorApp::ExpenseReport?
+
+      def []=:
+          ("report" name, ::Rk::SponsorApp::ExpenseReport? value) -> void
+    end
+
+    # Request for SponsorService.WithdrawExpenseReportSubmission.
+    class WithdrawExpenseReportSubmissionRequest < ::Google::Protobuf::AbstractMessage
+      include ::Google::Protobuf::_MessageClass[::Rk::SponsorApp::WithdrawExpenseReportSubmissionRequest]
+
+      # Slug of the conference, such as "rubykaigi2048".
+      attr_reader conference_slug(): ::String
+      attr_writer conference_slug(): ::String | ::Symbol
+      def clear_conference_slug: () -> void
+
+      type init_map = {
+        conference_slug: (::String | ::Symbol)?,
+        "conference_slug" => (::String | ::Symbol)?,
+      }
+
+      def initialize: (?init_map initial_value) -> void
+
+      def []:
+          ("conference_slug" name) -> ::String
+
+      def []=:
+          ("conference_slug" name, (::String | ::Symbol) value) -> void
+    end
+
+    # Response for SponsorService.WithdrawExpenseReportSubmission.
+    class WithdrawExpenseReportSubmissionResponse < ::Google::Protobuf::AbstractMessage
+      include ::Google::Protobuf::_MessageClass[::Rk::SponsorApp::WithdrawExpenseReportSubmissionResponse]
+
+      # The report back as a draft.
+      attr_accessor report(): ::Rk::SponsorApp::ExpenseReport?
+      def has_report?: () -> bool
+      def clear_report: () -> void
+
+      type init_map = {
+        report: (::Rk::SponsorApp::ExpenseReport | ::Rk::SponsorApp::ExpenseReport::init_map)?,
+        "report" => (::Rk::SponsorApp::ExpenseReport | ::Rk::SponsorApp::ExpenseReport::init_map)?,
+      }
+
+      def initialize: (?init_map initial_value) -> void
+
+      def []:
+          ("report" name) -> ::Rk::SponsorApp::ExpenseReport?
+
+      def []=:
+          ("report" name, ::Rk::SponsorApp::ExpenseReport? value) -> void
+    end
   end
 end
 
@@ -157,6 +441,16 @@ module Google
         | ("rubykaigi.sponsor_app.CalculateExpenseReportResponse" name) -> (::Google::Protobuf::Descriptor & ::Google::Protobuf::_SpecificDescriptor[singleton(::Rk::SponsorApp::CalculateExpenseReportResponse)])
         | ("rubykaigi.sponsor_app.CreateExpenseReportRequest" name) -> (::Google::Protobuf::Descriptor & ::Google::Protobuf::_SpecificDescriptor[singleton(::Rk::SponsorApp::CreateExpenseReportRequest)])
         | ("rubykaigi.sponsor_app.CreateExpenseReportResponse" name) -> (::Google::Protobuf::Descriptor & ::Google::Protobuf::_SpecificDescriptor[singleton(::Rk::SponsorApp::CreateExpenseReportResponse)])
+        | ("rubykaigi.sponsor_app.CreateExpenseLineItemRequest" name) -> (::Google::Protobuf::Descriptor & ::Google::Protobuf::_SpecificDescriptor[singleton(::Rk::SponsorApp::CreateExpenseLineItemRequest)])
+        | ("rubykaigi.sponsor_app.CreateExpenseLineItemResponse" name) -> (::Google::Protobuf::Descriptor & ::Google::Protobuf::_SpecificDescriptor[singleton(::Rk::SponsorApp::CreateExpenseLineItemResponse)])
+        | ("rubykaigi.sponsor_app.UpdateExpenseLineItemRequest" name) -> (::Google::Protobuf::Descriptor & ::Google::Protobuf::_SpecificDescriptor[singleton(::Rk::SponsorApp::UpdateExpenseLineItemRequest)])
+        | ("rubykaigi.sponsor_app.UpdateExpenseLineItemResponse" name) -> (::Google::Protobuf::Descriptor & ::Google::Protobuf::_SpecificDescriptor[singleton(::Rk::SponsorApp::UpdateExpenseLineItemResponse)])
+        | ("rubykaigi.sponsor_app.DeleteExpenseLineItemRequest" name) -> (::Google::Protobuf::Descriptor & ::Google::Protobuf::_SpecificDescriptor[singleton(::Rk::SponsorApp::DeleteExpenseLineItemRequest)])
+        | ("rubykaigi.sponsor_app.DeleteExpenseLineItemResponse" name) -> (::Google::Protobuf::Descriptor & ::Google::Protobuf::_SpecificDescriptor[singleton(::Rk::SponsorApp::DeleteExpenseLineItemResponse)])
+        | ("rubykaigi.sponsor_app.SubmitExpenseReportRequest" name) -> (::Google::Protobuf::Descriptor & ::Google::Protobuf::_SpecificDescriptor[singleton(::Rk::SponsorApp::SubmitExpenseReportRequest)])
+        | ("rubykaigi.sponsor_app.SubmitExpenseReportResponse" name) -> (::Google::Protobuf::Descriptor & ::Google::Protobuf::_SpecificDescriptor[singleton(::Rk::SponsorApp::SubmitExpenseReportResponse)])
+        | ("rubykaigi.sponsor_app.WithdrawExpenseReportSubmissionRequest" name) -> (::Google::Protobuf::Descriptor & ::Google::Protobuf::_SpecificDescriptor[singleton(::Rk::SponsorApp::WithdrawExpenseReportSubmissionRequest)])
+        | ("rubykaigi.sponsor_app.WithdrawExpenseReportSubmissionResponse" name) -> (::Google::Protobuf::Descriptor & ::Google::Protobuf::_SpecificDescriptor[singleton(::Rk::SponsorApp::WithdrawExpenseReportSubmissionResponse)])
         | ...
     end
   end
