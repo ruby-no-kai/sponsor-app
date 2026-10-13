@@ -27,7 +27,8 @@ import {
   todoItems,
 } from "./dashboardView.ts";
 import type { TodoItem } from "./dashboardView.ts";
-import { dashboardPath, dashboardRedirect } from "./shellRedirects.ts";
+import { CreateExpenseReportButton } from "./CreateExpenseReportButton.tsx";
+import { dashboardPath, dashboardRedirect, expenseReportPath } from "./shellRedirects.ts";
 
 // TODO: show once the sponsor area is to offer what the HAML dashboard does not.
 const SHOW_TODO: boolean = false;
@@ -70,7 +71,7 @@ export default function Dashboard() {
       expenseReport: data.expenseReport,
       events: data.sponsorEvents?.events ?? [],
     },
-    { base, expenseReport: `${base}/expense_report` },
+    { base, expenseReport: expenseReportPath(slug) },
   );
 
   return (
@@ -96,7 +97,11 @@ export default function Dashboard() {
         <Column>
           <PlanCard sponsorship={sponsorship} />
           {sponsorship.customized && (
-            <ExpenseReportCard report={data.expenseReport} href={`${base}/expense_report`} />
+            <ExpenseReportCard
+              report={data.expenseReport}
+              slug={slug}
+              href={expenseReportPath(slug)}
+            />
           )}
           {data.tickets !== undefined && <TicketsCard tickets={data.tickets} base={base} />}
         </Column>
@@ -321,16 +326,20 @@ function PlanCard({ sponsorship }: { sponsorship: Sponsorship }) {
 
 function ExpenseReportCard({
   report,
+  slug,
   href,
 }: {
   report: ExpenseReportSummary | undefined;
+  slug: string;
   href: string;
 }) {
   const t = useT();
   if (report === undefined) {
     return (
       <Card title={t("sponsorships.show.expense_report.title")}>
-        <Text variant="secondary">{t("layouts.application.expense_report_not_created")}</Text>
+        <div>
+          <CreateExpenseReportButton slug={slug} />
+        </div>
       </Card>
     );
   }
