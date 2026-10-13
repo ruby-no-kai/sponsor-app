@@ -65,6 +65,8 @@ export const paths = {
   invoices: "/admin/conferences/:slug/invoices",
 
   // Sponsor: Shell
+  sponsorLanding: "/",
+  sponsorConferences: "/conferences",
 
   // Sponsor: Applications
 
