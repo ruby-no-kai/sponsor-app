@@ -5,7 +5,7 @@
 import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
 import { file_buf_validate_validate } from "../../buf/validate/validate_pb.ts";
-import type { ExpenseLineItem, ExpenseLineItemInput, ExpenseReport, ExpenseReport_Status, ExpenseReportCalculation, ExpenseReportReview_Action } from "./expense_report_pb.ts";
+import type { ExpenseFile, ExpenseFileUpload, ExpenseFileUploadInput, ExpenseLineItem, ExpenseLineItemInput, ExpenseReport, ExpenseReport_Status, ExpenseReportCalculation, ExpenseReportReview_Action } from "./expense_report_pb.ts";
 import { file_rubykaigi_sponsor_app_expense_report } from "./expense_report_pb.ts";
 import type { SponsorshipSummary } from "./sponsorship_summary_pb.ts";
 import { file_rubykaigi_sponsor_app_sponsorship_summary } from "./sponsorship_summary_pb.ts";
@@ -15,7 +15,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file rubykaigi/sponsor_app/admin_expense_reports.proto.
  */
 export const file_rubykaigi_sponsor_app_admin_expense_reports: GenFile = /*@__PURE__*/
-  fileDesc("CjFydWJ5a2FpZ2kvc3BvbnNvcl9hcHAvYWRtaW5fZXhwZW5zZV9yZXBvcnRzLnByb3RvEhVydWJ5a2FpZ2kuc3BvbnNvcl9hcHAigQMKFUV4cGVuc2VSZXBvcnRUYWJsZVJvdxI+CgtzcG9uc29yc2hpcBgBIAEoCzIpLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5TcG9uc29yc2hpcFN1bW1hcnkSIAoTZGlzcGxheWVkX3BsYW5fbmFtZRgCIAEoCUgAiAEBEhEKCXRvdGFsX2ZlZRgDIAEoCRJICgZyZXBvcnQYBCABKAsyMy5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuRXhwZW5zZVJlcG9ydFRhYmxlUm93LlJlcG9ydEgBiAEBGoUBCgZSZXBvcnQSOwoGc3RhdHVzGAEgASgOMisucnVieWthaWdpLnNwb25zb3JfYXBwLkV4cGVuc2VSZXBvcnQuU3RhdHVzEhQKDHRvdGFsX2Ftb3VudBgCIAEoCRIYChB0b3RhbF90YXhfYW1vdW50GAMgASgJEg4KBm9mZnNldBgEIAEoCUIWChRfZGlzcGxheWVkX3BsYW5fbmFtZUIJCgdfcmVwb3J0IowBChhFeHBlbnNlUmVwb3J0UmV2aWV3SW5wdXQSTgoGYWN0aW9uGAEgASgOMjEucnVieWthaWdpLnNwb25zb3JfYXBwLkV4cGVuc2VSZXBvcnRSZXZpZXcuQWN0aW9uQgu6SAjIAQGCAQIQARIUCgdjb21tZW50GAIgASgJSACIAQFCCgoIX2NvbW1lbnQiWQoeQWRtaW5MaXN0RXhwZW5zZVJlcG9ydHNSZXF1ZXN0EjcKD2NvbmZlcmVuY2Vfc2x1ZxgBIAEoCUIeukgbchkQATIVXlthLXowLTldW2EtejAtOV8tXSokIl0KH0FkbWluTGlzdEV4cGVuc2VSZXBvcnRzUmVzcG9uc2USOgoEcm93cxgBIAMoCzIsLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5FeHBlbnNlUmVwb3J0VGFibGVSb3cieAocQWRtaW5HZXRFeHBlbnNlUmVwb3J0UmVxdWVzdBI3Cg9jb25mZXJlbmNlX3NsdWcYASABKAlCHrpIG3IZEAEyFV5bYS16MC05XVthLXowLTlfLV0qJBIfCg5zcG9uc29yc2hpcF9pZBgCIAEoA0IHukgEIgIgACKVAQodQWRtaW5HZXRFeHBlbnNlUmVwb3J0UmVzcG9uc2USNAoGcmVwb3J0GAEgASgLMiQucnVieWthaWdpLnNwb25zb3JfYXBwLkV4cGVuc2VSZXBvcnQSPgoLc3BvbnNvcnNoaXAYAiABKAsyKS5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuU3BvbnNvcnNoaXBTdW1tYXJ5In4KIkFkbWluQ2FsY3VsYXRlRXhwZW5zZVJlcG9ydFJlcXVlc3QSNwoPY29uZmVyZW5jZV9zbHVnGAEgASgJQh66SBtyGRABMhVeW2EtejAtOV1bYS16MC05Xy1dKiQSHwoOc3BvbnNvcnNoaXBfaWQYAiABKANCB7pIBCICIAAiawojQWRtaW5DYWxjdWxhdGVFeHBlbnNlUmVwb3J0UmVzcG9uc2USRAoLY2FsY3VsYXRpb24YASABKAsyLy5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuRXhwZW5zZVJlcG9ydENhbGN1bGF0aW9uIsEBCiFBZG1pbkNyZWF0ZUV4cGVuc2VMaW5lSXRlbVJlcXVlc3QSNwoPY29uZmVyZW5jZV9zbHVnGAEgASgJQh66SBtyGRABMhVeW2EtejAtOV1bYS16MC05Xy1dKiQSHwoOc3BvbnNvcnNoaXBfaWQYAiABKANCB7pIBCICIAASQgoFaW5wdXQYAyABKAsyKy5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuRXhwZW5zZUxpbmVJdGVtSW5wdXRCBrpIA8gBASKVAQoiQWRtaW5DcmVhdGVFeHBlbnNlTGluZUl0ZW1SZXNwb25zZRI5CglsaW5lX2l0ZW0YASABKAsyJi5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuRXhwZW5zZUxpbmVJdGVtEjQKBnJlcG9ydBgCIAEoCzIkLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5FeHBlbnNlUmVwb3J0IuIBCiFBZG1pblVwZGF0ZUV4cGVuc2VMaW5lSXRlbVJlcXVlc3QSNwoPY29uZmVyZW5jZV9zbHVnGAEgASgJQh66SBtyGRABMhVeW2EtejAtOV1bYS16MC05Xy1dKiQSHwoOc3BvbnNvcnNoaXBfaWQYAiABKANCB7pIBCICIAASHwoMbGluZV9pdGVtX2lkGAMgASgDQgkwAbpIBCICIAASQgoFaW5wdXQYBCABKAsyKy5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuRXhwZW5zZUxpbmVJdGVtSW5wdXRCBrpIA8gBASKVAQoiQWRtaW5VcGRhdGVFeHBlbnNlTGluZUl0ZW1SZXNwb25zZRI5CglsaW5lX2l0ZW0YASABKAsyJi5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuRXhwZW5zZUxpbmVJdGVtEjQKBnJlcG9ydBgCIAEoCzIkLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5FeHBlbnNlUmVwb3J0Ip4BCiFBZG1pbkRlbGV0ZUV4cGVuc2VMaW5lSXRlbVJlcXVlc3QSNwoPY29uZmVyZW5jZV9zbHVnGAEgASgJQh66SBtyGRABMhVeW2EtejAtOV1bYS16MC05Xy1dKiQSHwoOc3BvbnNvcnNoaXBfaWQYAiABKANCB7pIBCICIAASHwoMbGluZV9pdGVtX2lkGAMgASgDQgkwAbpIBCICIAAiWgoiQWRtaW5EZWxldGVFeHBlbnNlTGluZUl0ZW1SZXNwb25zZRI0CgZyZXBvcnQYASABKAsyJC5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuRXhwZW5zZVJlcG9ydCLJAQolQWRtaW5DcmVhdGVFeHBlbnNlUmVwb3J0UmV2aWV3UmVxdWVzdBI3Cg9jb25mZXJlbmNlX3NsdWcYASABKAlCHrpIG3IZEAEyFV5bYS16MC05XVthLXowLTlfLV0qJBIfCg5zcG9uc29yc2hpcF9pZBgCIAEoA0IHukgEIgIgABJGCgVpbnB1dBgDIAEoCzIvLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5FeHBlbnNlUmVwb3J0UmV2aWV3SW5wdXRCBrpIA8gBASJeCiZBZG1pbkNyZWF0ZUV4cGVuc2VSZXBvcnRSZXZpZXdSZXNwb25zZRI0CgZyZXBvcnQYASABKAsyJC5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuRXhwZW5zZVJlcG9ydEIR6gIOUms6OlNwb25zb3JBcHBiBnByb3RvMw", [file_buf_validate_validate, file_rubykaigi_sponsor_app_expense_report, file_rubykaigi_sponsor_app_sponsorship_summary]);
+  fileDesc("CjFydWJ5a2FpZ2kvc3BvbnNvcl9hcHAvYWRtaW5fZXhwZW5zZV9yZXBvcnRzLnByb3RvEhVydWJ5a2FpZ2kuc3BvbnNvcl9hcHAigQMKFUV4cGVuc2VSZXBvcnRUYWJsZVJvdxI+CgtzcG9uc29yc2hpcBgBIAEoCzIpLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5TcG9uc29yc2hpcFN1bW1hcnkSIAoTZGlzcGxheWVkX3BsYW5fbmFtZRgCIAEoCUgAiAEBEhEKCXRvdGFsX2ZlZRgDIAEoCRJICgZyZXBvcnQYBCABKAsyMy5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuRXhwZW5zZVJlcG9ydFRhYmxlUm93LlJlcG9ydEgBiAEBGoUBCgZSZXBvcnQSOwoGc3RhdHVzGAEgASgOMisucnVieWthaWdpLnNwb25zb3JfYXBwLkV4cGVuc2VSZXBvcnQuU3RhdHVzEhQKDHRvdGFsX2Ftb3VudBgCIAEoCRIYChB0b3RhbF90YXhfYW1vdW50GAMgASgJEg4KBm9mZnNldBgEIAEoCUIWChRfZGlzcGxheWVkX3BsYW5fbmFtZUIJCgdfcmVwb3J0IowBChhFeHBlbnNlUmVwb3J0UmV2aWV3SW5wdXQSTgoGYWN0aW9uGAEgASgOMjEucnVieWthaWdpLnNwb25zb3JfYXBwLkV4cGVuc2VSZXBvcnRSZXZpZXcuQWN0aW9uQgu6SAjIAQGCAQIQARIUCgdjb21tZW50GAIgASgJSACIAQFCCgoIX2NvbW1lbnQiWQoeQWRtaW5MaXN0RXhwZW5zZVJlcG9ydHNSZXF1ZXN0EjcKD2NvbmZlcmVuY2Vfc2x1ZxgBIAEoCUIeukgbchkQATIVXlthLXowLTldW2EtejAtOV8tXSokIl0KH0FkbWluTGlzdEV4cGVuc2VSZXBvcnRzUmVzcG9uc2USOgoEcm93cxgBIAMoCzIsLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5FeHBlbnNlUmVwb3J0VGFibGVSb3cieAocQWRtaW5HZXRFeHBlbnNlUmVwb3J0UmVxdWVzdBI3Cg9jb25mZXJlbmNlX3NsdWcYASABKAlCHrpIG3IZEAEyFV5bYS16MC05XVthLXowLTlfLV0qJBIfCg5zcG9uc29yc2hpcF9pZBgCIAEoA0IHukgEIgIgACKVAQodQWRtaW5HZXRFeHBlbnNlUmVwb3J0UmVzcG9uc2USNAoGcmVwb3J0GAEgASgLMiQucnVieWthaWdpLnNwb25zb3JfYXBwLkV4cGVuc2VSZXBvcnQSPgoLc3BvbnNvcnNoaXAYAiABKAsyKS5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuU3BvbnNvcnNoaXBTdW1tYXJ5In4KIkFkbWluQ2FsY3VsYXRlRXhwZW5zZVJlcG9ydFJlcXVlc3QSNwoPY29uZmVyZW5jZV9zbHVnGAEgASgJQh66SBtyGRABMhVeW2EtejAtOV1bYS16MC05Xy1dKiQSHwoOc3BvbnNvcnNoaXBfaWQYAiABKANCB7pIBCICIAAiawojQWRtaW5DYWxjdWxhdGVFeHBlbnNlUmVwb3J0UmVzcG9uc2USRAoLY2FsY3VsYXRpb24YASABKAsyLy5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuRXhwZW5zZVJlcG9ydENhbGN1bGF0aW9uIsEBCiFBZG1pbkNyZWF0ZUV4cGVuc2VMaW5lSXRlbVJlcXVlc3QSNwoPY29uZmVyZW5jZV9zbHVnGAEgASgJQh66SBtyGRABMhVeW2EtejAtOV1bYS16MC05Xy1dKiQSHwoOc3BvbnNvcnNoaXBfaWQYAiABKANCB7pIBCICIAASQgoFaW5wdXQYAyABKAsyKy5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuRXhwZW5zZUxpbmVJdGVtSW5wdXRCBrpIA8gBASKVAQoiQWRtaW5DcmVhdGVFeHBlbnNlTGluZUl0ZW1SZXNwb25zZRI5CglsaW5lX2l0ZW0YASABKAsyJi5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuRXhwZW5zZUxpbmVJdGVtEjQKBnJlcG9ydBgCIAEoCzIkLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5FeHBlbnNlUmVwb3J0IuIBCiFBZG1pblVwZGF0ZUV4cGVuc2VMaW5lSXRlbVJlcXVlc3QSNwoPY29uZmVyZW5jZV9zbHVnGAEgASgJQh66SBtyGRABMhVeW2EtejAtOV1bYS16MC05Xy1dKiQSHwoOc3BvbnNvcnNoaXBfaWQYAiABKANCB7pIBCICIAASHwoMbGluZV9pdGVtX2lkGAMgASgDQgkwAbpIBCICIAASQgoFaW5wdXQYBCABKAsyKy5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuRXhwZW5zZUxpbmVJdGVtSW5wdXRCBrpIA8gBASKVAQoiQWRtaW5VcGRhdGVFeHBlbnNlTGluZUl0ZW1SZXNwb25zZRI5CglsaW5lX2l0ZW0YASABKAsyJi5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuRXhwZW5zZUxpbmVJdGVtEjQKBnJlcG9ydBgCIAEoCzIkLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5FeHBlbnNlUmVwb3J0Ip4BCiFBZG1pbkRlbGV0ZUV4cGVuc2VMaW5lSXRlbVJlcXVlc3QSNwoPY29uZmVyZW5jZV9zbHVnGAEgASgJQh66SBtyGRABMhVeW2EtejAtOV1bYS16MC05Xy1dKiQSHwoOc3BvbnNvcnNoaXBfaWQYAiABKANCB7pIBCICIAASHwoMbGluZV9pdGVtX2lkGAMgASgDQgkwAbpIBCICIAAiWgoiQWRtaW5EZWxldGVFeHBlbnNlTGluZUl0ZW1SZXNwb25zZRI0CgZyZXBvcnQYASABKAsyJC5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuRXhwZW5zZVJlcG9ydCLJAQolQWRtaW5DcmVhdGVFeHBlbnNlUmVwb3J0UmV2aWV3UmVxdWVzdBI3Cg9jb25mZXJlbmNlX3NsdWcYASABKAlCHrpIG3IZEAEyFV5bYS16MC05XVthLXowLTlfLV0qJBIfCg5zcG9uc29yc2hpcF9pZBgCIAEoA0IHukgEIgIgABJGCgVpbnB1dBgDIAEoCzIvLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5FeHBlbnNlUmVwb3J0UmV2aWV3SW5wdXRCBrpIA8gBASJeCiZBZG1pbkNyZWF0ZUV4cGVuc2VSZXBvcnRSZXZpZXdSZXNwb25zZRI0CgZyZXBvcnQYASABKAsyJC5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuRXhwZW5zZVJlcG9ydCLFAQojQWRtaW5DcmVhdGVFeHBlbnNlRmlsZVVwbG9hZFJlcXVlc3QSNwoPY29uZmVyZW5jZV9zbHVnGAEgASgJQh66SBtyGRABMhVeW2EtejAtOV1bYS16MC05Xy1dKiQSHwoOc3BvbnNvcnNoaXBfaWQYAiABKANCB7pIBCICIAASRAoFaW5wdXQYAyABKAsyLS5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuRXhwZW5zZUZpbGVVcGxvYWRJbnB1dEIGukgDyAEBImAKJEFkbWluQ3JlYXRlRXhwZW5zZUZpbGVVcGxvYWRSZXNwb25zZRI4CgZ1cGxvYWQYASABKAsyKC5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuRXhwZW5zZUZpbGVVcGxvYWQijwIKJUFkbWluSW5pdGlhdGVFeHBlbnNlRmlsZVVwZGF0ZVJlcXVlc3QSNwoPY29uZmVyZW5jZV9zbHVnGAEgASgJQh66SBtyGRABMhVeW2EtejAtOV1bYS16MC05Xy1dKiQSHwoOc3BvbnNvcnNoaXBfaWQYAiABKANCB7pIBCICIAASGgoHZmlsZV9pZBgDIAEoA0IJMAG6SAQiAiAAEl8KDGNvbnRlbnRfdHlwZRgEIAEoCUJEukhBcj9SCmltYWdlL2pwZWdSCWltYWdlL3BuZ1IJaW1hZ2UvZ2lmUgppbWFnZS93ZWJwUg9hcHBsaWNhdGlvbi9wZGZIAIgBAUIPCg1fY29udGVudF90eXBlImIKJkFkbWluSW5pdGlhdGVFeHBlbnNlRmlsZVVwZGF0ZVJlc3BvbnNlEjgKBnVwbG9hZBgBIAEoCzIoLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5FeHBlbnNlRmlsZVVwbG9hZCKIAgolQWRtaW5Db21wbGV0ZUV4cGVuc2VGaWxlVXBsb2FkUmVxdWVzdBI3Cg9jb25mZXJlbmNlX3NsdWcYASABKAlCHrpIG3IZEAEyFV5bYS16MC05XVthLXowLTlfLV0qJBIfCg5zcG9uc29yc2hpcF9pZBgCIAEoA0IHukgEIgIgABIaCgdmaWxlX2lkGAMgASgDQgkwAbpIBCICIAASIQoIZmlsZW5hbWUYBCABKAlCCrpIB3IFEAEY/wFIAIgBARIcCgp2ZXJzaW9uX2lkGAUgASgJQgi6SAVyAxiACBIbCglleHRlbnNpb24YBiABKAlCCLpIBXIDGP8BQgsKCV9maWxlbmFtZSJaCiZBZG1pbkNvbXBsZXRlRXhwZW5zZUZpbGVVcGxvYWRSZXNwb25zZRIwCgRmaWxlGAEgASgLMiIucnVieWthaWdpLnNwb25zb3JfYXBwLkV4cGVuc2VGaWxlIpUBCh1BZG1pbkRlbGV0ZUV4cGVuc2VGaWxlUmVxdWVzdBI3Cg9jb25mZXJlbmNlX3NsdWcYASABKAlCHrpIG3IZEAEyFV5bYS16MC05XVthLXowLTlfLV0qJBIfCg5zcG9uc29yc2hpcF9pZBgCIAEoA0IHukgEIgIgABIaCgdmaWxlX2lkGAMgASgDQgkwAbpIBCICIAAiIAoeQWRtaW5EZWxldGVFeHBlbnNlRmlsZVJlc3BvbnNlQhHqAg5Sazo6U3BvbnNvckFwcGIGcHJvdG8z", [file_buf_validate_validate, file_rubykaigi_sponsor_app_expense_report, file_rubykaigi_sponsor_app_sponsorship_summary]);
 
 /**
  * A custom sponsorship with its expense report in brief, as the list of a conference's expense
@@ -528,4 +528,253 @@ export type AdminCreateExpenseReportReviewResponse = Message<"rubykaigi.sponsor_
  */
 export const AdminCreateExpenseReportReviewResponseSchema: GenMessage<AdminCreateExpenseReportReviewResponse> = /*@__PURE__*/
   messageDesc(file_rubykaigi_sponsor_app_admin_expense_reports, 15);
+
+/**
+ * Request for AdminService.CreateExpenseFileUpload.
+ *
+ * @generated from message rubykaigi.sponsor_app.AdminCreateExpenseFileUploadRequest
+ */
+export type AdminCreateExpenseFileUploadRequest = Message<"rubykaigi.sponsor_app.AdminCreateExpenseFileUploadRequest"> & {
+  /**
+   * Slug of the conference, such as "rubykaigi2048".
+   *
+   * @generated from field: string conference_slug = 1;
+   */
+  conferenceSlug: string;
+
+  /**
+   * ID of a sponsorship of the conference.
+   *
+   * @generated from field: int64 sponsorship_id = 2;
+   */
+  sponsorshipId: bigint;
+
+  /**
+   * The file to upload.
+   *
+   * @generated from field: rubykaigi.sponsor_app.ExpenseFileUploadInput input = 3;
+   */
+  input?: ExpenseFileUploadInput | undefined;
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.AdminCreateExpenseFileUploadRequest.
+ * Use `create(AdminCreateExpenseFileUploadRequestSchema)` to create a new message.
+ */
+export const AdminCreateExpenseFileUploadRequestSchema: GenMessage<AdminCreateExpenseFileUploadRequest> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_admin_expense_reports, 16);
+
+/**
+ * Response for AdminService.CreateExpenseFileUpload.
+ *
+ * @generated from message rubykaigi.sponsor_app.AdminCreateExpenseFileUploadResponse
+ */
+export type AdminCreateExpenseFileUploadResponse = Message<"rubykaigi.sponsor_app.AdminCreateExpenseFileUploadResponse"> & {
+  /**
+   * Where and how to upload the file.
+   *
+   * @generated from field: rubykaigi.sponsor_app.ExpenseFileUpload upload = 1;
+   */
+  upload?: ExpenseFileUpload | undefined;
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.AdminCreateExpenseFileUploadResponse.
+ * Use `create(AdminCreateExpenseFileUploadResponseSchema)` to create a new message.
+ */
+export const AdminCreateExpenseFileUploadResponseSchema: GenMessage<AdminCreateExpenseFileUploadResponse> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_admin_expense_reports, 17);
+
+/**
+ * Request for AdminService.InitiateExpenseFileUpdate.
+ *
+ * @generated from message rubykaigi.sponsor_app.AdminInitiateExpenseFileUpdateRequest
+ */
+export type AdminInitiateExpenseFileUpdateRequest = Message<"rubykaigi.sponsor_app.AdminInitiateExpenseFileUpdateRequest"> & {
+  /**
+   * Slug of the conference, such as "rubykaigi2048".
+   *
+   * @generated from field: string conference_slug = 1;
+   */
+  conferenceSlug: string;
+
+  /**
+   * ID of a sponsorship of the conference.
+   *
+   * @generated from field: int64 sponsorship_id = 2;
+   */
+  sponsorshipId: bigint;
+
+  /**
+   * ID of an expense file of the sponsorship.
+   *
+   * @generated from field: int64 file_id = 3 [jstype = JS_STRING];
+   */
+  fileId: string;
+
+  /**
+   * MIME type of the file to upload, as ExpenseFileUploadInput.content_type. Absent keeps the
+   * one declared when the upload was created.
+   *
+   * @generated from field: optional string content_type = 4;
+   */
+  contentType?: string | undefined;
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.AdminInitiateExpenseFileUpdateRequest.
+ * Use `create(AdminInitiateExpenseFileUpdateRequestSchema)` to create a new message.
+ */
+export const AdminInitiateExpenseFileUpdateRequestSchema: GenMessage<AdminInitiateExpenseFileUpdateRequest> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_admin_expense_reports, 18);
+
+/**
+ * Response for AdminService.InitiateExpenseFileUpdate.
+ *
+ * @generated from message rubykaigi.sponsor_app.AdminInitiateExpenseFileUpdateResponse
+ */
+export type AdminInitiateExpenseFileUpdateResponse = Message<"rubykaigi.sponsor_app.AdminInitiateExpenseFileUpdateResponse"> & {
+  /**
+   * Where and how to upload the file.
+   *
+   * @generated from field: rubykaigi.sponsor_app.ExpenseFileUpload upload = 1;
+   */
+  upload?: ExpenseFileUpload | undefined;
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.AdminInitiateExpenseFileUpdateResponse.
+ * Use `create(AdminInitiateExpenseFileUpdateResponseSchema)` to create a new message.
+ */
+export const AdminInitiateExpenseFileUpdateResponseSchema: GenMessage<AdminInitiateExpenseFileUpdateResponse> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_admin_expense_reports, 19);
+
+/**
+ * Request for AdminService.CompleteExpenseFileUpload.
+ *
+ * @generated from message rubykaigi.sponsor_app.AdminCompleteExpenseFileUploadRequest
+ */
+export type AdminCompleteExpenseFileUploadRequest = Message<"rubykaigi.sponsor_app.AdminCompleteExpenseFileUploadRequest"> & {
+  /**
+   * Slug of the conference, such as "rubykaigi2048".
+   *
+   * @generated from field: string conference_slug = 1;
+   */
+  conferenceSlug: string;
+
+  /**
+   * ID of a sponsorship of the conference.
+   *
+   * @generated from field: int64 sponsorship_id = 2;
+   */
+  sponsorshipId: bigint;
+
+  /**
+   * ID of an expense file of the sponsorship.
+   *
+   * @generated from field: int64 file_id = 3 [jstype = JS_STRING];
+   */
+  fileId: string;
+
+  /**
+   * Name to give the file. Absent keeps the name given when the upload was created.
+   *
+   * @generated from field: optional string filename = 4;
+   */
+  filename?: string | undefined;
+
+  /**
+   * Version the storage answered the upload with, in its `x-amz-version-id` header. Empty when it
+   * answered none.
+   *
+   * @generated from field: string version_id = 5;
+   */
+  versionId: string;
+
+  /**
+   * Extension of the file's name, such as "pdf". Letters and digits only are kept, in lower
+   * case. Empty records "unknown".
+   *
+   * @generated from field: string extension = 6;
+   */
+  extension: string;
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.AdminCompleteExpenseFileUploadRequest.
+ * Use `create(AdminCompleteExpenseFileUploadRequestSchema)` to create a new message.
+ */
+export const AdminCompleteExpenseFileUploadRequestSchema: GenMessage<AdminCompleteExpenseFileUploadRequest> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_admin_expense_reports, 20);
+
+/**
+ * Response for AdminService.CompleteExpenseFileUpload.
+ *
+ * @generated from message rubykaigi.sponsor_app.AdminCompleteExpenseFileUploadResponse
+ */
+export type AdminCompleteExpenseFileUploadResponse = Message<"rubykaigi.sponsor_app.AdminCompleteExpenseFileUploadResponse"> & {
+  /**
+   * The file as uploaded, with the content type the storage recorded.
+   *
+   * @generated from field: rubykaigi.sponsor_app.ExpenseFile file = 1;
+   */
+  file?: ExpenseFile | undefined;
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.AdminCompleteExpenseFileUploadResponse.
+ * Use `create(AdminCompleteExpenseFileUploadResponseSchema)` to create a new message.
+ */
+export const AdminCompleteExpenseFileUploadResponseSchema: GenMessage<AdminCompleteExpenseFileUploadResponse> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_admin_expense_reports, 21);
+
+/**
+ * Request for AdminService.DeleteExpenseFile.
+ *
+ * @generated from message rubykaigi.sponsor_app.AdminDeleteExpenseFileRequest
+ */
+export type AdminDeleteExpenseFileRequest = Message<"rubykaigi.sponsor_app.AdminDeleteExpenseFileRequest"> & {
+  /**
+   * Slug of the conference, such as "rubykaigi2048".
+   *
+   * @generated from field: string conference_slug = 1;
+   */
+  conferenceSlug: string;
+
+  /**
+   * ID of a sponsorship of the conference.
+   *
+   * @generated from field: int64 sponsorship_id = 2;
+   */
+  sponsorshipId: bigint;
+
+  /**
+   * ID of an expense file of the sponsorship.
+   *
+   * @generated from field: int64 file_id = 3 [jstype = JS_STRING];
+   */
+  fileId: string;
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.AdminDeleteExpenseFileRequest.
+ * Use `create(AdminDeleteExpenseFileRequestSchema)` to create a new message.
+ */
+export const AdminDeleteExpenseFileRequestSchema: GenMessage<AdminDeleteExpenseFileRequest> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_admin_expense_reports, 22);
+
+/**
+ * Response for AdminService.DeleteExpenseFile.
+ *
+ * @generated from message rubykaigi.sponsor_app.AdminDeleteExpenseFileResponse
+ */
+export type AdminDeleteExpenseFileResponse = Message<"rubykaigi.sponsor_app.AdminDeleteExpenseFileResponse"> & {
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.AdminDeleteExpenseFileResponse.
+ * Use `create(AdminDeleteExpenseFileResponseSchema)` to create a new message.
+ */
+export const AdminDeleteExpenseFileResponseSchema: GenMessage<AdminDeleteExpenseFileResponse> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_admin_expense_reports, 23);
 
