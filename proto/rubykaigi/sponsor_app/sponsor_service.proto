@@ -36,6 +36,12 @@ service SponsorService {
   // cookie. Answers without a session too.
   rpc SetLocale(SetLocaleRequest) returns (SetLocaleResponse);
 
+  // Lists the conferences taking sponsorship applications now. A hidden conference, which takes
+  // applications by invitation only, is left out. Answers without a session too.
+  rpc ListOpenConferences(ListOpenConferencesRequest) returns (ListOpenConferencesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+
   // Applications
 
   // Exhibitions and events

@@ -5,13 +5,15 @@
 import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
 import { file_buf_validate_validate } from "../../buf/validate/validate_pb.ts";
+import type { Conference } from "./conference_pb.ts";
+import { file_rubykaigi_sponsor_app_conference } from "./conference_pb.ts";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file rubykaigi/sponsor_app/sponsor_shell.proto.
  */
 export const file_rubykaigi_sponsor_app_sponsor_shell: GenFile = /*@__PURE__*/
-  fileDesc("CilydWJ5a2FpZ2kvc3BvbnNvcl9hcHAvc3BvbnNvcl9zaGVsbC5wcm90bxIVcnVieWthaWdpLnNwb25zb3JfYXBwIhgKFkdldFRyYW5zbGF0aW9uc1JlcXVlc3QiyAEKF0dldFRyYW5zbGF0aW9uc1Jlc3BvbnNlEg4KBmxvY2FsZRgBIAEoCRJWCgx0cmFuc2xhdGlvbnMYAiADKAsyQC5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuR2V0VHJhbnNsYXRpb25zUmVzcG9uc2UuVHJhbnNsYXRpb25zRW50cnkSEAoIb3JnX25hbWUYAyABKAkaMwoRVHJhbnNsYXRpb25zRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4ASIxChBTZXRMb2NhbGVSZXF1ZXN0Eh0KBmxvY2FsZRgBIAEoCUINukgKcghSAmVuUgJqYSITChFTZXRMb2NhbGVSZXNwb25zZUIR6gIOUms6OlNwb25zb3JBcHBiBnByb3RvMw", [file_buf_validate_validate]);
+  fileDesc("CilydWJ5a2FpZ2kvc3BvbnNvcl9hcHAvc3BvbnNvcl9zaGVsbC5wcm90bxIVcnVieWthaWdpLnNwb25zb3JfYXBwIhgKFkdldFRyYW5zbGF0aW9uc1JlcXVlc3QiyAEKF0dldFRyYW5zbGF0aW9uc1Jlc3BvbnNlEg4KBmxvY2FsZRgBIAEoCRJWCgx0cmFuc2xhdGlvbnMYAiADKAsyQC5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuR2V0VHJhbnNsYXRpb25zUmVzcG9uc2UuVHJhbnNsYXRpb25zRW50cnkSEAoIb3JnX25hbWUYAyABKAkaMwoRVHJhbnNsYXRpb25zRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4ASIxChBTZXRMb2NhbGVSZXF1ZXN0Eh0KBmxvY2FsZRgBIAEoCUINukgKcghSAmVuUgJqYSITChFTZXRMb2NhbGVSZXNwb25zZSIcChpMaXN0T3BlbkNvbmZlcmVuY2VzUmVxdWVzdCJVChtMaXN0T3BlbkNvbmZlcmVuY2VzUmVzcG9uc2USNgoLY29uZmVyZW5jZXMYASADKAsyIS5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuQ29uZmVyZW5jZUIR6gIOUms6OlNwb25zb3JBcHBiBnByb3RvMw", [file_buf_validate_validate, file_rubykaigi_sponsor_app_conference]);
 
 /**
  * Request for SponsorService.GetTranslations.
@@ -102,4 +104,40 @@ export type SetLocaleResponse = Message<"rubykaigi.sponsor_app.SetLocaleResponse
  */
 export const SetLocaleResponseSchema: GenMessage<SetLocaleResponse> = /*@__PURE__*/
   messageDesc(file_rubykaigi_sponsor_app_sponsor_shell, 3);
+
+/**
+ * Request for SponsorService.ListOpenConferences.
+ *
+ * @generated from message rubykaigi.sponsor_app.ListOpenConferencesRequest
+ */
+export type ListOpenConferencesRequest = Message<"rubykaigi.sponsor_app.ListOpenConferencesRequest"> & {
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.ListOpenConferencesRequest.
+ * Use `create(ListOpenConferencesRequestSchema)` to create a new message.
+ */
+export const ListOpenConferencesRequestSchema: GenMessage<ListOpenConferencesRequest> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_sponsor_shell, 4);
+
+/**
+ * Response for SponsorService.ListOpenConferences.
+ *
+ * @generated from message rubykaigi.sponsor_app.ListOpenConferencesResponse
+ */
+export type ListOpenConferencesResponse = Message<"rubykaigi.sponsor_app.ListOpenConferencesResponse"> & {
+  /**
+   * Conferences taking applications now, oldest first.
+   *
+   * @generated from field: repeated rubykaigi.sponsor_app.Conference conferences = 1;
+   */
+  conferences: Conference[];
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.ListOpenConferencesResponse.
+ * Use `create(ListOpenConferencesResponseSchema)` to create a new message.
+ */
+export const ListOpenConferencesResponseSchema: GenMessage<ListOpenConferencesResponse> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_sponsor_shell, 5);
 
