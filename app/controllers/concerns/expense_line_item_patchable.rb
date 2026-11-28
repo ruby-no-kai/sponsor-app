@@ -32,14 +32,7 @@ module ExpenseLineItemPatchable
   private def line_item_attributes(patch)
     paths = patched_paths(patch)
     input = patch.expense_line_item || Rk::SponsorApp::ExpenseLineItemInput.new
-    values = {
-      title: input.title,
-      notes: (input.notes if input.has_notes?),
-      amount: input.amount,
-      tax_rate: (input.tax_rate if input.has_tax_rate?),
-      tax_amount: input.tax_amount,
-      preliminal: input.preliminal,
-    } #: Hash[Symbol, String | Integer | bool | nil]
+    values = InputAttributes.slice(input, :title, :notes, :amount, :tax_rate, :tax_amount, :preliminal)
     values[:position] = input.position if input.has_position?
 
     values.select { |name, _| paths.include?(name.to_s) }

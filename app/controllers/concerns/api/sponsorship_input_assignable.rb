@@ -36,12 +36,9 @@ module Api
     private def assign_contact(sponsorship, contact)
       stored = sponsorship.contact || sponsorship.build_contact
       stored.assign_attributes({
-        email: contact.email,
+        **InputAttributes.slice(contact, :email, :address, :organization, :name),
         **optional_string(:email_cc, (contact.email_cc if contact.has_email_cc?), stored.email_cc),
-        address: contact.address,
-        organization: contact.organization,
         **optional_string(:unit, (contact.unit if contact.has_unit?), stored.unit),
-        name: contact.name,
       })
     end
 
@@ -55,11 +52,8 @@ module Api
 
       stored = sponsorship.alternate_billing_contact || sponsorship.build_alternate_billing_contact
       stored.assign_attributes({
-        email: billing_contact.email,
-        address: billing_contact.address,
-        organization: billing_contact.organization,
+        **InputAttributes.slice(billing_contact, :email, :address, :organization, :name),
         **optional_string(:unit, (billing_contact.unit if billing_contact.has_unit?), stored.unit),
-        name: billing_contact.name,
       })
     end
 

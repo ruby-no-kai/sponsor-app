@@ -45,18 +45,12 @@ module Api
       #: (SponsorEvent, Rk::SponsorApp::AdminSponsorEventInput) -> void
       private def assign_input(event, input)
         event.assign_attributes(
-          title: input.title,
-          slug: input.slug,
-          starts_at: Must.because(input.starts_at) { 'buf.validate requires starts_at' }.to_time,
-          url: input.url,
-          link_name: input.link_name,
-          price: input.price,
-          capacity: input.capacity,
-          location_en: input.location_en,
-          location_local: input.location_local,
+          **InputAttributes.slice(
+            input,
+            :title, :slug, :starts_at, :url, :link_name, :price, :capacity, :location_en, :location_local,
+            :co_host_sponsorship_ids, :admin_comment,
+          ),
           status: status_from(input.status),
-          co_host_sponsorship_ids: input.co_host_sponsorship_ids.to_a,
-          admin_comment: input.admin_comment,
         )
       end
 

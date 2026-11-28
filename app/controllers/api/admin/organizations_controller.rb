@@ -60,11 +60,7 @@ module Api
       # Errors::InvalidRecord on the input's fields.
       #: (Organization, Rk::SponsorApp::OrganizationInput) -> void
       private def save_input!(organization, input)
-        organization.update!(
-          name: input.name,
-          domain: input.domain,
-          auto_acceptance_disabled: input.auto_acceptance_disabled,
-        )
+        organization.update!(InputAttributes.slice(input, :name, :domain, :auto_acceptance_disabled))
       rescue ActiveRecord::RecordNotUnique
         # Only a concurrent save gets past the domain's uniqueness validation.
         raise Errors::Conflict.new(detail: "Another organization has the domain #{input.domain.inspect}.")

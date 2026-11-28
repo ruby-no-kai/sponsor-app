@@ -64,17 +64,12 @@ module Api
       private def assign_input(sponsorship, input)
         sponsorship.assign_attributes({
           plan: input_plan(conference, input),
-          name: input.name,
-          url: input.url,
-          profile: input.profile,
-          booth_requested: input.booth_requested,
-          booth_assigned: input.booth_assigned,
-          fallback_option: input.fallback_option,
-          customization: input.customization,
+          **InputAttributes.slice(
+            input,
+            :name, :url, :profile, :booth_requested, :booth_assigned, :fallback_option, :customization,
+            :suspended, :accepted, :number_of_additional_attendees,
+          ),
           **optional_string(:customization_name, (input.customization_name if input.has_customization_name?), sponsorship.customization_name),
-          suspended: input.suspended,
-          accepted: input.accepted,
-          number_of_additional_attendees: (input.number_of_additional_attendees if input.has_number_of_additional_attendees?),
         })
         assign_contact(sponsorship, Must.because(input.contact) { 'buf.validate requires the contact' })
         assign_alternate_billing_contact(sponsorship, input.alternate_billing_contact)

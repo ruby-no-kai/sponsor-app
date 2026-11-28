@@ -85,12 +85,7 @@ module Api
       #: (Broadcast) -> void
       private def save_input!(broadcast)
         input = connect_request.input #: Rk::SponsorApp::BroadcastInput
-        broadcast.update!(
-          campaign: input.campaign,
-          description: input.description,
-          title: input.title,
-          body: input.body,
-        )
+        broadcast.update!(InputAttributes.slice(input, :campaign, :description, :title, :body))
       rescue ActiveRecord::RecordNotUnique
         # Only a concurrent save gets past the campaign's uniqueness validation.
         raise Errors::Conflict.new(

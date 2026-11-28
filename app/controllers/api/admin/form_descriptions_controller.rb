@@ -51,14 +51,10 @@ module Api
       #: (FormDescription, Rk::SponsorApp::FormDescriptionInput) -> void
       private def save_input!(form_description, input)
         form_description.assign_attributes(
-          locale: input.locale,
-          head: input.head,
-          plan_help: input.plan_help,
-          booth_help: input.booth_help,
-          policy_help: input.policy_help,
-          ticket_help: input.ticket_help,
-          sponsor_event_help: input.sponsor_event_help,
-          event_policy: input.event_policy,
+          **InputAttributes.slice(
+            input,
+            :locale, :head, :plan_help, :booth_help, :policy_help, :ticket_help, :sponsor_event_help, :event_policy,
+          ),
           fallback_options: internal_fallback_options(input.fallback_options),
         )
         form_description.save!

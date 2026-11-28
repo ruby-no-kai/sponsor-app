@@ -83,23 +83,14 @@ module Api
       #: (Conference, Rk::SponsorApp::ConferenceInput) -> void
       private def save_input!(conference, input)
         conference.assign_attributes(
-          name: input.name,
-          slug: input.slug,
-          contact_email_address: input.contact_email_address,
-          application_opens_at: input.application_opens_at&.to_time,
-          application_closes_at: input.application_closes_at&.to_time,
-          amendment_closes_at: input.amendment_closes_at&.to_time,
-          event_submission_starts_at: input.event_submission_starts_at&.to_time,
-          ticket_distribution_starts_at: input.ticket_distribution_starts_at&.to_time,
-          pass_retraction_disables_at: input.pass_retraction_disables_at&.to_time,
-          no_plan_allowed: input.no_plan_allowed,
-          booth_capacity: input.booth_capacity,
-          additional_attendees_registration_open: input.additional_attendees_registration_open,
-          hidden: input.hidden,
-          allow_restricted_access: input.allow_restricted_access,
-          github_repo: (input.github_repo if input.has_github_repo?),
-          github_repo_images_path: (input.github_repo_images_path if input.has_github_repo_images_path?),
-          tito_slug: (input.tito_slug if input.has_tito_slug?),
+          **InputAttributes.slice(
+            input,
+            :name, :slug, :contact_email_address,
+            :application_opens_at, :application_closes_at, :amendment_closes_at, :event_submission_starts_at,
+            :ticket_distribution_starts_at, :pass_retraction_disables_at,
+            :no_plan_allowed, :booth_capacity, :additional_attendees_registration_open, :hidden,
+            :allow_restricted_access, :github_repo, :github_repo_images_path, :tito_slug,
+          ),
           tito_booth_paid_flat_discount_amount: BigDecimal(input.tito_booth_paid_flat_discount_amount),
         )
         conference.save!

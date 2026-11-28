@@ -65,14 +65,9 @@ module Api
       #: (Announcement, Rk::SponsorApp::AnnouncementInput) -> void
       private def save_input!(announcement, input)
         announcement.assign_attributes(
-          locale: input.locale,
-          title: input.title,
-          body: input.body,
+          **InputAttributes.slice(input, :locale, :title, :body, :exhibitors_only, :published, :new_revision),
           # A pinned announcement keeps a stickiness above one, which orders it among the pinned ones.
           stickiness: input.pinned ? [announcement.stickiness, 1].max : 0,
-          exhibitors_only: input.exhibitors_only,
-          published: input.published,
-          new_revision: input.new_revision,
         )
         announcement.save!
       rescue ActiveRecord::RecordNotUnique

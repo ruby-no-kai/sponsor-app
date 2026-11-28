@@ -26,12 +26,7 @@ module Api
     #: (ExpenseLineItem, Rk::SponsorApp::ExpenseLineItemInput) -> void
     private def assign_input(line_item, input)
       line_item.assign_attributes(
-        title: input.title,
-        notes: (input.notes if input.has_notes?),
-        amount: input.amount,
-        tax_rate: (input.tax_rate if input.has_tax_rate?),
-        tax_amount: input.tax_amount,
-        preliminal: input.preliminal,
+        InputAttributes.slice(input, :title, :notes, :amount, :tax_rate, :tax_amount, :preliminal),
       )
       refuse_unoffered_tax_rate!(line_item)
     end

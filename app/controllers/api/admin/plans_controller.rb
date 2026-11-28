@@ -49,21 +49,11 @@ module Api
       #: (Plan) -> void
       private def save_input!(plan)
         input = connect_request.input #: Rk::SponsorApp::PlanInput
-        plan.update!(
-          name: input.name,
-          rank: input.rank,
-          summary: input.has_summary? ? input.summary : nil,
-          price_text: input.price_text,
-          price: input.price,
-          price_booth: input.price_booth,
-          capacity: input.capacity,
-          number_of_guests: input.number_of_guests,
-          booth_size: input.has_booth_size? ? input.booth_size : nil,
-          words_limit: input.words_limit,
-          auto_acceptance: input.auto_acceptance,
-          talkable: input.talkable,
-          closes_at: input.closes_at&.to_time,
-        )
+        plan.update!(InputAttributes.slice(
+          input,
+          :name, :rank, :summary, :price_text, :price, :price_booth, :capacity, :number_of_guests, :booth_size,
+          :words_limit, :auto_acceptance, :talkable, :closes_at,
+        ))
       end
 
       #: (Plan) -> Rk::SponsorApp::AdminPlan
