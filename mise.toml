@@ -31,7 +31,7 @@ run = [
 # covers both.
 [tasks.gen]
 description = "Run every generator whose output is checked into git"
-depends = ["gen:proto", "gen:rbi"]
+depends = ["gen:proto", "gen:rbi", "gen:cloudfront"]
 
 # protoc-gen-es comes from node_modules and ui/node_modules, hence js:install and ui:install. The
 # lockfiles pick the code it emits.
@@ -63,6 +63,14 @@ run = [
   "rm -rf third_party/sorbet/rbi/dsl/rk/sponsor_app",
   "bundle exec tapioca dsl --only=Protobuf",
 ]
+
+# The CloudFront Function routing SPA page loads, from the path list the ui/ dev server routes by.
+[tasks."gen:cloudfront"]
+description = "Generate tf/cloudfront_ui_router.js from ui/src/routes/paths.ts"
+depends = ["ui:install"]
+sources = ["ui/src/routes/paths.ts", "ui/vite/cloudfront-router.ts"]
+outputs = ["tf/cloudfront_ui_router.js"]
+run = "node ui/vite/cloudfront-router.ts > tf/cloudfront_ui_router.js"
 
 # proto/protobufable is copied byte-for-byte from the protobufable gem, so it keeps the gem's formatting.
 [tasks."lint:proto"]

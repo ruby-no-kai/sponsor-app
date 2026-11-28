@@ -283,4 +283,5 @@ These are facts about the design as it stands.
 
 **Dependencies**
 - `protobufable` and `connect_rpc_rails` install from Git (`Gemfile`), each pinned to a commit of its main branch until a release carries what this app uses. `proto/protobufable/` is a vendored copy, and `spec/proto/vendored_protobufable_spec.rb` fails when it drifts from the gem.
-- Connect routes are drawn only when `config.x.connect_rpc.enabled` is set, because CloudFront does not forward `Connect-Protocol-Version`, `Connect-Timeout-Ms` or `Sec-Fetch-Site`. The SPA is development only.
+- Connect routes are drawn in production only with `SPONSOR_APP_CONNECT_RPC`, as the default CloudFront behaviors drop `Connect-Protocol-Version`, `Connect-Timeout-Ms` and `Sec-Fetch-Site`. `tf/`'s `enable_ui` sets it along with a behavior for the RPCs that forwards them, and serves the SPA.
+- The CloudFront Function routing SPA page loads is generated from `ui/src/routes/paths.ts` and deployed by `terraform apply`, apart from the image. A new SPA path keeps its HAML page until both are out.

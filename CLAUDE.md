@@ -91,7 +91,7 @@ Uses Shoryuken (AWS SQS) for background processing:
 
 - Vite-based build via vite_rails gem
 - Bootstrap 4 for styling
-- `ui/`: a React SPA reimplementing the HAML screens on the Connect RPC API, development only (see "SPA (ui/)")
+- `ui/`: a React SPA reimplementing the HAML screens on the Connect RPC API, served in production only where `tf/`'s `enable_ui` is on (see "SPA (ui/)")
 
 ### External Integrations
 
@@ -243,7 +243,7 @@ Rails serves the services in `proto/` over the [Connect protocol](https://connec
 - Format checks go on the Input as `buf.validate` rules. A model keeps its own copy only while a HAML form saves through it, and a spec holds the two to the same verdict on sample values, as `spec/proto/conference_input_spec.rb` does for `ConferenceInput` and `Conference`.
 - An unset `optional string` on an Input is a null column. An empty one is a value, which the field's rules judge.
 - A POST must send `Connect-Protocol-Version: 1`, and a request whose `Sec-Fetch-Site` or `Origin` names another origin is refused (`ConnectForgeryProtection`).
-- Routes are drawn only when `config.x.connect_rpc.enabled` is set: always in development and test, and in production only with `SPONSOR_APP_CONNECT_RPC`, because CloudFront does not forward `Connect-Protocol-Version`, `Connect-Timeout-Ms` or `Sec-Fetch-Site`.
+- Routes are drawn only when `config.x.connect_rpc.enabled` is set: always in development and test, and in production only with `SPONSOR_APP_CONNECT_RPC`. `tf/`'s `enable_ui` sets it along with a CloudFront behavior forwarding `Connect-Protocol-Version`, `Connect-Timeout-Ms` and `Sec-Fetch-Site`, which the default behaviors drop.
 
 To add an RPC:
 
@@ -275,9 +275,11 @@ These recipes work on both hosts. A session cookie belongs to the host that set 
 
 ### SPA (ui/)
 
-`ui/` is a standalone pnpm project, not part of the root `package.json`: React, React Router (data mode), SWR, TanStack Form, [Kumo](https://github.com/cloudflare/kumo) on Tailwind CSS 4, and Connect-ES on the code generated into `ui/src/gen/`. It is development only. Production serves the HAML pages, and the Docker image leaves `ui/` out.
+`ui/` is a standalone pnpm project, not part of the root `package.json`: React, React Router (data mode), SWR, TanStack Form, [Kumo](https://github.com/cloudflare/kumo) on Tailwind CSS 4, and Connect-ES on the code generated into `ui/src/gen/`. The Docker image builds it into `public/_ui/`, except `index.html`, which `UiShellsController` serves at `/_ui/shell` for revalidation on every load.
 
 The `ui` Vite dev server is the SPA's origin, http://sponsor-app.localhost:1355. Its own files live under `/_ui/`. A page load (`Sec-Fetch-Dest: document`) of a path listed in `ui/src/routes/paths.ts` gets the SPA. Every other request goes to Rails (`SPONSOR_APP_RAILS_URL`, default http://127.0.0.1:3000) with its `Host` untouched: RPCs, sign-in, `/vite-dev/`, downloads and each HAML page the SPA does not implement yet. http://sponsor-app-rails.localhost:1355 keeps serving every page as HAML.
+
+Production routes the same way at CloudFront where `tf/`'s `enable_ui` is on, and serves only the HAML pages elsewhere. `tf/cloudfront_ui_router.js`, a CloudFront Function that `mise run gen` generates from `paths.ts` with `ui/vite/cloudfront-router.ts`, rewrites a page load of an SPA path to `/_ui/shell`. A path added to or dropped from `paths.ts` reaches production with the next `terraform apply`, so apply it alongside the deploy that ships the screen.
 
 ```bash
 mise run ui:install     # pnpm install --frozen-lockfile in ui/

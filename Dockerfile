@@ -16,6 +16,20 @@ RUN APP_ENV=production NODE_ENV=production VITE_BUILD=1 pnpm run build
 
 ###
 
+# The SPA, built against the protobuf code generated into ui/src/gen.
+FROM public.ecr.aws/docker/library/node:24-trixie-slim AS uibuilder
+WORKDIR /app/ui
+
+RUN corepack enable && corepack prepare pnpm@latest --activate
+
+COPY ui/package.json ui/pnpm-lock.yaml ui/pnpm-workspace.yaml /app/ui/
+RUN pnpm install --frozen-lockfile
+
+COPY ui /app/ui
+RUN pnpm run build
+
+###
+
 FROM ghcr.io/sorah-rbpkg/ruby:4.0-dev AS vipsbuilder
 
 ARG LIBVIPS_VERSION=8.18.0
@@ -86,6 +100,9 @@ COPY --from=builder /app/.bundle /app/.bundle
 COPY --from=builder /usr/local/bin/bundle /usr/local/bin/aws_lambda_ric /usr/local/bin
 COPY --from=nodebuilder /app/public/vite /app/public/vite
 COPY . /app/
+# UiShellsController serves index.html, and the static file server the hashed assets beside it.
+COPY --from=uibuilder /app/ui/dist /app/public/_ui
+RUN mkdir -p /app/ui/dist && mv /app/public/_ui/index.html /app/ui/dist/index.html
 ENV BOOTSNAP_CACHE_DIR=/bootsnap
 RUN mkdir -p /bootsnap && bundle exec bootsnap precompile --gemfile app/ lib/ config/
 
