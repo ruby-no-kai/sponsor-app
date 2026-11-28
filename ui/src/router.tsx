@@ -287,6 +287,14 @@ export const router = createBrowserRouter([
                 },
               },
 
+              // Invoices
+              {
+                path: paths.invoices,
+                lazy: {
+                  Component: async () => (await import("./routes/admin/InvoiceList.tsx")).default,
+                },
+              },
+
               { path: "*", Component: NotFound },
             ],
           },

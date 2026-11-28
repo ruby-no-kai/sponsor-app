@@ -61,6 +61,9 @@ export const paths = {
   expenseReports: "/admin/conferences/:slug/expense_reports",
   expenseReport: "/admin/conferences/:slug/sponsorships/:id/expense_report",
 
+  // Invoices
+  invoices: "/admin/conferences/:slug/invoices",
+
   // Sponsor: Translations
 
   // Sponsor: Applications

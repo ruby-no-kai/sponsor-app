@@ -7,6 +7,7 @@ import {
   CheckIcon,
   CoinsIcon,
   EnvelopeSimpleIcon,
+  InvoiceIcon,
   ListChecksIcon,
   MegaphoneIcon,
   PencilSimpleIcon,
@@ -88,6 +89,7 @@ function conferenceSections({ isEditable }: { isEditable: boolean }): Section[] 
     { label: "Announcements", icon: MegaphoneIcon, pattern: paths.announcements },
     { label: "Broadcasts", icon: EnvelopeSimpleIcon, pattern: paths.broadcasts },
     { label: "Expense reports", icon: ReceiptIcon, pattern: paths.expenseReports },
+    { label: "Invoices", icon: InvoiceIcon, pattern: paths.invoices },
     { label: "Attendees", icon: ListChecksIcon, pattern: paths.attendeesKeeper },
     { label: "Table view", icon: TableIcon, pattern: paths.sponsorshipTable },
     ...(isEditable

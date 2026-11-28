@@ -198,6 +198,9 @@ Rails.application.routes.draw do
       rpc 'CompleteExpenseFileUpload' => 'api/admin/expense_files'
       rpc 'DeleteExpenseFile' => 'api/admin/expense_files'
 
+      # Invoices
+      rpc 'PreviewInvoices' => 'api/admin/invoices'
+
       # Viewer
       rpc 'GetViewer' => 'api/admin/viewer'
       rpc 'SignOut' => 'api/admin/viewer'
