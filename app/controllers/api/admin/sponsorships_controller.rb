@@ -61,30 +61,30 @@ module Api
 
       #: (Sponsorship, Rk::SponsorApp::AdminSponsorshipInput) -> void
       private def assign_input(sponsorship, input)
-        sponsorship.assign_attributes(
+        sponsorship.assign_attributes({
           plan: input_plan(input),
           **InputAttributes.slice(
             input,
             :name, :url, :profile, :booth_requested, :booth_assigned, :fallback_option, :customization, :suspended,
             :accepted, :number_of_additional_attendees,
           ),
-          customization_name: optional_string((input.customization_name if input.has_customization_name?), sponsorship.customization_name),
-        )
+          **optional_string(:customization_name, (input.customization_name if input.has_customization_name?), sponsorship.customization_name),
+        })
 
         contact = Must.because(input.contact) { 'buf.validate requires the contact' }
         stored_contact = Must.because(sponsorship.contact) { 'a saved sponsorship validates the presence of its contact' }
-        stored_contact.assign_attributes(
+        stored_contact.assign_attributes({
           **InputAttributes.slice(contact, :email, :address, :organization, :name),
-          email_cc: optional_string((contact.email_cc if contact.has_email_cc?), stored_contact.email_cc),
-          unit: optional_string((contact.unit if contact.has_unit?), stored_contact.unit),
-        )
+          **optional_string(:email_cc, (contact.email_cc if contact.has_email_cc?), stored_contact.email_cc),
+          **optional_string(:unit, (contact.unit if contact.has_unit?), stored_contact.unit),
+        })
 
         if (billing_contact = input.alternate_billing_contact)
           stored_billing = sponsorship.alternate_billing_contact || sponsorship.build_alternate_billing_contact
-          stored_billing.assign_attributes(
+          stored_billing.assign_attributes({
             **InputAttributes.slice(billing_contact, :email, :address, :organization, :name),
-            unit: optional_string((billing_contact.unit if billing_contact.has_unit?), stored_billing.unit),
-          )
+            **optional_string(:unit, (billing_contact.unit if billing_contact.has_unit?), stored_billing.unit),
+          })
         else
           sponsorship.alternate_billing_contact&.mark_for_destruction
         end
@@ -94,10 +94,13 @@ module Api
         assign_request(sponsorship.note, input.note) { sponsorship.build_note }
       end
 
-      # The HAML forms store a blank optional string as "", so an absent one leaves a blank value as it is.
-      #: (String?, String?) -> String?
-      private def optional_string(given, stored)
-        given || (stored if stored.blank?)
+      # An absent optional string clears a stored value and leaves a blank one unassigned. Contact
+      # reads a "" older HAML saves stored as nil, and assigning that nil would write it.
+      #: (Symbol, String?, String?) -> Hash[Symbol, String?]
+      private def optional_string(name, given, stored)
+        return {name => given} if given
+
+        stored.blank? ? {} : {name => nil}
       end
 
       #: (Rk::SponsorApp::AdminSponsorshipInput) -> Plan?
