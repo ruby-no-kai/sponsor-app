@@ -1,0 +1,125 @@
+syntax = "proto3";
+
+package rubykaigi.sponsor_app;
+
+import "buf/validate/validate.proto";
+import "rubykaigi/sponsor_app/sponsorship_summary.proto";
+
+option ruby_package = "Rk::SponsorApp";
+
+// Which active sponsorships are invoiced. Each list names the values kept, so an empty one keeps
+// none.
+message InvoiceFilter {
+  // Which sponsorships by their customization.
+  enum Customization {
+    // Every sponsorship.
+    CUSTOMIZATION_UNSPECIFIED = 0;
+
+    // Only those with a confirmed custom package.
+    CUSTOMIZATION_WITH = 1;
+
+    // Only those without one.
+    CUSTOMIZATION_WITHOUT = 2;
+  }
+
+  // Locales of the sponsorships kept, such as "ja". A locale no active sponsorship has is ignored.
+  repeated string locales = 1;
+
+  // Plans of the sponsorships kept. A plan of another conference is ignored.
+  repeated int64 plan_ids = 2;
+
+  // Which sponsorships by their customization.
+  Customization customization = 3 [(buf.validate.field).enum.defined_only = true];
+}
+
+// A sponsorship's invoice as the Money Forward CSV export spells it.
+message InvoicePreview {
+  // A line of the invoice.
+  message Item {
+    // Name of the line, such as "RubyKaigi 2048 協賛費用 (Ruby)".
+    string name = 1;
+
+    // Amount in yen before tax. Negative for the approved expenses of a custom sponsorship.
+    int64 amount = 2;
+  }
+
+  // The sponsorship invoiced.
+  SponsorshipSummary sponsorship = 1;
+
+  // Invoice number, such as "20480816-001". Absent on an invoice left out of the export.
+  optional string invoice_number = 2;
+
+  // Organization of the billing contact.
+  string customer_name = 3;
+
+  // Department of the billing contact.
+  optional string customer_department = 4;
+
+  // Name of the billing contact.
+  string customer_contact_name = 5;
+
+  // Name of the sponsorship's plan.
+  string plan_name = 6;
+
+  // Lines of the invoice: the plan, then the booth when one is assigned, then the approved
+  // expenses of a custom sponsorship.
+  repeated Item items = 7;
+
+  // Sum of the items, in yen.
+  int64 subtotal = 8;
+
+  // Consumption tax on the subtotal, in yen, rounded down.
+  int64 tax = 9;
+
+  // subtotal plus tax, in yen.
+  int64 total = 10;
+}
+
+// Request for AdminService.PreviewInvoices.
+message AdminPreviewInvoicesRequest {
+  // Slug of the conference, such as "rubykaigi2048".
+  string conference_slug = 1 [(buf.validate.field).string = {
+    min_len: 1
+    pattern: "^[a-z0-9][a-z0-9_-]*$"
+  }];
+
+  // Date the invoices are issued on, as "YYYY-MM-DD". Absent is today in UTC. A date that does not
+  // exist is answered `invalid_argument`.
+  optional string invoice_date = 2 [(buf.validate.field).string.pattern = "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"];
+
+  // Number of the first invoice. Absent is 1.
+  optional int32 starting_invoice_number = 3 [(buf.validate.field).int32.gte = 1];
+
+  // Which sponsorships are invoiced. Absent invoices every active sponsorship.
+  optional InvoiceFilter filter = 4;
+}
+
+// Response for AdminService.PreviewInvoices.
+message AdminPreviewInvoicesResponse {
+  // A plan the filter can keep.
+  message Plan {
+    // Plan ID.
+    int64 id = 1;
+
+    // Display name, such as "Ruby".
+    string name = 2;
+  }
+
+  // Invoices the CSV export holds, numbered in order, by plan.
+  repeated InvoicePreview invoices = 1;
+
+  // Invoices left out of the export as their subtotal is negative.
+  repeated InvoicePreview excluded_invoices = 2;
+
+  // Date the invoices are issued on, as "YYYY-MM-DD".
+  string invoice_date = 3;
+
+  // Date the invoices are due, as "YYYY-MM-DD": the end of the month after invoice_date.
+  string due_date = 4;
+
+  // Locales of the conference's active sponsorships, for the filter to choose from.
+  repeated string locales = 5;
+
+  // The conference's plans by rank, for the filter to choose from.
+  repeated Plan plans = 6;
+}

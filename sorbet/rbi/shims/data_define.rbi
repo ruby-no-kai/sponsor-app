@@ -249,3 +249,23 @@ class SponsorViewer
   sig { returns(String) }
   def locale; end
 end
+
+class Api::InvoicePreviewResource::Source
+  sig do
+    params(
+      invoice: SponsorshipInvoice,
+      invoice_number: T.nilable(String),
+      line_items: T::Array[[String, Integer]],
+    ).returns(T.attached_class)
+  end
+  def self.new(invoice:, invoice_number:, line_items:); end
+
+  sig { returns(SponsorshipInvoice) }
+  def invoice; end
+
+  sig { returns(T.nilable(String)) }
+  def invoice_number; end
+
+  sig { returns(T::Array[[String, Integer]]) }
+  def line_items; end
+end
