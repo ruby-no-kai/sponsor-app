@@ -271,10 +271,14 @@ RSpec.describe 'AdminService sponsorships', type: :request do
 
       it 'keeps blank optional strings as stored when they are absent, recording no change for them' do
         sponsorship.update!(customization_name: '')
-        sponsorship.contact.update!(unit: '', email_cc: '')
-        sponsorship.create_alternate_billing_contact!(
-          email: 'billing@example.invalid', address: 'Tokyo', organization: 'Contoso', unit: '', name: 'Billing',
+        billing_contact = sponsorship.create_alternate_billing_contact!(
+          email: 'billing@example.invalid', address: 'Tokyo', organization: 'Contoso', name: 'Billing',
         )
+        # Rows written before Contact normalized blanks to nil, which it reads as nil. SQL, as
+        # update_all normalizes too.
+        contact_ids = [sponsorship.contact.id, billing_contact.id].join(', ')
+        stored_blanks = -> { Contact.connection.select_rows("SELECT unit, email_cc FROM contacts WHERE id IN (#{contact_ids})") }
+        Contact.connection.exec_update("UPDATE contacts SET unit = '', email_cc = '' WHERE id IN (#{contact_ids})")
         sponsorship.reload.save!
         billing = Rk::SponsorApp::AdminSponsorshipInput::BillingContact.new(
           email: 'billing@example.invalid', address: 'Tokyo', organization: 'Contoso', name: 'Billing',
@@ -285,8 +289,7 @@ RSpec.describe 'AdminService sponsorships', type: :request do
           customization: sponsorship.customization, contact: contact(**stored), alternate_billing_contact: billing)))
 
         expect(sponsorship.reload.customization_name).to eq('')
-        expect(sponsorship.contact).to have_attributes(unit: '', email_cc: '')
-        expect(sponsorship.alternate_billing_contact.unit).to eq('')
+        expect(stored_blanks.call).to eq([['', ''], ['', '']])
         diff_paths = sponsorship.editing_histories.reorder(:id).last.diff.map { it[1] }
         expect(diff_paths).not_to include('contact.unit', 'contact.email_cc', 'customization_name', 'alternate_billing_contact')
       end
