@@ -10,6 +10,9 @@ module GeneratedPathHelpersModule
   include ::ActionDispatch::Routing::PolymorphicRoutes
 
   sig { params(args: T.untyped).returns(String) }
+  def _ui_shell_path(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
   def asset_urls_conference_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }

@@ -8,6 +8,20 @@ data "aws_cloudfront_cache_policy" "Managed-CachingOptimized" {
   name = "Managed-CachingOptimized"
 }
 
+# Sends a page load of a ui/ SPA path to UiShellsController, as the ui/ dev server does. A path
+# the SPA does not render yet keeps its HAML page. Generated from ui/src/routes/paths.ts.
+resource "aws_cloudfront_function" "ui_router" {
+  count = var.enable_cloudfront && var.enable_ui ? 1 : 0
+
+  provider = aws.cloudfront
+
+  name    = "sponsor-app-ui-router-${var.name}"
+  runtime = "cloudfront-js-2.0"
+  comment = "Routes page loads of SPA paths to the SPA's index.html"
+  publish = true
+  code    = file("${path.module}/cloudfront_ui_router.js")
+}
+
 
 resource "aws_cloudfront_distribution" "main" {
   count = var.enable_cloudfront ? 1 : 0
@@ -64,6 +78,39 @@ resource "aws_cloudfront_distribution" "main" {
     }
   }
 
+  # Connect RPCs. Lambda function URLs reject a Host other than their own, hence ExceptHostHeader;
+  # every other header passes, as Connect-Protocol-Version, Connect-Timeout-Ms and Sec-Fetch-Site
+  # must.
+  dynamic "ordered_cache_behavior" {
+    for_each = var.enable_ui ? [1] : []
+    content {
+      target_origin_id = "functionurl"
+      path_pattern     = "/rubykaigi.sponsor_app.*"
+      allowed_methods  = ["DELETE", "GET", "HEAD", "OPTIONS", "PATCH", "POST", "PUT"]
+      cached_methods   = ["GET", "HEAD"]
+
+      compress                 = true
+      cache_policy_id          = data.aws_cloudfront_cache_policy.Managed-CachingDisabled.id
+      origin_request_policy_id = data.aws_cloudfront_origin_request_policy.Managed-AllViewerExceptHostHeader.id
+      viewer_protocol_policy   = "redirect-to-https"
+    }
+  }
+
+  # The SPA's assets, under hashed names.
+  dynamic "ordered_cache_behavior" {
+    for_each = var.enable_ui ? [1] : []
+    content {
+      target_origin_id = "functionurl"
+      path_pattern     = "/_ui/assets/*"
+      allowed_methods  = ["GET", "HEAD"]
+      cached_methods   = ["GET", "HEAD"]
+
+      compress               = true
+      cache_policy_id        = data.aws_cloudfront_cache_policy.Managed-CachingOptimized.id
+      viewer_protocol_policy = "redirect-to-https"
+    }
+  }
+
   ordered_cache_behavior {
     target_origin_id = "functionurl"
     path_pattern     = "/vite/*"
@@ -90,6 +137,14 @@ resource "aws_cloudfront_distribution" "main" {
     default_ttl = 0
     max_ttl     = 3600
 
+    dynamic "function_association" {
+      for_each = var.enable_ui ? [1] : []
+      content {
+        event_type   = "viewer-request"
+        function_arn = aws_cloudfront_function.ui_router[0].arn
+      }
+    }
+
     forwarded_values {
       headers                 = ["CloudFront-Viewer-Country"]
       query_string            = true
@@ -113,6 +168,14 @@ resource "aws_cloudfront_distribution" "main" {
     max_ttl     = 31536000
 
     viewer_protocol_policy = "redirect-to-https"
+
+    dynamic "function_association" {
+      for_each = var.enable_ui ? [1] : []
+      content {
+        event_type   = "viewer-request"
+        function_arn = aws_cloudfront_function.ui_router[0].arn
+      }
+    }
 
     forwarded_values {
       headers                 = ["x-csrf-token", "User-Agent", "Origin", "CloudFront-Viewer-Country"]

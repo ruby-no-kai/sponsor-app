@@ -258,6 +258,9 @@ Rails.application.routes.draw do
       rpc 'GetViewer' => 'api/sponsor/viewer'
       rpc 'SignOut' => 'api/sponsor/viewer'
     end
+
+    # The SPA's index.html, where CloudFront's ui router function sends a page load of an SPA path.
+    get '/_ui/shell' => 'ui_shells#show'
   end
 
   get '/site/sha' => RevisionPlate::App.new(File.join(__dir__, '..', 'REVISION'))

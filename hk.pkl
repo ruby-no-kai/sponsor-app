@@ -10,6 +10,7 @@ local generated = List(
   "third_party/sorbet/rbi/dsl/protobufable/**",
   "app/javascript/gen/**",
   "ui/src/gen/**",
+  "tf/cloudfront_ui_router.js",
 )
 
 local linters = new Mapping<String, Step> {
