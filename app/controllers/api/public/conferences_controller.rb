@@ -2,9 +2,8 @@
 # frozen_string_literal: true
 
 module Api
-  module Sponsor
-    class ConferencesController < Api::Sponsor::ApplicationController
-      # Unlike the HAML landing page, leaves the session alone: a GET has no side effects.
+  module Public
+    class ConferencesController < Api::Public::ApplicationController
       authorize :public
       #: () -> Rk::SponsorApp::ListOpenConferencesResponse
       def list_open_conferences

@@ -1,5 +1,6 @@
 import { LinkButton, Loader, Text } from "@cloudflare/kumo";
 import { useEffect } from "react";
+import { PublicService } from "../../gen/rubykaigi/sponsor_app/public_service_pb.ts";
 import { SponsorService } from "../../gen/rubykaigi/sponsor_app/sponsor_service_pb.ts";
 import { useT } from "../../lib/i18n.tsx";
 import { useGoTo } from "../../lib/navigation.ts";
@@ -13,7 +14,7 @@ export default function Landing() {
   const t = useT();
   const goTo = useGoTo();
   const viewer = useRpc(SponsorService.method.getViewer, {});
-  const { data, error } = useRpc(SponsorService.method.listOpenConferences, {});
+  const { data, error } = useRpc(PublicService.method.listOpenConferences, {});
   useDocumentTitle();
 
   const redirect = viewer.data?.viewer && landingRedirect(viewer.data.viewer);

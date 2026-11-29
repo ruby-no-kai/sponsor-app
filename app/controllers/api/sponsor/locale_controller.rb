@@ -4,19 +4,6 @@
 module Api
   module Sponsor
     class LocaleController < Api::Sponsor::ApplicationController
-      authorize :public
-      #: () -> Rk::SponsorApp::GetTranslationsResponse
-      def get_translations
-        locale = I18n.locale.to_s
-        org_name = Rails.application.config.x.org_name #: String
-
-        Rk::SponsorApp::GetTranslationsResponse.new(
-          locale:,
-          translations: SponsorTranslations.for(locale),
-          org_name:,
-        )
-      end
-
       # The SPA's page loads never reach Rails, and an RPC carries no `hl`, so this stands in for
       # `?hl=` there.
       authorize :public

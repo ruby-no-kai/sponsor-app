@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { formatDateTime, lookup, splitTemplate, translate, translateHtml } from "./translations.ts";
 import type { Translations, Vars } from "./translations.ts";
 
-// The sponsor area's texts, as SponsorService.GetTranslations returns them. The staff area is
+// The sponsor area's texts, as PublicService.GetTranslations returns them. The staff area is
 // English only and never provides it.
 export type I18n = {
   locale: string;

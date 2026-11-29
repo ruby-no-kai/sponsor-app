@@ -22,6 +22,34 @@ resource "aws_cloudfront_function" "ui_router" {
   code    = file("${path.module}/cloudfront_ui_router.js")
 }
 
+# PublicService, whose answers depend on the request message alone. Neither cookies nor headers
+# reach the origin, so no visitor's session can shape an answer another is served.
+resource "aws_cloudfront_cache_policy" "public_rpc" {
+  count = var.enable_cloudfront && var.enable_ui ? 1 : 0
+
+  provider = aws.cloudfront
+
+  name        = "sponsor-app-public-rpc-${var.name}"
+  comment     = "PublicService RPCs, keyed by the request message"
+  min_ttl     = 0
+  default_ttl = 0
+  max_ttl     = 3600
+
+  parameters_in_cache_key_and_forwarded_to_origin {
+    enable_accept_encoding_brotli = true
+    enable_accept_encoding_gzip   = true
+
+    cookies_config {
+      cookie_behavior = "none"
+    }
+    headers_config {
+      header_behavior = "none"
+    }
+    query_strings_config {
+      query_string_behavior = "all"
+    }
+  }
+}
 
 resource "aws_cloudfront_distribution" "main" {
   count = var.enable_cloudfront ? 1 : 0
@@ -75,6 +103,21 @@ resource "aws_cloudfront_distribution" "main" {
       origin_keepalive_timeout = 5
       origin_protocol_policy   = "https-only"
       origin_ssl_protocols     = ["TLSv1.2"]
+    }
+  }
+
+  # PublicService RPCs, by GET only as each is free of side effects. Ahead of the other RPCs.
+  dynamic "ordered_cache_behavior" {
+    for_each = var.enable_ui ? [1] : []
+    content {
+      target_origin_id = "functionurl"
+      path_pattern     = "/rubykaigi.sponsor_app.PublicService/*"
+      allowed_methods  = ["GET", "HEAD"]
+      cached_methods   = ["GET", "HEAD"]
+
+      compress               = true
+      cache_policy_id        = aws_cloudfront_cache_policy.public_rpc[0].id
+      viewer_protocol_policy = "redirect-to-https"
     }
   }
 

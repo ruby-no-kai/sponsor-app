@@ -206,11 +206,14 @@ Rails.application.routes.draw do
       rpc 'SignOut' => 'api/admin/viewer'
     end
 
+    connect_service 'rubykaigi.sponsor_app.PublicService' do
+      rpc 'GetTranslations' => 'api/public/translations'
+      rpc 'ListOpenConferences' => 'api/public/conferences'
+    end
+
     connect_service 'rubykaigi.sponsor_app.SponsorService' do
       # Shell
-      rpc 'GetTranslations' => 'api/sponsor/locale'
       rpc 'SetLocale' => 'api/sponsor/locale'
-      rpc 'ListOpenConferences' => 'api/sponsor/conferences'
       rpc 'GetSponsorship' => 'api/sponsor/sponsorships'
 
       # Applications

@@ -4,7 +4,7 @@ require 'rails_helper'
 
 RSpec.describe 'Connect services' do # rubocop:disable RSpec/DescribeClass
   pool = Google::Protobuf::DescriptorPool.generated_pool
-  services = ['rubykaigi.sponsor_app.AdminService', 'rubykaigi.sponsor_app.SponsorService'].index_with do |name|
+  services = ['rubykaigi.sponsor_app.AdminService', 'rubykaigi.sponsor_app.PublicService', 'rubykaigi.sponsor_app.SponsorService'].index_with do |name|
     pool.lookup(name)
   end
 
@@ -33,6 +33,12 @@ RSpec.describe 'Connect services' do # rubocop:disable RSpec/DescribeClass
         it 'is routed to an action that declares a policy' do
           expect(controller.action_methods).to include(action)
           expect(policy).to be_present
+        end
+
+        if service_name == 'rubykaigi.sponsor_app.PublicService'
+          it 'has no side effects, as shared caches serve it by GET only' do
+            expect(method.options.idempotency_level).to eq(:NO_SIDE_EFFECTS)
+          end
         end
 
         if [:conference, :sponsorship].include?(policy)
