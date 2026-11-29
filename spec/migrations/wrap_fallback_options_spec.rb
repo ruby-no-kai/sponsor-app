@@ -42,6 +42,21 @@ RSpec.describe WrapFallbackOptions do
         .to have_attributes(plans: ['Ruby'], booth_request: true)
     end
 
+    it 'turns the scalars the JSON-based reader took into strings, dropping nulls, so every document decodes' do
+      store([
+        {value: 1, name: 'One', conditions: [{plans: [2, nil, 'Ruby'], booth_request: nil}, 'junk'], priority_human: [3, nil], legacy: true},
+        {value: 'camel', name: 'Camel', conditions: [{boothRequest: false}], priorityHuman: ['Gold']},
+        'junk',
+      ])
+      migrate(:up)
+
+      expect(stored).to eq('options' => [
+        {'value' => '1', 'name' => 'One', 'conditions' => [{'plans' => %w[2 Ruby]}], 'priority_human' => ['3']},
+        {'value' => 'camel', 'name' => 'Camel', 'conditions' => [{'booth_request' => false}], 'priority_human' => ['Gold']},
+      ])
+      expect(form_description.reload.fallback_options.options.map(&:value)).to eq(%w[1 camel])
+    end
+
     it 'turns a {value => name} Hash into options' do
       store({'gold' => 'Gold', 'silver' => 'Silver'})
       migrate(:up)
