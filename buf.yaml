@@ -14,6 +14,12 @@ lint:
   ignore:
     # Vendored byte-for-byte from the protobufable gem.
     - proto/protobufable
+  ignore_only:
+    # AdminService's messages are named Admin<Rpc>Request, apart from SponsorService's <Rpc>Request.
+    RPC_REQUEST_STANDARD_NAME:
+      - proto/rubykaigi/sponsor_app/admin_service.proto
+    RPC_RESPONSE_STANDARD_NAME:
+      - proto/rubykaigi/sponsor_app/admin_service.proto
 breaking:
   use:
     - FILE
