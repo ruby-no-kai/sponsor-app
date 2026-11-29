@@ -1,0 +1,62 @@
+syntax = "proto3";
+
+package rubykaigi.sponsor_app;
+
+import "buf/validate/validate.proto";
+import "rubykaigi/sponsor_app/admin_conference.proto";
+import "rubykaigi/sponsor_app/admin_conferences.proto";
+import "rubykaigi/sponsor_app/admin_form_descriptions.proto";
+import "rubykaigi/sponsor_app/admin_plans.proto";
+
+option ruby_package = "Rk::SponsorApp";
+
+// A conference's configuration to start another one from: its settings, plans and form
+// descriptions. Staff keep it as a ProtoJSON file.
+//
+// AdminService.GetConferenceTemplate leaves out what belongs to one edition only: every date, and
+// the Ti.to event and GitHub paths, so a new conference never opens a past window or publishes to a
+// past edition's files.
+message ConferenceTemplate {
+  // The conference's settings, named as the source conference is.
+  ConferenceInput conference = 1 [(buf.validate.field).required = true];
+
+  // The plans, lowest rank first.
+  repeated PlanInput plans = 2 [(buf.validate.field).repeated.max_items = 50];
+
+  // The application form's description in each locale.
+  repeated FormDescriptionInput form_descriptions = 3 [
+    (buf.validate.field).repeated.max_items = 10,
+    (buf.validate.field).cel = {
+      id: "form_descriptions.distinct_locales"
+      message: "locales must be distinct"
+      expression: "this.map(d, d.locale).unique()"
+    }
+  ];
+}
+
+// Request for AdminService.GetConferenceTemplate.
+message AdminGetConferenceTemplateRequest {
+  // Slug of the conference, such as "rubykaigi2048".
+  string conference_slug = 1 [(buf.validate.field).string = {
+    min_len: 1
+    pattern: "^[a-z0-9][a-z0-9_-]*$"
+  }];
+}
+
+// Response for AdminService.GetConferenceTemplate.
+message AdminGetConferenceTemplateResponse {
+  // The conference's configuration.
+  ConferenceTemplate template = 1;
+}
+
+// Request for AdminService.CreateConferenceFromTemplate.
+message AdminCreateConferenceFromTemplateRequest {
+  // The conference to create, with its plans and form descriptions.
+  ConferenceTemplate input = 1 [(buf.validate.field).required = true];
+}
+
+// Response for AdminService.CreateConferenceFromTemplate.
+message AdminCreateConferenceFromTemplateResponse {
+  // The conference created.
+  AdminConference conference = 1;
+}

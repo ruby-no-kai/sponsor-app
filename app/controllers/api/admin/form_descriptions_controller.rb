@@ -4,6 +4,8 @@
 module Api
   module Admin
     class FormDescriptionsController < Api::Admin::ApplicationController
+      include Api::Admin::ConferenceInputAttributes
+
       authorize :conference
       #: () -> Rk::SponsorApp::AdminGetFormDescriptionResponse
       def get_form_description
@@ -50,37 +52,11 @@ module Api
       # Errors::InvalidRecord on the input's fields.
       #: (FormDescription, Rk::SponsorApp::FormDescriptionInput) -> void
       private def save_input!(form_description, input)
-        form_description.assign_attributes(
-          **InputAttributes.slice(
-            input,
-            :locale, :head, :plan_help, :booth_help, :policy_help, :ticket_help, :sponsor_event_help, :event_policy,
-          ),
-          fallback_options: internal_fallback_options(input.fallback_options),
-        )
+        form_description.assign_attributes(form_description_input_attributes(input))
         form_description.save!
       rescue ActiveRecord::RecordNotUnique
         raise Errors::Conflict.new(
           detail: "The conference #{conference.slug.inspect} already has a form description in #{input.locale.inspect}.",
-        )
-      end
-
-      # Copied field by field, as the column's message is storage and free to differ from the API's.
-      #: (Google::Protobuf::RepeatedField[Rk::SponsorApp::FallbackOption]) -> Rk::SponsorApp::Internal::FallbackOptions
-      private def internal_fallback_options(options)
-        Rk::SponsorApp::Internal::FallbackOptions.new(
-          options: options.map do |option|
-            Rk::SponsorApp::Internal::FallbackOption.new(
-              value: option.value,
-              name: option.name,
-              conditions: option.conditions.map do |condition|
-                Rk::SponsorApp::Internal::FallbackOption::Condition.new(
-                  plans: condition.plans.to_a,
-                  booth_request: condition.has_booth_request? ? condition.booth_request : nil,
-                )
-              end,
-              priority_human: option.priority_human.to_a,
-            )
-          end,
         )
       end
 

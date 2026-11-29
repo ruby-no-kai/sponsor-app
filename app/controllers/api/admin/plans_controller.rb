@@ -4,6 +4,8 @@
 module Api
   module Admin
     class PlansController < Api::Admin::ApplicationController
+      include Api::Admin::ConferenceInputAttributes
+
       authorize :conference
       #: () -> Rk::SponsorApp::AdminListPlansResponse
       def list_plans
@@ -49,11 +51,7 @@ module Api
       #: (Plan) -> void
       private def save_input!(plan)
         input = connect_request.input #: Rk::SponsorApp::PlanInput
-        plan.update!(InputAttributes.slice(
-          input,
-          :name, :rank, :summary, :price_text, :price, :price_booth, :capacity, :number_of_guests, :booth_size,
-          :words_limit, :auto_acceptance, :talkable, :closes_at,
-        ))
+        plan.update!(plan_input_attributes(input))
       end
 
       #: (Plan) -> Rk::SponsorApp::AdminPlan

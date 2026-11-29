@@ -1,5 +1,5 @@
 import { Badge, Empty, LayerCard, Link, LinkButton, Loader, Table, Text } from "@cloudflare/kumo";
-import { CalendarBlankIcon, PlusIcon } from "@phosphor-icons/react";
+import { CalendarBlankIcon, FileArrowUpIcon, PlusIcon } from "@phosphor-icons/react";
 import { generatePath } from "react-router";
 import type { Conference } from "../../gen/rubykaigi/sponsor_app/conference_pb.ts";
 import { AdminService } from "../../gen/rubykaigi/sponsor_app/admin_service_pb.ts";
@@ -31,9 +31,18 @@ export default function ConferenceList() {
           Conferences
         </Text>
         {viewer !== undefined && !viewer.restricted && (
-          <LinkButton href={paths.conferenceNew} variant="primary" icon={PlusIcon}>
-            New conference
-          </LinkButton>
+          <div className="flex flex-wrap gap-2">
+            <LinkButton
+              href={paths.conferenceNewFromTemplate}
+              variant="secondary"
+              icon={FileArrowUpIcon}
+            >
+              From a template
+            </LinkButton>
+            <LinkButton href={paths.conferenceNew} variant="primary" icon={PlusIcon}>
+              New conference
+            </LinkButton>
+          </div>
         )}
       </div>
 
