@@ -21,15 +21,14 @@ import { SubmissionActions } from "../expense_report/SubmissionActions.tsx";
 import { CreateExpenseReportButton } from "./CreateExpenseReportButton.tsx";
 import { SponsorNotFound, notifyFailure } from "./SponsorRouteError.tsx";
 
-// The sponsor's expense report: an editor for the report, or the offer to start one. Only a
-// sponsorship with a confirmed custom package has either.
+// The sponsor's expense report: an editor for the report, or the offer to start one. The server
+// decides which sponsorships have one, answering the others permission_denied.
 export default function ExpenseReport() {
   const { slug = "" } = useParams();
   const sponsorship = useRpc(SponsorService.method.getSponsorship, { conferenceSlug: slug });
 
   if (sponsorship.error !== undefined && sponsorship.data === undefined) throw sponsorship.error;
   if (sponsorship.data === undefined) return <Loader size="lg" />;
-  if (sponsorship.data.sponsorship?.customized !== true) return <SponsorNotFound />;
   return <Screen slug={slug} conferenceName={sponsorship.data.conference?.name ?? slug} />;
 }
 
@@ -43,6 +42,10 @@ function Screen({ slug, conferenceName }: { slug: string; conferenceName: string
 
   const notStarted =
     reportQuery.error instanceof ConnectError && reportQuery.error.code === Code.NotFound;
+  const denied = [reportQuery.error, calculationQuery.error].some(
+    (error) => error instanceof ConnectError && error.code === Code.PermissionDenied,
+  );
+  if (denied) return <SponsorNotFound />;
   if (notStarted) return <NotStarted slug={slug} conferenceName={conferenceName} />;
   if (reportQuery.error !== undefined && reportQuery.data === undefined) throw reportQuery.error;
   if (calculationQuery.error !== undefined && calculationQuery.data === undefined) {
