@@ -15,6 +15,11 @@ message GetTranslationsRequest {
       "ja"
     ]
   }];
+
+  // Revision of the texts, as SponsorViewer.translations_revision gives it for the locale. Keeps a
+  // shared cache from serving texts of an earlier deploy. An answer to a revision other than the
+  // server's is kept out of shared caches.
+  optional string revision = 2 [(buf.validate.field).string.max_len = 64];
 }
 
 // Response for PublicService.GetTranslations.

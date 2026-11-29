@@ -108,6 +108,11 @@ module Rk
       attr_writer locale(): ::String | ::Symbol
       def clear_locale: () -> void
 
+      # Revision of the texts in the locale, for PublicService.GetTranslations to ask for.
+      attr_reader translations_revision(): ::String
+      attr_writer translations_revision(): ::String | ::Symbol
+      def clear_translations_revision: () -> void
+
       attr_reader _email(): ::String?
       def has__email?: () -> bool
       def clear__email: () -> void
@@ -121,6 +126,8 @@ module Rk
         "sponsorships" => ::Array[::Rk::SponsorApp::SponsorViewer::Sponsorship]?,
         locale: (::String | ::Symbol)?,
         "locale" => (::String | ::Symbol)?,
+        translations_revision: (::String | ::Symbol)?,
+        "translations_revision" => (::String | ::Symbol)?,
       }
 
       def initialize: (?init_map initial_value) -> void
@@ -130,12 +137,14 @@ module Rk
         | ("staff" name) -> bool
         | ("sponsorships" name) -> ::Google::Protobuf::RepeatedField[::Rk::SponsorApp::SponsorViewer::Sponsorship, ::Rk::SponsorApp::SponsorViewer::Sponsorship]
         | ("locale" name) -> ::String
+        | ("translations_revision" name) -> ::String
 
       def []=:
           ("email" name, (::String | ::Symbol) value) -> void
         | ("staff" name, bool value) -> void
         | ("sponsorships" name, ::Google::Protobuf::RepeatedField[::Rk::SponsorApp::SponsorViewer::Sponsorship, ::Rk::SponsorApp::SponsorViewer::Sponsorship] value) -> void
         | ("locale" name, (::String | ::Symbol) value) -> void
+        | ("translations_revision" name, (::String | ::Symbol) value) -> void
     end
 
     # Request for SponsorService.SendSignInLink.

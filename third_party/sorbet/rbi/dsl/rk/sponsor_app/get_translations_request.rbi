@@ -6,15 +6,30 @@
 
 
 class Rk::SponsorApp::GetTranslationsRequest < Google::Protobuf::AbstractMessage
-  sig { params(locale: T.nilable(String)).void }
-  def initialize(locale: nil); end
+  sig { params(locale: T.nilable(String), revision: T.nilable(String)).void }
+  def initialize(locale: nil, revision: nil); end
+
+  sig { returns(T.nilable(Symbol)) }
+  def _revision; end
 
   sig { void }
   def clear_locale; end
+
+  sig { void }
+  def clear_revision; end
+
+  sig { returns(Object) }
+  def has_revision?; end
 
   sig { returns(String) }
   def locale; end
 
   sig { params(value: String).void }
   def locale=(value); end
+
+  sig { returns(String) }
+  def revision; end
+
+  sig { params(value: String).void }
+  def revision=(value); end
 end

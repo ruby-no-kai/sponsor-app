@@ -26,7 +26,10 @@ module Api
 
       #: () -> void
       private def allow_shared_cache
-        expires_in 0, public: true, 's-maxage': SHARED_MAX_AGE.to_i if response.successful?
+        # An action calls no_store to keep its answer out.
+        return unless response.successful? && !response.cache_control[:no_store]
+
+        expires_in 0, public: true, 's-maxage': SHARED_MAX_AGE.to_i
       end
 
       #: (Symbol?) -> void

@@ -11,10 +11,11 @@ class Rk::SponsorApp::SponsorViewer < Google::Protobuf::AbstractMessage
       email: T.nilable(String),
       locale: T.nilable(String),
       sponsorships: T.nilable(T::Array[Rk::SponsorApp::SponsorViewer::Sponsorship]),
-      staff: T.nilable(T::Boolean)
+      staff: T.nilable(T::Boolean),
+      translations_revision: T.nilable(String)
     ).void
   end
-  def initialize(email: nil, locale: nil, sponsorships: T.unsafe(nil), staff: nil); end
+  def initialize(email: nil, locale: nil, sponsorships: T.unsafe(nil), staff: nil, translations_revision: nil); end
 
   sig { returns(T.nilable(Symbol)) }
   def _email; end
@@ -30,6 +31,9 @@ class Rk::SponsorApp::SponsorViewer < Google::Protobuf::AbstractMessage
 
   sig { void }
   def clear_staff; end
+
+  sig { void }
+  def clear_translations_revision; end
 
   sig { returns(String) }
   def email; end
@@ -57,4 +61,10 @@ class Rk::SponsorApp::SponsorViewer < Google::Protobuf::AbstractMessage
 
   sig { params(value: T::Boolean).void }
   def staff=(value); end
+
+  sig { returns(String) }
+  def translations_revision; end
+
+  sig { params(value: String).void }
+  def translations_revision=(value); end
 end
