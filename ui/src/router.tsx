@@ -42,6 +42,13 @@ export const router = createBrowserRouter([
                 },
               },
               {
+                path: paths.conferenceNewFromTemplate,
+                lazy: {
+                  Component: async () =>
+                    (await import("./routes/admin/ConferenceFromTemplate.tsx")).default,
+                },
+              },
+              {
                 path: paths.conference,
                 lazy: {
                   Component: async () =>

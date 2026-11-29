@@ -3,6 +3,7 @@ var SPA_PATHS = [
   /^\/admin\/*$/i,
   /^\/admin\/conferences\/*$/i,
   /^\/admin\/conferences\/new\/*$/i,
+  /^\/admin\/conferences\/new\/template\/*$/i,
   /^\/admin\/conferences\/[^\/]+\/*$/i,
   /^\/admin\/conferences\/[^\/]+\/edit\/*$/i,
   /^\/admin\/conferences\/[^\/]+\/attendees_keeper\/*$/i,

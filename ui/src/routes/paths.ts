@@ -7,6 +7,7 @@ export const paths = {
   admin: "/admin",
   conferences: "/admin/conferences",
   conferenceNew: "/admin/conferences/new",
+  conferenceNewFromTemplate: "/admin/conferences/new/template",
   conference: "/admin/conferences/:slug",
   conferenceEdit: "/admin/conferences/:slug/edit",
   attendeesKeeper: "/admin/conferences/:slug/attendees_keeper",

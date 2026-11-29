@@ -1,5 +1,11 @@
-import { Badge, Empty, LayerCard, Link, LinkButton, Loader, Text } from "@cloudflare/kumo";
-import { ArrowSquareOutIcon, HandshakeIcon, PencilSimpleIcon } from "@phosphor-icons/react";
+import { Badge, Button, Empty, LayerCard, Link, LinkButton, Loader, Text } from "@cloudflare/kumo";
+import {
+  ArrowSquareOutIcon,
+  DownloadSimpleIcon,
+  HandshakeIcon,
+  PencilSimpleIcon,
+} from "@phosphor-icons/react";
+import { useState } from "react";
 import type { ReactNode } from "react";
 import { generatePath, useParams } from "react-router";
 import { AdminService } from "../../gen/rubykaigi/sponsor_app/admin_service_pb.ts";
@@ -8,9 +14,11 @@ import type { SponsorshipSummary } from "../../gen/rubykaigi/sponsor_app/sponsor
 import { formatDateRange } from "../../lib/dates.ts";
 import { formatTimestamp } from "../../lib/forms.ts";
 import { PageHeader } from "../../lib/PageHeader.tsx";
-import { useRpc } from "../../lib/rpc.ts";
+import { callRpc, useRpc } from "../../lib/rpc.ts";
+import { notifyError } from "../../lib/toast.ts";
 import { useDocumentTitle } from "../../lib/title.ts";
 import { paths } from "../paths.ts";
+import { encodeTemplate, templateFileName } from "./conferenceTemplate.ts";
 import { groupCounts, groupSponsorships } from "./sponsorshipGroups.ts";
 
 export default function ConferenceOverview() {
@@ -99,6 +107,7 @@ export default function ConferenceOverview() {
             >
               Preview
             </LinkButton>
+            <DownloadTemplateButton slug={conference.slug} />
           </>
         }
       />
@@ -260,5 +269,44 @@ function SponsorshipBadges({ sponsorship }: { sponsorship: SponsorshipSummary })
       )}
       {sponsorship.suspended && <Badge variant="error">Suspended</Badge>}
     </span>
+  );
+}
+
+// Saves the conference's settings, plans and form descriptions as a file to start another
+// conference from.
+function DownloadTemplateButton({ slug }: { slug: string }) {
+  const [busy, setBusy] = useState(false);
+
+  async function download() {
+    setBusy(true);
+    try {
+      const { template } = await callRpc(AdminService.method.getConferenceTemplate, {
+        conferenceSlug: slug,
+      });
+      if (template === undefined) throw new Error("GetConferenceTemplate returned no template");
+      const url = URL.createObjectURL(
+        new Blob([encodeTemplate(template)], { type: "application/json" }),
+      );
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = templateFileName(slug);
+      link.click();
+      URL.revokeObjectURL(url);
+    } catch (error) {
+      notifyError(error);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Button
+      variant="secondary"
+      icon={DownloadSimpleIcon}
+      loading={busy}
+      onClick={() => void download()}
+    >
+      Download template
+    </Button>
   );
 }
