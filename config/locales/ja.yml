@@ -154,6 +154,9 @@ ja:
       amendment_availability: "%{ts} まで修正することができます。"
     form:
       optional: '(任意)'
+      draft:
+        restored: '保存していなかった入力内容を復元しました。'
+        discard: '破棄してやり直す'
       header: '%{name} スポンサーシップ申込フォーム'
       affiliated_organization_notice: 'このスポンサー申込は %{organization} に紐付けられます。'
       copy:

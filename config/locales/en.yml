@@ -154,6 +154,9 @@ en:
       amendment_availability: "You can amend your application until %{ts}."
     form:
       optional: '(Optional)'
+      draft:
+        restored: 'Restored the answers you had not saved yet.'
+        discard: 'Discard and start over'
       header: '%{name} Sponsorship Application Form'
       affiliated_organization_notice: 'This application will be affiliated with %{organization}.'
       copy:

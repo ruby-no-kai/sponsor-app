@@ -13,9 +13,9 @@ import {
   useTableOfContentsActiveId,
 } from "@cloudflare/kumo";
 import { Code, ConnectError } from "@connectrpc/connect";
-import { WarningIcon } from "@phosphor-icons/react";
-import { useForm } from "@tanstack/react-form";
-import { useState } from "react";
+import { ClockCounterClockwiseIcon, WarningIcon } from "@phosphor-icons/react";
+import { useForm, useStore } from "@tanstack/react-form";
+import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { useSWRConfig } from "swr";
 import type { Conference } from "../../gen/rubykaigi/sponsor_app/conference_pb.ts";
@@ -62,6 +62,7 @@ import {
   validateApplication,
 } from "./applicationForm.ts";
 import type { ApplicationValues, AssetChoice, ValidationMessages } from "./applicationForm.ts";
+import { decodeDraft, draftKey, encodeDraft } from "./applicationDraft.ts";
 import { AssetFileField } from "./AssetFileField.tsx";
 import type { CurrentAssetFile } from "./AssetFileField.tsx";
 import { dashboardPath } from "./shellRedirects.ts";
@@ -107,6 +108,11 @@ export function ApplicationEditor({
 
   const [initial] = useState(() =>
     initialValues(application, { saved: !creating, plans, fallbackOptions: options }),
+  );
+  // Answers not saved yet survive a reload of the tab.
+  const storageKey = readOnly ? undefined : draftKey(slug, mode.kind);
+  const [restored, setRestored] = useState(() =>
+    storageKey === undefined ? undefined : readDraft(storageKey, initial),
   );
   const [uploads] = useState(() => new UploadOnce());
   const [progress, setProgress] = useState<Progress>();
@@ -215,6 +221,7 @@ export function ApplicationEditor({
   };
 
   const finish = async () => {
+    if (storageKey !== undefined) removeDraft(storageKey);
     toastManager.add({
       variant: "success",
       title: creating ? t("sponsorships.create.notice") : t("sponsorships.form.updated"),
@@ -237,7 +244,7 @@ export function ApplicationEditor({
   };
 
   const form = useForm({
-    defaultValues: initial,
+    defaultValues: restored ?? initial,
     validators: { onChange: rejection.validate },
     onSubmit: async ({ value, formApi }) => {
       const { errors, dropFile } = await save(value);
@@ -252,6 +259,16 @@ export function ApplicationEditor({
       if (first !== undefined) reveal(first.path);
     },
   });
+
+  const values = useStore(form.store, (state) => state.values);
+  useEffect(() => {
+    if (storageKey !== undefined) writeDraft(storageKey, initial, values);
+  }, [storageKey, initial, values]);
+
+  const discardDraft = () => {
+    form.reset(initial);
+    setRestored(undefined);
+  };
 
   const textInput = (
     field: FieldOf<string>,
@@ -380,6 +397,18 @@ export function ApplicationEditor({
       </Text>
       <HelpHtml html={description.headHtml} title={conference.name} />
       {intro}
+      {restored !== undefined && (
+        <Banner
+          variant="default"
+          icon={<ClockCounterClockwiseIcon />}
+          title={t("sponsorships.form.draft.restored")}
+          description={
+            <Button variant="secondary" size="sm" onClick={discardDraft}>
+              {t("sponsorships.form.draft.discard")}
+            </Button>
+          }
+        />
+      )}
 
       <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:items-start lg:gap-8">
         <SectionList sections={sections} />
@@ -933,5 +962,34 @@ function uploadErrors(t: Translate, error: unknown, file: string): FormErrors {
       };
     default:
       return failure satisfies never;
+  }
+}
+
+// Session storage is per tab, so a draft never reaches another tab or outlives the browser
+// session. Storage a browser refuses leaves the form as it would be without drafts.
+function readDraft(key: string, initial: ApplicationValues): ApplicationValues | undefined {
+  try {
+    const raw = sessionStorage.getItem(key);
+    return raw === null ? undefined : decodeDraft(raw, initial);
+  } catch {
+    return undefined;
+  }
+}
+
+function writeDraft(key: string, initial: ApplicationValues, values: ApplicationValues) {
+  try {
+    const draft = encodeDraft(initial, values);
+    if (draft === undefined) sessionStorage.removeItem(key);
+    else sessionStorage.setItem(key, draft);
+  } catch {
+    // Out of quota or blocked: the answers stay on the page as they are.
+  }
+}
+
+function removeDraft(key: string) {
+  try {
+    sessionStorage.removeItem(key);
+  } catch {
+    // Blocked storage holds no draft to remove.
   }
 }
