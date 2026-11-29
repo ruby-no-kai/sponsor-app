@@ -46,6 +46,9 @@ message SponsorViewer {
   // Locale the sponsor area is shown in, "en" or "ja". Chosen with SetLocale or the `hl` query
   // parameter, then remembered in a cookie.
   string locale = 4;
+
+  // Revision of the texts in the locale, for PublicService.GetTranslations to ask for.
+  string translations_revision = 5;
 }
 
 // Request for SponsorService.SendSignInLink.

@@ -55,6 +55,19 @@ RSpec.describe 'PublicService translations', type: :request do
       expect(response.headers['Set-Cookie']).to be_blank
     end
 
+    it 'lets shared caches keep the answer to the current revision' do
+      connect_call(rpc, Rk::SponsorApp::GetTranslationsRequest.new(locale: 'ja', revision: SponsorTranslations.revision('ja')), via: :get)
+
+      expect(response.headers['Cache-Control']).to eq('max-age=0, public, s-maxage=3600')
+    end
+
+    it 'keeps the answer to another revision out of shared caches' do
+      result = connect_call(rpc, Rk::SponsorApp::GetTranslationsRequest.new(locale: 'ja', revision: '0123456789abcdef'), via: :get)
+
+      expect(result.translations['layouts.application.login']).to eq('ログイン')
+      expect(response.headers['Cache-Control']).to eq('no-store')
+    end
+
     it 'keeps a refused request out of shared caches' do
       connect_call(rpc, request_for('fr'), via: :get)
 

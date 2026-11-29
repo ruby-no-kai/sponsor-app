@@ -11,7 +11,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file rubykaigi/sponsor_app/public_translations.proto.
  */
 export const file_rubykaigi_sponsor_app_public_translations: GenFile = /*@__PURE__*/
-  fileDesc("Ci9ydWJ5a2FpZ2kvc3BvbnNvcl9hcHAvcHVibGljX3RyYW5zbGF0aW9ucy5wcm90bxIVcnVieWthaWdpLnNwb25zb3JfYXBwIjcKFkdldFRyYW5zbGF0aW9uc1JlcXVlc3QSHQoGbG9jYWxlGAEgASgJQg26SApyCFICZW5SAmphIrgBChdHZXRUcmFuc2xhdGlvbnNSZXNwb25zZRJWCgx0cmFuc2xhdGlvbnMYASADKAsyQC5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuR2V0VHJhbnNsYXRpb25zUmVzcG9uc2UuVHJhbnNsYXRpb25zRW50cnkSEAoIb3JnX25hbWUYAiABKAkaMwoRVHJhbnNsYXRpb25zRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4AUIR6gIOUms6OlNwb25zb3JBcHBiBnByb3RvMw", [file_buf_validate_validate]);
+  fileDesc("Ci9ydWJ5a2FpZ2kvc3BvbnNvcl9hcHAvcHVibGljX3RyYW5zbGF0aW9ucy5wcm90bxIVcnVieWthaWdpLnNwb25zb3JfYXBwImQKFkdldFRyYW5zbGF0aW9uc1JlcXVlc3QSHQoGbG9jYWxlGAEgASgJQg26SApyCFICZW5SAmphEh4KCHJldmlzaW9uGAIgASgJQge6SARyAhhASACIAQFCCwoJX3JldmlzaW9uIrgBChdHZXRUcmFuc2xhdGlvbnNSZXNwb25zZRJWCgx0cmFuc2xhdGlvbnMYASADKAsyQC5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuR2V0VHJhbnNsYXRpb25zUmVzcG9uc2UuVHJhbnNsYXRpb25zRW50cnkSEAoIb3JnX25hbWUYAiABKAkaMwoRVHJhbnNsYXRpb25zRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4AUIR6gIOUms6OlNwb25zb3JBcHBiBnByb3RvMw", [file_buf_validate_validate]);
 
 /**
  * Request for PublicService.GetTranslations.
@@ -25,6 +25,15 @@ export type GetTranslationsRequest = Message<"rubykaigi.sponsor_app.GetTranslati
    * @generated from field: string locale = 1;
    */
   locale: string;
+
+  /**
+   * Revision of the texts, as SponsorViewer.translations_revision gives it for the locale. Keeps a
+   * shared cache from serving texts of an earlier deploy. An answer to a revision other than the
+   * server's is kept out of shared caches.
+   *
+   * @generated from field: optional string revision = 2;
+   */
+  revision?: string | undefined;
 };
 
 /**

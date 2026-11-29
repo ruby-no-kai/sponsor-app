@@ -44,6 +44,8 @@ module SponsorTranslations
     'expense_reports.show',
   ].freeze #: Array[String]
 
+  @revisions = {} #: Hash[String, String]
+
   # Every scope's texts in the locale, each missing one given in English as I18n's fallback would.
   #: (String) -> Hash[String, String]
   def self.for(locale)
@@ -54,6 +56,20 @@ module SponsorTranslations
       flatten(scope, english.deep_merge(localized), translations)
     end
     translations
+  end
+
+  # Digest of what PublicService.GetTranslations answers for the locale. Requests name it, so a shared
+  # cache keeps the texts of each revision apart. Computed once per process unless code reloads.
+  #: (String) -> String
+  def self.revision(locale)
+    return digest(locale) if Rails.application.config.enable_reloading
+
+    @revisions[locale] ||= digest(locale)
+  end
+
+  #: (String) -> String
+  private_class_method def self.digest(locale)
+    Digest::SHA256.hexdigest(JSON.generate([Rails.application.config.x.org_name, self.for(locale)])).first(16)
   end
 
   #: (String, untyped, Hash[String, String]) -> void

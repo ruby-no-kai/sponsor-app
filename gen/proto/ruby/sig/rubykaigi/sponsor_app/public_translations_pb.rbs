@@ -16,18 +16,34 @@ module Rk
       attr_writer locale(): ::String | ::Symbol
       def clear_locale: () -> void
 
+      # Revision of the texts, as SponsorViewer.translations_revision gives it for the locale. Keeps a
+      # shared cache from serving texts of an earlier deploy. An answer to a revision other than the
+      # server's is kept out of shared caches.
+      attr_reader revision(): ::String
+      attr_writer revision(): ::String | ::Symbol
+      def has_revision?: () -> bool
+      def clear_revision: () -> void
+
+      attr_reader _revision(): ::String?
+      def has__revision?: () -> bool
+      def clear__revision: () -> void
+
       type init_map = {
         locale: (::String | ::Symbol)?,
         "locale" => (::String | ::Symbol)?,
+        revision: (::String | ::Symbol)?,
+        "revision" => (::String | ::Symbol)?,
       }
 
       def initialize: (?init_map initial_value) -> void
 
       def []:
           ("locale" name) -> ::String
+        | ("revision" name) -> ::String
 
       def []=:
           ("locale" name, (::String | ::Symbol) value) -> void
+        | ("revision" name, (::String | ::Symbol) value) -> void
     end
 
     # Response for PublicService.GetTranslations.

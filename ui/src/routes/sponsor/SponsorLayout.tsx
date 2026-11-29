@@ -38,10 +38,12 @@ export default function SponsorLayout() {
   // Waits for a locale the URL asks for, so the first texts are already in it.
   const viewer = useRpc(SponsorService.method.getViewer, hl === null ? {} : null);
   const locale = viewer.data?.viewer?.locale;
-  // Asked for by locale, not by this browser's cookie, as shared caches keep the texts.
+  const revision = viewer.data?.viewer?.translationsRevision;
+  // Asked for by locale, not by this browser's cookie, as shared caches keep the texts. The revision
+  // keeps those caches from serving the texts of an earlier deploy.
   const translations = useRpc(
     PublicService.method.getTranslations,
-    locale === undefined ? null : { locale },
+    locale === undefined ? null : { locale, revision },
   );
   const data = translations.data;
   const error = viewer.error ?? translations.error;

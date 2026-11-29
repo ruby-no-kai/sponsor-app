@@ -49,7 +49,7 @@ RSpec.describe 'SponsorService viewer', type: :request do
     it 'describes a visitor who is not signed in' do
       viewer = connect_call(rpc, request_message).viewer
 
-      expect(viewer).to have_attributes(staff: false, locale: 'en', sponsorships: [])
+      expect(viewer).to have_attributes(staff: false, locale: 'en', sponsorships: [], translations_revision: SponsorTranslations.revision('en'))
       expect(viewer.has_email?).to be(false)
     end
 
