@@ -19,7 +19,8 @@ class UiShellsController < ActionController::Base # rubocop:disable Rails/Applic
     raise ActionController::RoutingError, 'the SPA is not built' unless SHELL_PATH.file?
 
     shell = File.binread(SHELL_PATH)
-    response.headers['Cache-Control'] = "public, no-cache, s-maxage=#{SHARED_MAX_AGE.to_i}"
+    # A browser revalidates on every load and CloudFront keeps it for SHARED_MAX_AGE. no-cache would stop both.
+    expires_in 0, public: true, 's-maxage': SHARED_MAX_AGE.to_i
     return unless stale?(strong_etag: Digest::SHA256.hexdigest(shell))
 
     render body: shell, content_type: 'text/html; charset=utf-8'

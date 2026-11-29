@@ -18,7 +18,7 @@ RSpec.describe 'UI shell', type: :request do
 
     expect(response).to have_http_status(:ok)
     expect(response.media_type).to eq('text/html')
-    expect(response.headers['Cache-Control']).to eq('public, no-cache, s-maxage=60')
+    expect(response.headers['Cache-Control']).to eq('max-age=0, public, s-maxage=60')
     expect(response.headers['ETag']).to be_present
     expect(response.body).to eq('<!doctype html><div id="root"></div>')
   end
