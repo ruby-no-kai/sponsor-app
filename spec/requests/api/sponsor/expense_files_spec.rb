@@ -154,6 +154,15 @@ RSpec.describe 'SponsorService expense files', type: :request do
       expect(s3_client.api_requests.map { it.fetch(:operation_name) }).to eq([:head_object])
     end
 
+    it 'reopens a rejected report when the file replaced is attached to a line item' do
+      report.update!(status: 'rejected')
+      FactoryBot.create(:expense_line_item, expense_report: report).expense_line_item_files.create!(expense_file: file)
+
+      connect_call(rpc, rpc_request)
+
+      expect(report.reload.status).to eq('draft')
+    end
+
     it 'lists the file in the report once uploaded' do
       connect_call(rpc, rpc_request)
 

@@ -56,7 +56,16 @@ module Api
         rescue Aws::S3::Errors::NotFound
           raise Errors::FailedPrecondition.new(detail: "The storage holds no upload of the expense file #{file.id} yet.")
         end
-        file.save!
+        ActiveRecord::Base.transaction do
+          report = sponsorship.expense_report
+          lock_editable!(report) if report
+          file.save!
+          # Replacing a file a line item attaches changes the report, as deleting it does.
+          if report && file.expense_line_item_files.exists?
+            report.reopen_if_rejected
+            report.save!
+          end
+        end
 
         Rk::SponsorApp::CompleteExpenseFileUploadResponse.new(
           file: Api::ExpenseFileResource.new(file).as_protobuf,
