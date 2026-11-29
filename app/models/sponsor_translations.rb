@@ -39,6 +39,7 @@ module SponsorTranslations
     'pass_retractions',
 
     # Expense reports
+    'expense_reports.show',
   ].freeze #: Array[String]
 
   # Every scope's texts in the locale, each missing one given in English as I18n's fallback would.

@@ -378,7 +378,7 @@ en:
         submit: "Submit for Review"
         submitting: "Submitting..."
         error_submit: "Failed to submit"
-        withdraw: "Withdraw Submission"
+        withdraw: 'Withdraw submission'
         withdrawing: "Withdrawing..."
         confirm_withdraw: "Withdraw this submission? You can re-submit later."
         error_withdraw: "Failed to withdraw"
@@ -410,7 +410,7 @@ en:
         amount_incl: "Amount (incl. tax)"
         tax_amount_label: "Tax amount"
         total_incl_label: "Total (incl. tax)"
-        preliminal_label: "Preliminal (planned budget, not finalized)"
+        preliminal_label: 'Preliminary (planned budget, not finalized)'
         attached_files: "Attached files"
         no_files_attached: "No files attached"
         drop_or_upload: "Drop files here or %{link} to attach"
@@ -432,7 +432,7 @@ en:
         select_file: "Select a file to preview"
         no_preview: "Preview not available."
         download: "Download"
-        preliminal_badge: "preliminal"
+        preliminal_badge: 'preliminary'
         no_file_badge: "no file"
         no_file_alert: "Some line items have no files attached. Attaching files is not mandatory, but please attach receipts or invoices where available."
         link_to_existing_items: "Link to existing line items"
@@ -450,6 +450,44 @@ en:
         review_dialog_remaining: "Remaining (amount to be billed)"
         review_dialog_overage_warning: "RubyKaigi does not reimburse the amount exceeding the base fee."
         review_dialog_cancel: "Cancel"
+        file_fallback_name: "File #%{id}"
+        new_item_title: "New expense"
+        amount_label: "Amount"
+        rate_not_offered: "%{rate} (not offered)"
+        saved: "Saved %{title}"
+        detach: "Detach %{name}"
+        not_saved: "Not saved"
+        show: "Show"
+        fields_need_attention:
+          one: "%{field}: %{message}"
+          other: "%{count} fields need attention, starting with %{field}: %{message}"
+        request_id: "Request ID: %{request_id}"
+        upload_progress: "Progress"
+        upload_status_waiting: "waiting"
+        upload_status_uploading: "uploading"
+        upload_status_done: "done"
+        upload_status_failed: "failed"
+        upload_status_discarded: "discarded"
+        supported_file_types: "Upload JPEG, PNG, GIF or WebP images, or PDFs."
+        figure_fee: 'Sponsorship fee'
+        figure_expense: 'Expense'
+        figure_tax: 'Tax'
+        figure_remaining: 'Remaining'
+        add_item: 'Add item'
+        duplicate_keep_files: 'Duplicate line, keep files'
+        verdict_approved: 'Approved %{date}'
+        verdict_rejected: 'Rejected: %{comment}'
+        change_verdict: 'Change the verdict'
+        comment_label: 'Comment (required to reject)'
+        comment_required: 'Write a comment for the sponsor to reject this report.'
+        approve: 'Approve'
+        reject: 'Reject'
+        confirm_approve: 'Approve this expense report?'
+        confirm_reject: 'Reject this expense report?'
+        approve_consequence: 'Its line items and files can no longer be changed.'
+        reject_consequence: 'The report goes back to the sponsor with the comment.'
+        rejected_next_step: 'Edit an item to send this report again'
+        approved_locked: 'This report is approved and can no longer be edited.'
   exhibitions:
     new:
       title: Booth Details
@@ -625,8 +663,6 @@ en:
       reason: 'Reason'
       registration_reference: 'Registration'
       back: 'Back to Pass Redemptions'
-
-    # Expense reports
 
   admin:
     sessions:

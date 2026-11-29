@@ -6,6 +6,7 @@ import "rubykaigi/sponsor_app/sponsor_applications.proto";
 import "rubykaigi/sponsor_app/sponsor_broadcasts.proto";
 import "rubykaigi/sponsor_app/sponsor_events.proto";
 import "rubykaigi/sponsor_app/sponsor_exhibitions.proto";
+import "rubykaigi/sponsor_app/sponsor_expense_reports.proto";
 import "rubykaigi/sponsor_app/sponsor_passes.proto";
 import "rubykaigi/sponsor_app/sponsor_shell.proto";
 import "rubykaigi/sponsor_app/sponsor_viewer.proto";
@@ -176,6 +177,67 @@ service SponsorService {
   rpc CreatePassRetraction(CreatePassRetractionRequest) returns (CreatePassRetractionResponse);
 
   // Expense reports
+
+  // Every RPC here needs a sponsorship with a confirmed custom package, and answers
+  // `permission_denied` for any other.
+
+  // Returns the sponsorship's expense report with its line items, uploaded files and latest
+  // review. A sponsorship that has not started one is answered `not_found`.
+  rpc GetExpenseReport(GetExpenseReportRequest) returns (GetExpenseReportResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+
+  // Returns the tax rates, rounding and fees the sponsorship's expense report is weighed against.
+  // The fee is 0 while the plan is undetermined.
+  rpc CalculateExpenseReport(CalculateExpenseReportRequest) returns (CalculateExpenseReportResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+
+  // Starts the sponsorship's expense report. Calling again answers the report it has, unchanged.
+  rpc CreateExpenseReport(CreateExpenseReportRequest) returns (CreateExpenseReportResponse);
+
+  // Adds a line item to the expense report and recalculates its totals. A report that is
+  // submitted or approved is answered `failed_precondition` with PROBLEM_TYPE_FAILED_PRECONDITION.
+  // A rejected one takes the change and becomes a draft again.
+  rpc CreateExpenseLineItem(CreateExpenseLineItemRequest) returns (CreateExpenseLineItemResponse);
+
+  // Replaces the writable fields of a line item, moving it when given a position, and
+  // recalculates the report as CreateExpenseLineItem does, answering as it does for the report's
+  // status.
+  rpc UpdateExpenseLineItem(UpdateExpenseLineItemRequest) returns (UpdateExpenseLineItemResponse);
+
+  // Deletes a line item, keeping its files, and recalculates the report as CreateExpenseLineItem
+  // does, answering as it does for the report's status.
+  rpc DeleteExpenseLineItem(DeleteExpenseLineItemRequest) returns (DeleteExpenseLineItemResponse);
+
+  // Submits the expense report for review and tells the organizers. Only a draft can be
+  // submitted. Any other status is answered `failed_precondition` with
+  // PROBLEM_TYPE_FAILED_PRECONDITION.
+  rpc SubmitExpenseReport(SubmitExpenseReportRequest) returns (SubmitExpenseReportResponse);
+
+  // Takes a submission back before it is reviewed, making the report a draft again. Only a
+  // submitted report can be withdrawn. Any other status is answered `failed_precondition` with
+  // PROBLEM_TYPE_FAILED_PRECONDITION.
+  rpc WithdrawExpenseReportSubmission(WithdrawExpenseReportSubmissionRequest) returns (WithdrawExpenseReportSubmissionResponse);
+
+  // Starts uploading an expense file: records the file, then returns a presigned POST to the
+  // storage for the browser to send it with. CompleteExpenseFileUpload lists the file once the
+  // upload is done. A report that is submitted or approved is answered `failed_precondition`
+  // with PROBLEM_TYPE_FAILED_PRECONDITION.
+  rpc CreateExpenseFileUpload(CreateExpenseFileUploadRequest) returns (CreateExpenseFileUploadResponse);
+
+  // Returns a fresh presigned POST for an expense file, to retry its upload or replace its
+  // contents. Answers a submitted or approved report as CreateExpenseFileUpload does.
+  rpc InitiateExpenseFileUpdate(InitiateExpenseFileUpdateRequest) returns (InitiateExpenseFileUpdateResponse);
+
+  // Records that an expense file's upload is done, taking its version, checksum and content type
+  // from the storage. A file the storage does not hold yet is answered `failed_precondition`, and
+  // so is a submitted or approved report.
+  rpc CompleteExpenseFileUpload(CompleteExpenseFileUploadRequest) returns (CompleteExpenseFileUploadResponse);
+
+  // Deletes an expense file from the storage, detaching it from every line item. Answers a
+  // submitted or approved report as CreateExpenseFileUpload does.
+  rpc DeleteExpenseFile(DeleteExpenseFileRequest) returns (DeleteExpenseFileResponse);
 
   // Viewer
 

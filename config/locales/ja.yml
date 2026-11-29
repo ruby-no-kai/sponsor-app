@@ -379,7 +379,7 @@ ja:
         submit: "審査へ提出"
         submitting: "提出中..."
         error_submit: "提出に失敗しました"
-        withdraw: "提出を取り下げる"
+        withdraw: '提出を取り下げる'
         withdrawing: "取り下げ中..."
         confirm_withdraw: "提出を取り下げますか？ あとで再提出できます。"
         error_withdraw: "取り下げに失敗しました"
@@ -411,7 +411,7 @@ ja:
         amount_incl: "金額 (税込)"
         tax_amount_label: "税額"
         total_incl_label: "合計 (税込)"
-        preliminal_label: "概算 (予算計画/未確定の場合)"
+        preliminal_label: '概算 (予算計画/未確定の場合)'
         attached_files: "添付ファイル"
         no_files_attached: "ファイルなし"
         drop_or_upload: "ファイルをドロップするか %{link} して添付"
@@ -433,7 +433,7 @@ ja:
         select_file: "ファイルを選択するとプレビューできます"
         no_preview: "プレビューできません"
         download: "ダウンロード"
-        preliminal_badge: "概算"
+        preliminal_badge: '概算'
         no_file_badge: "ファイルなし"
         no_file_alert: "ファイルが添付されていない明細があります。添付は必須ではありませんが、可能な場合は領収書や請求書を添付してください。"
         link_to_existing_items: "既存の明細に添付"
@@ -451,6 +451,44 @@ ja:
         review_dialog_remaining: "残額 (請求される金額)"
         review_dialog_overage_warning: "スポンサー費を超過した金額についての払い戻しはありません。"
         review_dialog_cancel: "キャンセル"
+        file_fallback_name: "ファイル #%{id}"
+        new_item_title: "新しい経費"
+        amount_label: "金額"
+        rate_not_offered: "%{rate} (選択肢にありません)"
+        saved: "%{title} を保存しました"
+        detach: "%{name} を外す"
+        not_saved: "保存されていません"
+        show: "表示"
+        fields_need_attention:
+          one: "%{field}: %{message}"
+          other: "%{count} 件の項目に問題があります。最初の項目 %{field}: %{message}"
+        request_id: "リクエスト ID: %{request_id}"
+        upload_progress: "進捗"
+        upload_status_waiting: "待機中"
+        upload_status_uploading: "アップロード中"
+        upload_status_done: "完了"
+        upload_status_failed: "失敗"
+        upload_status_discarded: "破棄"
+        supported_file_types: "JPEG、PNG、GIF、WebP の画像または PDF をアップロードしてください。"
+        figure_fee: '協賛費'
+        figure_expense: '経費'
+        figure_tax: '税'
+        figure_remaining: '残額'
+        add_item: '明細を追加'
+        duplicate_keep_files: 'ファイルを引き継いで複製'
+        verdict_approved: '%{date} に承認'
+        verdict_rejected: '差し戻し: %{comment}'
+        change_verdict: '判定を変更する'
+        comment_label: 'コメント (差し戻しには必須)'
+        comment_required: '差し戻すにはスポンサー向けのコメントを入力してください。'
+        approve: '承認'
+        reject: '差し戻し'
+        confirm_approve: 'この経費報告を承認しますか？'
+        confirm_reject: 'この経費報告を差し戻しますか？'
+        approve_consequence: '明細とファイルは変更できなくなります。'
+        reject_consequence: 'コメントを添えてスポンサーに戻ります。'
+        rejected_next_step: '明細を編集すると、この報告を再度提出できます'
+        approved_locked: 'この報告は承認済みのため、編集できません。'
   exhibitions:
     new:
       title: ブース詳細
@@ -626,8 +664,6 @@ ja:
       reason: '理由'
       registration_reference: '登録'
       back: '利用状況へ戻る'
-
-    # Expense reports
 
   # Keyed by the identifier each ProblemType value publishes, with dashes as underscores.
   problem_details:
