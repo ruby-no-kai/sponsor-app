@@ -87,6 +87,23 @@ en:
       sponsorships_switch: 'Your Sponsorships'
       login: 'Log in'
       logout: 'Log out'
+      site_name: '%{org_name} Sponsorships Portal'
+      menu: 'Menu'
+      back_to_portal: 'Back to the sponsorship portal'
+      language: 'Language'
+      language_names:
+        en: 'English'
+        ja: '日本語'
+      staff_mode: 'STAFF MODE'
+      expense_report_not_created: 'No expense report has been created yet.'
+      not_found:
+        title: 'Page not found'
+        description: 'Nothing lives at this address.'
+      error:
+        title: 'Something went wrong'
+        description: 'Please try again later. If this keeps happening, contact the organizers with the request ID under Details.'
+        details: 'Details'
+        request_id: 'Request ID: %{request_id}'
 
   root:
     index:
@@ -228,8 +245,8 @@ en:
         one: '1 guest'
         other: '%{count} guests'
       booth:
-        assigned: 'Sponsor Booth Assigned'
-        requested: 'Sponsor Booth Requested'
+        assigned: 'Booth assigned'
+        requested: 'Booth requested'
         eligible: 'Sponsor Booth Eligible'
       undetermined_plan: 'Undetermined'
       undetermined_plan_help: "You have not determined a sponsorship plan. Contact organizers team for help."
@@ -242,15 +259,15 @@ en:
         new: 'Edit'
         not_submitted: 'Not Submitted Yet'
       events:
-        title: 'Sponsor-hosted Events'
+        title: 'Sponsor-hosted events'
         no_events: 'No events submitted yet.'
-        submit_new: 'Submit New Event'
+        submit_new: 'Submit an event'
         status_pending: 'In review'
         status_accepted: 'Accepted'
         status_rejected: 'Rejected'
         status_withdrawn: 'Withdrawn'
       tickets:
-        title: 'Invitation and Passes'
+        title: 'Invitation and passes'
         attendee_url: 'Conference invitations'
         booth_staff_url: 'Booth passes redemption'
         booth_paid_url: 'Purchase additional booth passes'
@@ -269,10 +286,21 @@ en:
         total_expense: 'Total expense'
         remaining: 'Remaining'
       broadcasts:
-        title: 'Email based Announcements'
+        title: 'Email announcements'
         description: 'You can review past announcements sent to you via email, in addition to the latest informations shown above.'
-        view_all: 'View All Emails'
+        view_all: 'View all emails'
       announcements: 'Announcements'
+      todo:
+        title: 'To do'
+        booth_details: 'Send your booth details'
+        booth_details_action: 'Send booth details'
+        expense_draft: 'Submit your expense report'
+        expense_rejected: 'Your expense report was returned'
+        expense_action: 'Open expense report'
+        event_changes: 'The organizers asked for changes to "%{title}"'
+        event_action: 'Open event'
+        not_confirmed: 'Your application is not confirmed yet'
+        not_confirmed_action: 'Edit application'
     edit:
       amendment_availability: "You can amend your application until %{ts}."
   expense_reports:
@@ -505,6 +533,14 @@ en:
       reason: 'Reason'
       registration_reference: 'Registration'
       back: 'Back to Pass Redemptions'
+
+    # Applications
+
+    # Exhibitions and events
+
+    # Broadcasts and passes
+
+    # Expense reports
 
   admin:
     sessions:

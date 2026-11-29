@@ -4,14 +4,16 @@
 
 import type { GenFile, GenService } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { GetViewerRequestSchema, GetViewerResponseSchema } from "./sponsor_viewer_pb.ts";
+import type { GetSponsorshipRequestSchema, GetSponsorshipResponseSchema, GetTranslationsRequestSchema, GetTranslationsResponseSchema, ListOpenConferencesRequestSchema, ListOpenConferencesResponseSchema, SetLocaleRequestSchema, SetLocaleResponseSchema } from "./sponsor_shell_pb.ts";
+import { file_rubykaigi_sponsor_app_sponsor_shell } from "./sponsor_shell_pb.ts";
+import type { GetViewerRequestSchema, GetViewerResponseSchema, SignOutRequestSchema, SignOutResponseSchema } from "./sponsor_viewer_pb.ts";
 import { file_rubykaigi_sponsor_app_sponsor_viewer } from "./sponsor_viewer_pb.ts";
 
 /**
  * Describes the file rubykaigi/sponsor_app/sponsor_service.proto.
  */
 export const file_rubykaigi_sponsor_app_sponsor_service: GenFile = /*@__PURE__*/
-  fileDesc("CitydWJ5a2FpZ2kvc3BvbnNvcl9hcHAvc3BvbnNvcl9zZXJ2aWNlLnByb3RvEhVydWJ5a2FpZ2kuc3BvbnNvcl9hcHAydQoOU3BvbnNvclNlcnZpY2USYwoJR2V0Vmlld2VyEicucnVieWthaWdpLnNwb25zb3JfYXBwLkdldFZpZXdlclJlcXVlc3QaKC5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuR2V0Vmlld2VyUmVzcG9uc2UiA5ACAUIR6gIOUms6OlNwb25zb3JBcHBiBnByb3RvMw", [file_rubykaigi_sponsor_app_sponsor_viewer]);
+  fileDesc("CitydWJ5a2FpZ2kvc3BvbnNvcl9hcHAvc3BvbnNvcl9zZXJ2aWNlLnByb3RvEhVydWJ5a2FpZ2kuc3BvbnNvcl9hcHAyngUKDlNwb25zb3JTZXJ2aWNlEnUKD0dldFRyYW5zbGF0aW9ucxItLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5HZXRUcmFuc2xhdGlvbnNSZXF1ZXN0Gi4ucnVieWthaWdpLnNwb25zb3JfYXBwLkdldFRyYW5zbGF0aW9uc1Jlc3BvbnNlIgOQAgESXgoJU2V0TG9jYWxlEicucnVieWthaWdpLnNwb25zb3JfYXBwLlNldExvY2FsZVJlcXVlc3QaKC5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuU2V0TG9jYWxlUmVzcG9uc2USgQEKE0xpc3RPcGVuQ29uZmVyZW5jZXMSMS5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuTGlzdE9wZW5Db25mZXJlbmNlc1JlcXVlc3QaMi5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuTGlzdE9wZW5Db25mZXJlbmNlc1Jlc3BvbnNlIgOQAgEScgoOR2V0U3BvbnNvcnNoaXASLC5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuR2V0U3BvbnNvcnNoaXBSZXF1ZXN0Gi0ucnVieWthaWdpLnNwb25zb3JfYXBwLkdldFNwb25zb3JzaGlwUmVzcG9uc2UiA5ACARJjCglHZXRWaWV3ZXISJy5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuR2V0Vmlld2VyUmVxdWVzdBooLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5HZXRWaWV3ZXJSZXNwb25zZSIDkAIBElgKB1NpZ25PdXQSJS5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuU2lnbk91dFJlcXVlc3QaJi5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuU2lnbk91dFJlc3BvbnNlQhHqAg5Sazo6U3BvbnNvckFwcGIGcHJvdG8z", [file_rubykaigi_sponsor_app_sponsor_shell, file_rubykaigi_sponsor_app_sponsor_viewer]);
 
 /**
  * The sponsor area: applying for a sponsorship and managing it afterwards.
@@ -31,11 +33,56 @@ export const file_rubykaigi_sponsor_app_sponsor_service: GenFile = /*@__PURE__*/
  * outright, such as a GET of an RPC with side effects (405), an unsupported Content-Type (415) or
  * an unknown RPC (404), is answered with a plain-text body instead.
  *
- * Translations
+ * Shell
  *
  * @generated from service rubykaigi.sponsor_app.SponsorService
  */
 export const SponsorService: GenService<{
+  /**
+   * Returns the texts the sponsor area shows, in the locale chosen for this browser. Answers
+   * without a session too.
+   *
+   * @generated from rpc rubykaigi.sponsor_app.SponsorService.GetTranslations
+   */
+  getTranslations: {
+    methodKind: "unary";
+    input: typeof GetTranslationsRequestSchema;
+    output: typeof GetTranslationsResponseSchema;
+  },
+  /**
+   * Chooses the locale the sponsor area is shown in, and remembers it for this browser in a
+   * cookie. Answers without a session too.
+   *
+   * @generated from rpc rubykaigi.sponsor_app.SponsorService.SetLocale
+   */
+  setLocale: {
+    methodKind: "unary";
+    input: typeof SetLocaleRequestSchema;
+    output: typeof SetLocaleResponseSchema;
+  },
+  /**
+   * Lists the conferences taking sponsorship applications now. A hidden conference, which takes
+   * applications by invitation only, is left out. Answers without a session too.
+   *
+   * @generated from rpc rubykaigi.sponsor_app.SponsorService.ListOpenConferences
+   */
+  listOpenConferences: {
+    methodKind: "unary";
+    input: typeof ListOpenConferencesRequestSchema;
+    output: typeof ListOpenConferencesResponseSchema;
+  },
+  /**
+   * Returns the signed-in contact's sponsorship of a conference, with what its dashboard shows:
+   * the booth, events, expense report and tickets as they stand, and the announcements to
+   * sponsors.
+   *
+   * @generated from rpc rubykaigi.sponsor_app.SponsorService.GetSponsorship
+   */
+  getSponsorship: {
+    methodKind: "unary";
+    input: typeof GetSponsorshipRequestSchema;
+    output: typeof GetSponsorshipResponseSchema;
+  },
   /**
    * Returns who is using the sponsor area. Answers without a session too, describing a visitor
    * who is not signed in.
@@ -46,6 +93,17 @@ export const SponsorService: GenService<{
     methodKind: "unary";
     input: typeof GetViewerRequestSchema;
     output: typeof GetViewerResponseSchema;
+  },
+  /**
+   * Signs the sponsor contact out of this browser. A staff session in the same browser stays
+   * signed in. Answers without a session too.
+   *
+   * @generated from rpc rubykaigi.sponsor_app.SponsorService.SignOut
+   */
+  signOut: {
+    methodKind: "unary";
+    input: typeof SignOutRequestSchema;
+    output: typeof SignOutResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_rubykaigi_sponsor_app_sponsor_service, 0);

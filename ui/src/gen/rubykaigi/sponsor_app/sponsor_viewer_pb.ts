@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file rubykaigi/sponsor_app/sponsor_viewer.proto.
  */
 export const file_rubykaigi_sponsor_app_sponsor_viewer: GenFile = /*@__PURE__*/
-  fileDesc("CipydWJ5a2FpZ2kvc3BvbnNvcl9hcHAvc3BvbnNvcl92aWV3ZXIucHJvdG8SFXJ1YnlrYWlnaS5zcG9uc29yX2FwcCISChBHZXRWaWV3ZXJSZXF1ZXN0IkkKEUdldFZpZXdlclJlc3BvbnNlEjQKBnZpZXdlchgBIAEoCzIkLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5TcG9uc29yVmlld2VyIvQBCg1TcG9uc29yVmlld2VyEhIKBWVtYWlsGAEgASgJSACIAQESDQoFc3RhZmYYAiABKAgSRgoMc3BvbnNvcnNoaXBzGAMgAygLMjAucnVieWthaWdpLnNwb25zb3JfYXBwLlNwb25zb3JWaWV3ZXIuU3BvbnNvcnNoaXASDgoGbG9jYWxlGAQgASgJGl4KC1Nwb25zb3JzaGlwEgoKAmlkGAEgASgDEgwKBG5hbWUYAiABKAkSNQoKY29uZmVyZW5jZRgDIAEoCzIhLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5Db25mZXJlbmNlQggKBl9lbWFpbEIR6gIOUms6OlNwb25zb3JBcHBiBnByb3RvMw", [file_rubykaigi_sponsor_app_conference]);
+  fileDesc("CipydWJ5a2FpZ2kvc3BvbnNvcl9hcHAvc3BvbnNvcl92aWV3ZXIucHJvdG8SFXJ1YnlrYWlnaS5zcG9uc29yX2FwcCISChBHZXRWaWV3ZXJSZXF1ZXN0IkkKEUdldFZpZXdlclJlc3BvbnNlEjQKBnZpZXdlchgBIAEoCzIkLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5TcG9uc29yVmlld2VyIvQBCg1TcG9uc29yVmlld2VyEhIKBWVtYWlsGAEgASgJSACIAQESDQoFc3RhZmYYAiABKAgSRgoMc3BvbnNvcnNoaXBzGAMgAygLMjAucnVieWthaWdpLnNwb25zb3JfYXBwLlNwb25zb3JWaWV3ZXIuU3BvbnNvcnNoaXASDgoGbG9jYWxlGAQgASgJGl4KC1Nwb25zb3JzaGlwEgoKAmlkGAEgASgDEgwKBG5hbWUYAiABKAkSNQoKY29uZmVyZW5jZRgDIAEoCzIhLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5Db25mZXJlbmNlQggKBl9lbWFpbCIQCg5TaWduT3V0UmVxdWVzdCIRCg9TaWduT3V0UmVzcG9uc2VCEeoCDlJrOjpTcG9uc29yQXBwYgZwcm90bzM", [file_rubykaigi_sponsor_app_conference]);
 
 /**
  * Request for SponsorService.GetViewer.
@@ -82,8 +82,8 @@ export type SponsorViewer = Message<"rubykaigi.sponsor_app.SponsorViewer"> & {
   sponsorships: SponsorViewer_Sponsorship[];
 
   /**
-   * Locale the sponsor area is shown in, "en" or "ja". Chosen with the `hl` query parameter,
-   * then remembered in a cookie.
+   * Locale the sponsor area is shown in, "en" or "ja". Chosen with SetLocale or the `hl` query
+   * parameter, then remembered in a cookie.
    *
    * @generated from field: string locale = 4;
    */
@@ -131,4 +131,34 @@ export type SponsorViewer_Sponsorship = Message<"rubykaigi.sponsor_app.SponsorVi
  */
 export const SponsorViewer_SponsorshipSchema: GenMessage<SponsorViewer_Sponsorship> = /*@__PURE__*/
   messageDesc(file_rubykaigi_sponsor_app_sponsor_viewer, 2, 0);
+
+/**
+ * Request for SponsorService.SignOut.
+ *
+ * @generated from message rubykaigi.sponsor_app.SignOutRequest
+ */
+export type SignOutRequest = Message<"rubykaigi.sponsor_app.SignOutRequest"> & {
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.SignOutRequest.
+ * Use `create(SignOutRequestSchema)` to create a new message.
+ */
+export const SignOutRequestSchema: GenMessage<SignOutRequest> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_sponsor_viewer, 3);
+
+/**
+ * Response for SponsorService.SignOut.
+ *
+ * @generated from message rubykaigi.sponsor_app.SignOutResponse
+ */
+export type SignOutResponse = Message<"rubykaigi.sponsor_app.SignOutResponse"> & {
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.SignOutResponse.
+ * Use `create(SignOutResponseSchema)` to create a new message.
+ */
+export const SignOutResponseSchema: GenMessage<SignOutResponse> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_sponsor_viewer, 4);
 
