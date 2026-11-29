@@ -85,6 +85,34 @@ class MoneyForwardInvoiceCsv
     exportable_invoices.any?
   end
 
+  # The invoices the export holds, each with its invoice number.
+  #: () -> Array[[SponsorshipInvoice, String]]
+  def numbered_invoices
+    exportable_invoices.each_with_index.map do |invoice, index|
+      [invoice, formatted_invoice_number(starting_invoice_number + index)]
+    end
+  end
+
+  # The invoices left out of the export, as their subtotal is negative.
+  #: () -> Array[SponsorshipInvoice]
+  def excluded_invoices
+    invoices_by_sign.fetch(1)
+  end
+
+  #: () -> Date
+  def due_date
+    (invoice_date + 1.month).end_of_month
+  end
+
+  # Name and amount of each item line of the invoice.
+  #: (SponsorshipInvoice) -> Array[[String, Integer]]
+  def line_items(invoice)
+    items = [["#{conference.name} 協賛費用 (#{Must.expect(invoice.sponsorship.plan).name})", invoice.plan_amount]] #: Array[[String, Integer]]
+    items << ["#{conference.name} 協賛費用 (ブース出展)", invoice.booth_amount] if invoice.sponsorship.booth_assigned
+    items << ['カスタムスポンサー費用分', -invoice.approved_expense_amount] if invoice.approved_expense_amount.positive?
+    items
+  end
+
   #: () -> String
   def to_csv
     CSV.generate(row_sep: "\r\n") do |csv|
@@ -113,11 +141,6 @@ class MoneyForwardInvoiceCsv
     invoices_by_sign.fetch(0)
   end
 
-  #: () -> Array[SponsorshipInvoice]
-  private def excluded_invoices
-    invoices_by_sign.fetch(1)
-  end
-
   #: () -> [Array[SponsorshipInvoice], Array[SponsorshipInvoice]]
   private def invoices_by_sign
     @invoices_by_sign ||= sponsorships.map { |sponsorship| SponsorshipInvoice.new(sponsorship:) }.partition(&:exportable?)
@@ -125,10 +148,7 @@ class MoneyForwardInvoiceCsv
 
   #: (SponsorshipInvoice, Integer?) -> Array[Array[String | Integer | nil]]
   private def invoice_rows(invoice, invoice_number)
-    rows = [invoice_row(invoice, invoice_number), plan_item_row(invoice)]
-    rows << booth_item_row(invoice) if invoice.sponsorship.booth_assigned
-    rows << custom_sponsorship_item_row(invoice) if invoice.approved_expense_amount.positive?
-    rows
+    [invoice_row(invoice, invoice_number)] + line_items(invoice).map { |name, price| item_row(name, price) }
   end
 
   #: (SponsorshipInvoice, Integer?) -> Array[String | Integer | nil]
@@ -142,8 +162,8 @@ class MoneyForwardInvoiceCsv
       customer_name: contact.organization,
       subject: "#{conference.name} 協賛のご請求",
       billing_date: formatted_invoice_date,
-      due_date: (invoice_date + 1.month).end_of_month.strftime('%Y/%m/%d'),
-      invoice_number: formatted_invoice_number(invoice_number),
+      due_date: due_date.strftime('%Y/%m/%d'),
+      invoice_number: invoice_number && formatted_invoice_number(invoice_number),
       sales_date: formatted_invoice_date,
       memo: Must.expect(sponsorship.plan).name,
       subtotal: invoice.subtotal,
@@ -155,21 +175,6 @@ class MoneyForwardInvoiceCsv
       customer_contact_name: contact.name,
       note: NOTE,
     )
-  end
-
-  #: (SponsorshipInvoice) -> Array[String | Integer | nil]
-  private def plan_item_row(invoice)
-    item_row("#{conference.name} 協賛費用 (#{Must.expect(invoice.sponsorship.plan).name})", invoice.plan_amount)
-  end
-
-  #: (SponsorshipInvoice) -> Array[String | Integer | nil]
-  private def booth_item_row(invoice)
-    item_row("#{conference.name} 協賛費用 (ブース出展)", invoice.booth_amount)
-  end
-
-  #: (SponsorshipInvoice) -> Array[String | Integer | nil]
-  private def custom_sponsorship_item_row(invoice)
-    item_row('カスタムスポンサー費用分', -invoice.approved_expense_amount)
   end
 
   #: (String, Integer) -> Array[String | Integer | nil]
@@ -206,8 +211,8 @@ class MoneyForwardInvoiceCsv
     delivery_date&.strftime('%Y/%m/%d')
   end
 
-  #: (Integer?) -> String?
+  #: (Integer) -> String
   private def formatted_invoice_number(invoice_number)
-    "#{invoice_date.strftime("%Y%m%d")}-#{format("%03d", invoice_number)}" if invoice_number
+    "#{invoice_date.strftime("%Y%m%d")}-#{format("%03d", invoice_number)}"
   end
 end

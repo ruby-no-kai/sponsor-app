@@ -272,6 +272,28 @@ export const router = createBrowserRouter([
               },
 
               // Expense reports
+              {
+                path: paths.expenseReports,
+                lazy: {
+                  Component: async () =>
+                    (await import("./routes/admin/ExpenseReportList.tsx")).default,
+                },
+              },
+              {
+                path: paths.expenseReport,
+                lazy: {
+                  Component: async () =>
+                    (await import("./routes/admin/expense_report/ExpenseReportEditor.tsx")).default,
+                },
+              },
+
+              // Invoices
+              {
+                path: paths.invoices,
+                lazy: {
+                  Component: async () => (await import("./routes/admin/InvoiceList.tsx")).default,
+                },
+              },
 
               { path: "*", Component: NotFound },
             ],
