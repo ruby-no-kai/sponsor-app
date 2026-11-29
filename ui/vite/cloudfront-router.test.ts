@@ -3,24 +3,36 @@ import { describe, it } from "node:test";
 import { isSpaPathname } from "../src/routes/paths.ts";
 import { SHELL_URI, patternSource, routerFunctionSource } from "./cloudfront-router.ts";
 
-type Request = { method: string; uri: string; headers: Record<string, { value: string }> };
+type Request = {
+  method: string;
+  uri: string;
+  headers: Record<string, { value: string }>;
+  cookies: Record<string, { value: string }>;
+  querystring: Record<string, { value: string }>;
+};
 
 // Loads the generated function as CloudFront would, returning its handler.
 function loadHandler(): (event: { request: Request }) => Request {
   return new Function(`${routerFunctionSource()}\nreturn handler;`)();
 }
 
-function routed(
+function route(
   uri: string,
   headers: Record<string, string> = { "sec-fetch-dest": "document" },
   method = "GET",
-) {
+): Request {
   const request: Request = {
     method,
     uri,
     headers: Object.fromEntries(Object.entries(headers).map(([name, value]) => [name, { value }])),
+    cookies: { "__Host-rk-sponsorapp2-sess": { value: "session" } },
+    querystring: { hl: { value: "ja" } },
   };
-  return loadHandler()({ request }).uri;
+  return loadHandler()({ request });
+}
+
+function routed(...args: Parameters<typeof route>): string {
+  return route(...args).uri;
 }
 
 const SAMPLES = [
@@ -67,5 +79,14 @@ describe("routerFunctionSource", () => {
     assert.equal(routed("/admin", { accept: "text/html,application/xhtml+xml" }), SHELL_URI);
     assert.equal(routed("/admin", { accept: "application/json" }), "/admin");
     assert.equal(routed("/admin", {}), "/admin");
+  });
+
+  it("drops cookies and the query string from a shell request only", () => {
+    const shell = route("/admin");
+    assert.deepEqual([shell.cookies, shell.querystring], [{}, {}]);
+
+    const rails = route("/admin/session/new");
+    assert.deepEqual(Object.keys(rails.cookies), ["__Host-rk-sponsorapp2-sess"]);
+    assert.deepEqual(Object.keys(rails.querystring), ["hl"]);
   });
 });

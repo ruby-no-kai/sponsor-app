@@ -76,8 +76,14 @@ function isNavigation(request) {
   return accept ? accept.value.indexOf("text/html") !== -1 : false;
 }
 
+// The shell is the same page for every visitor, so cookies and the query string leave the cache
+// key and the shell shares one cached copy.
 function handler(event) {
   var request = event.request;
-  if (isNavigation(request) && isSpaPath(request.uri)) request.uri = "/_ui/shell";
+  if (isNavigation(request) && isSpaPath(request.uri)) {
+    request.uri = "/_ui/shell";
+    request.cookies = {};
+    request.querystring = {};
+  }
   return request;
 }
