@@ -4,6 +4,7 @@
 
 import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
+import { file_buf_validate_validate } from "../../buf/validate/validate_pb.ts";
 import type { Conference } from "./conference_pb.ts";
 import { file_rubykaigi_sponsor_app_conference } from "./conference_pb.ts";
 import type { Message } from "@bufbuild/protobuf";
@@ -12,7 +13,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file rubykaigi/sponsor_app/sponsor_viewer.proto.
  */
 export const file_rubykaigi_sponsor_app_sponsor_viewer: GenFile = /*@__PURE__*/
-  fileDesc("CipydWJ5a2FpZ2kvc3BvbnNvcl9hcHAvc3BvbnNvcl92aWV3ZXIucHJvdG8SFXJ1YnlrYWlnaS5zcG9uc29yX2FwcCISChBHZXRWaWV3ZXJSZXF1ZXN0IkkKEUdldFZpZXdlclJlc3BvbnNlEjQKBnZpZXdlchgBIAEoCzIkLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5TcG9uc29yVmlld2VyIvQBCg1TcG9uc29yVmlld2VyEhIKBWVtYWlsGAEgASgJSACIAQESDQoFc3RhZmYYAiABKAgSRgoMc3BvbnNvcnNoaXBzGAMgAygLMjAucnVieWthaWdpLnNwb25zb3JfYXBwLlNwb25zb3JWaWV3ZXIuU3BvbnNvcnNoaXASDgoGbG9jYWxlGAQgASgJGl4KC1Nwb25zb3JzaGlwEgoKAmlkGAEgASgDEgwKBG5hbWUYAiABKAkSNQoKY29uZmVyZW5jZRgDIAEoCzIhLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5Db25mZXJlbmNlQggKBl9lbWFpbCIQCg5TaWduT3V0UmVxdWVzdCIRCg9TaWduT3V0UmVzcG9uc2VCEeoCDlJrOjpTcG9uc29yQXBwYgZwcm90bzM", [file_rubykaigi_sponsor_app_conference]);
+  fileDesc("CipydWJ5a2FpZ2kvc3BvbnNvcl9hcHAvc3BvbnNvcl92aWV3ZXIucHJvdG8SFXJ1YnlrYWlnaS5zcG9uc29yX2FwcCISChBHZXRWaWV3ZXJSZXF1ZXN0IkkKEUdldFZpZXdlclJlc3BvbnNlEjQKBnZpZXdlchgBIAEoCzIkLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5TcG9uc29yVmlld2VyIvQBCg1TcG9uc29yVmlld2VyEhIKBWVtYWlsGAEgASgJSACIAQESDQoFc3RhZmYYAiABKAgSRgoMc3BvbnNvcnNoaXBzGAMgAygLMjAucnVieWthaWdpLnNwb25zb3JfYXBwLlNwb25zb3JWaWV3ZXIuU3BvbnNvcnNoaXASDgoGbG9jYWxlGAQgASgJGl4KC1Nwb25zb3JzaGlwEgoKAmlkGAEgASgDEgwKBG5hbWUYAiABKAkSNQoKY29uZmVyZW5jZRgDIAEoCzIhLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5Db25mZXJlbmNlQggKBl9lbWFpbCJfChVTZW5kU2lnbkluTGlua1JlcXVlc3QSGgoFZW1haWwYASABKAlCC7pICMgBAXIDGP8BEh4KB2JhY2tfdG8YAiABKAlCCLpIBXIDGIAQSACIAQFCCgoIX2JhY2tfdG8iGAoWU2VuZFNpZ25JbkxpbmtSZXNwb25zZSIQCg5TaWduT3V0UmVxdWVzdCIRCg9TaWduT3V0UmVzcG9uc2VCEeoCDlJrOjpTcG9uc29yQXBwYgZwcm90bzM", [file_buf_validate_validate, file_rubykaigi_sponsor_app_conference]);
 
 /**
  * Request for SponsorService.GetViewer.
@@ -133,6 +134,49 @@ export const SponsorViewer_SponsorshipSchema: GenMessage<SponsorViewer_Sponsorsh
   messageDesc(file_rubykaigi_sponsor_app_sponsor_viewer, 2, 0);
 
 /**
+ * Request for SponsorService.SendSignInLink.
+ *
+ * @generated from message rubykaigi.sponsor_app.SendSignInLinkRequest
+ */
+export type SendSignInLinkRequest = Message<"rubykaigi.sponsor_app.SendSignInLinkRequest"> & {
+  /**
+   * Address of a sponsorship's primary contact.
+   *
+   * @generated from field: string email = 1;
+   */
+  email: string;
+
+  /**
+   * Path on this site to return to once the link is claimed. Ignored unless it is one.
+   *
+   * @generated from field: optional string back_to = 2;
+   */
+  backTo?: string | undefined;
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.SendSignInLinkRequest.
+ * Use `create(SendSignInLinkRequestSchema)` to create a new message.
+ */
+export const SendSignInLinkRequestSchema: GenMessage<SendSignInLinkRequest> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_sponsor_viewer, 3);
+
+/**
+ * Response for SponsorService.SendSignInLink.
+ *
+ * @generated from message rubykaigi.sponsor_app.SendSignInLinkResponse
+ */
+export type SendSignInLinkResponse = Message<"rubykaigi.sponsor_app.SendSignInLinkResponse"> & {
+};
+
+/**
+ * Describes the message rubykaigi.sponsor_app.SendSignInLinkResponse.
+ * Use `create(SendSignInLinkResponseSchema)` to create a new message.
+ */
+export const SendSignInLinkResponseSchema: GenMessage<SendSignInLinkResponse> = /*@__PURE__*/
+  messageDesc(file_rubykaigi_sponsor_app_sponsor_viewer, 4);
+
+/**
  * Request for SponsorService.SignOut.
  *
  * @generated from message rubykaigi.sponsor_app.SignOutRequest
@@ -145,7 +189,7 @@ export type SignOutRequest = Message<"rubykaigi.sponsor_app.SignOutRequest"> & {
  * Use `create(SignOutRequestSchema)` to create a new message.
  */
 export const SignOutRequestSchema: GenMessage<SignOutRequest> = /*@__PURE__*/
-  messageDesc(file_rubykaigi_sponsor_app_sponsor_viewer, 3);
+  messageDesc(file_rubykaigi_sponsor_app_sponsor_viewer, 5);
 
 /**
  * Response for SponsorService.SignOut.
@@ -160,5 +204,5 @@ export type SignOutResponse = Message<"rubykaigi.sponsor_app.SignOutResponse"> &
  * Use `create(SignOutResponseSchema)` to create a new message.
  */
 export const SignOutResponseSchema: GenMessage<SignOutResponse> = /*@__PURE__*/
-  messageDesc(file_rubykaigi_sponsor_app_sponsor_viewer, 4);
+  messageDesc(file_rubykaigi_sponsor_app_sponsor_viewer, 6);
 

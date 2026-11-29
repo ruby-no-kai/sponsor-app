@@ -235,6 +235,11 @@ service SponsorService {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
 
+  // Emails a sign-in link to the primary contact of any sponsorship at the address. The link leads
+  // to the Rails claim page, which signs this browser in. Answers not_found with
+  // PROBLEM_TYPE_NOT_FOUND when no sponsorship lists the address as its primary contact.
+  rpc SendSignInLink(SendSignInLinkRequest) returns (SendSignInLinkResponse);
+
   // Signs the sponsor contact out of this browser. A staff session in the same browser stays
   // signed in. Answers without a session too.
   rpc SignOut(SignOutRequest) returns (SignOutResponse);

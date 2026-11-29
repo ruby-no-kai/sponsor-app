@@ -4,6 +4,8 @@
 module Api
   module Sponsor
     class ViewerController < Api::Sponsor::ApplicationController
+      include BackToPath
+
       authorize :public
       #: () -> Rk::SponsorApp::GetViewerResponse
       def get_viewer
@@ -16,6 +18,21 @@ module Api
         )
 
         Rk::SponsorApp::GetViewerResponse.new(viewer: Api::SponsorViewerResource.new(viewer).as_protobuf)
+      end
+
+      authorize :public
+      #: () -> Rk::SponsorApp::SendSignInLinkResponse
+      def send_sign_in_link
+        request_message = connect_request #: Rk::SponsorApp::SendSignInLinkRequest
+        contact = Contact.find_by(kind: :primary, email: request_message.email)
+        raise Errors::NotFound.new(detail: I18n.t('sessions.create.no_email_found')) unless contact
+
+        back_to = safe_back_to(request_message.back_to)
+        session[:back_to] = back_to if back_to
+
+        token = SessionToken.create!(email: contact.email)
+        SessionTokenMailer.with(token:).notify.deliver_now
+        Rk::SponsorApp::SendSignInLinkResponse.new
       end
 
       # A staff session in the same cookie stays, as AdminService.SignOut keeps this one. The email

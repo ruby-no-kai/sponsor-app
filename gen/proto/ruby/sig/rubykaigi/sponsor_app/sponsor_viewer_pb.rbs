@@ -138,6 +138,53 @@ module Rk
         | ("locale" name, (::String | ::Symbol) value) -> void
     end
 
+    # Request for SponsorService.SendSignInLink.
+    class SendSignInLinkRequest < ::Google::Protobuf::AbstractMessage
+      include ::Google::Protobuf::_MessageClass[::Rk::SponsorApp::SendSignInLinkRequest]
+
+      # Address of a sponsorship's primary contact.
+      attr_reader email(): ::String
+      attr_writer email(): ::String | ::Symbol
+      def clear_email: () -> void
+
+      # Path on this site to return to once the link is claimed. Ignored unless it is one.
+      attr_reader back_to(): ::String
+      attr_writer back_to(): ::String | ::Symbol
+      def has_back_to?: () -> bool
+      def clear_back_to: () -> void
+
+      attr_reader _back_to(): ::String?
+      def has__back_to?: () -> bool
+      def clear__back_to: () -> void
+
+      type init_map = {
+        email: (::String | ::Symbol)?,
+        "email" => (::String | ::Symbol)?,
+        back_to: (::String | ::Symbol)?,
+        "back_to" => (::String | ::Symbol)?,
+      }
+
+      def initialize: (?init_map initial_value) -> void
+
+      def []:
+          ("email" name) -> ::String
+        | ("back_to" name) -> ::String
+
+      def []=:
+          ("email" name, (::String | ::Symbol) value) -> void
+        | ("back_to" name, (::String | ::Symbol) value) -> void
+    end
+
+    # Response for SponsorService.SendSignInLink.
+    class SendSignInLinkResponse < ::Google::Protobuf::AbstractMessage
+      include ::Google::Protobuf::_MessageClass[::Rk::SponsorApp::SendSignInLinkResponse]
+
+      type init_map = {
+      }
+
+      def initialize: (?init_map initial_value) -> void
+    end
+
     # Request for SponsorService.SignOut.
     class SignOutRequest < ::Google::Protobuf::AbstractMessage
       include ::Google::Protobuf::_MessageClass[::Rk::SponsorApp::SignOutRequest]
@@ -168,6 +215,8 @@ module Google
         | ("rubykaigi.sponsor_app.GetViewerResponse" name) -> (::Google::Protobuf::Descriptor & ::Google::Protobuf::_SpecificDescriptor[singleton(::Rk::SponsorApp::GetViewerResponse)])
         | ("rubykaigi.sponsor_app.SponsorViewer" name) -> (::Google::Protobuf::Descriptor & ::Google::Protobuf::_SpecificDescriptor[singleton(::Rk::SponsorApp::SponsorViewer)])
         | ("rubykaigi.sponsor_app.SponsorViewer.Sponsorship" name) -> (::Google::Protobuf::Descriptor & ::Google::Protobuf::_SpecificDescriptor[singleton(::Rk::SponsorApp::SponsorViewer::Sponsorship)])
+        | ("rubykaigi.sponsor_app.SendSignInLinkRequest" name) -> (::Google::Protobuf::Descriptor & ::Google::Protobuf::_SpecificDescriptor[singleton(::Rk::SponsorApp::SendSignInLinkRequest)])
+        | ("rubykaigi.sponsor_app.SendSignInLinkResponse" name) -> (::Google::Protobuf::Descriptor & ::Google::Protobuf::_SpecificDescriptor[singleton(::Rk::SponsorApp::SendSignInLinkResponse)])
         | ("rubykaigi.sponsor_app.SignOutRequest" name) -> (::Google::Protobuf::Descriptor & ::Google::Protobuf::_SpecificDescriptor[singleton(::Rk::SponsorApp::SignOutRequest)])
         | ("rubykaigi.sponsor_app.SignOutResponse" name) -> (::Google::Protobuf::Descriptor & ::Google::Protobuf::_SpecificDescriptor[singleton(::Rk::SponsorApp::SignOutResponse)])
         | ...

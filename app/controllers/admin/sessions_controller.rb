@@ -3,16 +3,24 @@
 
 module Admin
   class SessionsController < ::ApplicationController
+    include BackToPath
+
     layout 'admin'
+
+    # The SPA's sign-in page posts here without a CSRF token, so the browser's own word that the
+    # form is this site's stands in for one.
+    skip_forgery_protection only: :backdoor
 
     #: () -> void
     def new
-      if params[:proceed]
-        session.delete(:back_to)
-        back_to = safe_back_to(params[:back_to])
-        session[:back_to] = back_to if back_to
-        redirect_to '/auth/github'
-      end
+    end
+
+    #: () -> void
+    def github
+      session.delete(:back_to)
+      back_to = safe_back_to(params[:back_to])
+      session[:back_to] = back_to if back_to
+      redirect_to '/auth/github'
     end
 
     #: () -> void
@@ -20,6 +28,7 @@ module Admin
       unless Rails.env.development?
         return render(status: :not_found, plain: 'Not Found')
       end
+      return head(:forbidden) unless same_origin_request?
 
       staff = Staff.create_with(
         name: params[:login],
@@ -70,16 +79,12 @@ module Admin
       redirect_to '/'
     end
 
-    # A path on this site to return to after signing in, or nil when the value could lead off-site,
-    # as a leading "//" or "///" does in a browser.
-    #: (untyped) -> String?
-    private def safe_back_to(value)
-      return unless value.is_a?(String) && value.start_with?('/') && !value.start_with?('//')
-
-      uri = Addressable::URI.parse(value)
-      value if uri && uri.host.nil? && uri.scheme.nil?
-    rescue Addressable::URI::InvalidURIError
-      nil
+    #: () -> bool
+    private def same_origin_request?
+      fetch_site = request.headers['Sec-Fetch-Site']
+      origin = request.headers['Origin']
+      (fetch_site.nil? || ConnectForgeryProtection::ALLOWED_FETCH_SITES.include?(fetch_site)) &&
+        (origin.nil? || origin == request.base_url)
     end
 
     #: (String) -> bool
