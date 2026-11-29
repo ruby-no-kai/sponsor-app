@@ -24,6 +24,9 @@ locals {
     LAMBDAKIQ_QUEUE = var.enable_sqs ? aws_sqs_queue.lambdakiq[0].name : ""
   }
 
+  # Rails draws the Connect RPC routes, which the SPA calls, only with this set.
+  ui_environments = var.enable_ui ? { SPONSOR_APP_CONNECT_RPC = "1" } : {}
+
   # Empty for now, will be populated when SSM parameters are migrated to Terraform
   default_secrets = {
     CLOUDFRONT_VERIFY = aws_ssm_parameter.cloudfront_verify.arn
@@ -36,6 +39,6 @@ locals {
   }
 
   # Final merged values
-  environments = merge(local.default_environments, local.secret_loader_environments, var.environments)
+  environments = merge(local.default_environments, local.ui_environments, local.secret_loader_environments, var.environments)
   secrets      = merge(local.default_secrets, var.secrets)
 }

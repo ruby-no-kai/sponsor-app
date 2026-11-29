@@ -40,6 +40,12 @@ variable "enable_cloudfront" {
   description = "Enable CloudFront distribution"
 }
 
+variable "enable_ui" {
+  type        = bool
+  default     = false
+  description = "Serve the ui/ SPA on its paths, with the Connect RPC API it calls (requires enable_cloudfront)"
+}
+
 variable "enable_sqs" {
   type        = bool
   default     = false

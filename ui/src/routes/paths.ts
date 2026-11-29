@@ -90,10 +90,10 @@ export const paths = {
   sponsorExpenseReport: "/conferences/:slug/sponsorship/expense_report",
 } as const;
 
-const SPA_PATHS: readonly string[] = Object.values(paths);
+export const SPA_PATHS: readonly string[] = Object.values(paths);
 
 // HAML pages that a pattern above would otherwise match. Drop an entry once the SPA renders it.
-const RAILS_PATHS: readonly string[] = [];
+export const RAILS_PATHS: readonly string[] = [];
 
 const matches = (patterns: readonly string[], pathname: string) =>
   patterns.some((path) => matchPath({ path, end: true }, pathname) !== null);

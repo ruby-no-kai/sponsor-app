@@ -2,9 +2,9 @@
 
 require 'rails_helper'
 
-RSpec.describe 'SponsorService conferences', type: :request do
+RSpec.describe 'PublicService conferences', type: :request do
   describe 'ListOpenConferences' do
-    let(:rpc) { connect_method('SponsorService', 'ListOpenConferences') }
+    let(:rpc) { connect_method('PublicService', 'ListOpenConferences') }
     let(:request_message) { Rk::SponsorApp::ListOpenConferencesRequest.new }
 
     let!(:open_conference) { FactoryBot.create(:conference, application_opens_at: 1.day.ago, application_closes_at: 1.day.from_now) }
@@ -35,13 +35,13 @@ RSpec.describe 'SponsorService conferences', type: :request do
       expect(connect_call(rpc, request_message, codec: :proto)).to eq(expected)
     end
 
-    it 'leaves a sponsor session signed in' do
+    it 'answers a signed-in sponsor the same, leaving the session and setting no cookie' do
+      expected = connect_call(rpc, request_message, via: :get)
       sponsorship = FactoryBot.create(:sponsorship, conference: open_conference, plan: nil)
       sign_in_sponsor(sponsorship.contact.email)
 
-      connect_call(rpc, request_message, via: :get)
-
-      expect(session[:sponsorship_ids]).to eq([sponsorship.id])
+      expect(connect_call(rpc, request_message, via: :get)).to eq(expected)
+      expect(response.headers['Set-Cookie']).to be_blank
       viewer = connect_call(connect_method('SponsorService', 'GetViewer'), Rk::SponsorApp::GetViewerRequest.new).viewer
       expect(viewer.sponsorships.map(&:id)).to eq([sponsorship.id])
     end

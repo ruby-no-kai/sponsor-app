@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package rubykaigi.sponsor_app;
+
+import "rubykaigi/sponsor_app/conference.proto";
+
+option ruby_package = "Rk::SponsorApp";
+
+// Request for PublicService.ListOpenConferences.
+message ListOpenConferencesRequest {}
+
+// Response for PublicService.ListOpenConferences.
+message ListOpenConferencesResponse {
+  // Conferences taking applications now, oldest first.
+  repeated Conference conferences = 1;
+}

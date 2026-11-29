@@ -91,7 +91,7 @@ Uses Shoryuken (AWS SQS) for background processing:
 
 - Vite-based build via vite_rails gem
 - Bootstrap 4 for styling
-- `ui/`: a React SPA reimplementing the HAML screens on the Connect RPC API, development only (see "SPA (ui/)")
+- `ui/`: a React SPA reimplementing the HAML screens on the Connect RPC API, served in production only where `tf/`'s `enable_ui` is on (see "SPA (ui/)")
 
 ### External Integrations
 
@@ -233,17 +233,18 @@ To add one:
 
 ### Connect RPC API
 
-Rails serves the services in `proto/` over the [Connect protocol](https://connectrpc.com/docs/protocol/) with connect_rpc_rails: `AdminService` for staff and `SponsorService` for sponsors, at `/rubykaigi.sponsor_app.<Service>/<Rpc>`. Unary only, by POST with JSON or binary protobuf, and by GET for RPCs marked `idempotency_level = NO_SIDE_EFFECTS`.
+Rails serves the services in `proto/` over the [Connect protocol](https://connectrpc.com/docs/protocol/) with connect_rpc_rails: `AdminService` for staff, `SponsorService` for sponsors and `PublicService` for what any visitor sees alike, at `/rubykaigi.sponsor_app.<Service>/<Rpc>`. Unary only, by POST with JSON or binary protobuf, and by GET for RPCs marked `idempotency_level = NO_SIDE_EFFECTS`.
 
 - Controllers live in `app/controllers/api/admin/` and `app/controllers/api/sponsor/`, one action per RPC. They inherit `Api::Admin::ApplicationController` or `Api::Sponsor::ApplicationController`, which authenticate with the HAML side's session cookie.
-- Every RPC declares its policy right above its `def`: `authorize :any_staff`, `:unrestricted_staff` or `:conference` on `AdminService`, `authorize :sponsorship` or `:public` on `SponsorService`. Serving an RPC without one raises. `:conference` and `:sponsorship` read the request's `conference_slug`, which must be field 1.
+- Every RPC declares its policy right above its `def`: `authorize :any_staff`, `:unrestricted_staff` or `:conference` on `AdminService`, `authorize :sponsorship` or `:public` on `SponsorService`, `authorize :public` on `PublicService`. Serving an RPC without one raises. `:conference` and `:sponsorship` read the request's `conference_slug`, which must be field 1.
+- `PublicService` holds reads whose answer depends on the request message alone, such as the texts of a locale, so CloudFront caches them for every visitor. Its controllers inherit `Api::Public::ApplicationController`, which raises on any read of the session or cookies and never writes the session cookie (`VisitorIndependent`), and marks a successful answer `public, s-maxage=3600`. Its RPCs are GET only, as `spec/proto/services_spec.rb` checks. A read whose answer varies with the visitor, such as `SponsorService.GetViewer`, stays out of it.
 - Responses are built by Alba resources in `app/resources/api/`, bound to their message with `with_protobuf`. Controllers never build a response field by field.
 - Errors are problems: raise an `Errors::*` class from `app/models/errors.rb`, each typed by a `ProblemType` value in `proto/rubykaigi/sponsor_app/problem.proto`. Titles live under `problem_details.titles` in `config/locales/`. `buf.validate` rules on request fields are checked after authentication and answer `invalid_argument` with a `google.rpc.BadRequest`.
 - Create and Update requests carry their `<Resource>Input` in a field named `input`. Save with `save!`: a record failing validation is answered `invalid_argument` with `PROBLEM_TYPE_INVALID_RECORD` (`Errors::InvalidRecord`), whose `google.rpc.BadRequest` names `input.<field>` for each error on an attribute of the same name, `input.<association>.<field>` for one on an autosaved association, such as `input.contact.email`, and `input.<association>_id` for one on an association the Input names by ID, such as `input.plan_id`.
 - Format checks go on the Input as `buf.validate` rules. A model keeps its own copy only while a HAML form saves through it, and a spec holds the two to the same verdict on sample values, as `spec/proto/conference_input_spec.rb` does for `ConferenceInput` and `Conference`.
 - An unset `optional string` on an Input is a null column. An empty one is a value, which the field's rules judge.
 - A POST must send `Connect-Protocol-Version: 1`, and a request whose `Sec-Fetch-Site` or `Origin` names another origin is refused (`ConnectForgeryProtection`).
-- Routes are drawn only when `config.x.connect_rpc.enabled` is set: always in development and test, and in production only with `SPONSOR_APP_CONNECT_RPC`, because CloudFront does not forward `Connect-Protocol-Version`, `Connect-Timeout-Ms` or `Sec-Fetch-Site`.
+- Routes are drawn only when `config.x.connect_rpc.enabled` is set: always in development and test, and in production only with `SPONSOR_APP_CONNECT_RPC`. `tf/`'s `enable_ui` sets it along with a CloudFront behavior forwarding `Connect-Protocol-Version`, `Connect-Timeout-Ms` and `Sec-Fetch-Site`, which the default behaviors drop, and one caching `PublicService` by its query string alone, forwarding no cookie or header.
 
 To add an RPC:
 
@@ -275,9 +276,11 @@ These recipes work on both hosts. A session cookie belongs to the host that set 
 
 ### SPA (ui/)
 
-`ui/` is a standalone pnpm project, not part of the root `package.json`: React, React Router (data mode), SWR, TanStack Form, [Kumo](https://github.com/cloudflare/kumo) on Tailwind CSS 4, and Connect-ES on the code generated into `ui/src/gen/`. It is development only. Production serves the HAML pages, and the Docker image leaves `ui/` out.
+`ui/` is a standalone pnpm project, not part of the root `package.json`: React, React Router (data mode), SWR, TanStack Form, [Kumo](https://github.com/cloudflare/kumo) on Tailwind CSS 4, and Connect-ES on the code generated into `ui/src/gen/`. The Docker image builds it into `public/_ui/`, except `index.html`, which `UiShellsController` serves at `/_ui/shell` for revalidation on every load. The shell is the same page for every visitor: the controller reads no session or cookie (`VisitorIndependent`) and answers with an ETag and `max-age=0, public, s-maxage=60`, so CloudFront keeps it a minute and a deploy reaches every visitor within one.
 
 The `ui` Vite dev server is the SPA's origin, http://sponsor-app.localhost:1355. Its own files live under `/_ui/`. A page load (`Sec-Fetch-Dest: document`) of a path listed in `ui/src/routes/paths.ts` gets the SPA. Every other request goes to Rails (`SPONSOR_APP_RAILS_URL`, default http://127.0.0.1:3000) with its `Host` untouched: RPCs, sign-in, `/vite-dev/`, downloads and each HAML page the SPA does not implement yet. http://sponsor-app-rails.localhost:1355 keeps serving every page as HAML.
+
+Production routes the same way at CloudFront where `tf/`'s `enable_ui` is on, and serves only the HAML pages elsewhere. `tf/cloudfront_ui_router.js`, a CloudFront Function that `mise run gen` generates from `paths.ts` with `ui/vite/cloudfront-router.ts`, rewrites a page load of an SPA path to `/_ui/shell`, dropping its cookies and query string so every visitor shares one cached shell. A path added to or dropped from `paths.ts` reaches production with the next `terraform apply`, so apply it alongside the deploy that ships the screen.
 
 ```bash
 mise run ui:install     # pnpm install --frozen-lockfile in ui/
@@ -312,7 +315,7 @@ To add an SPA screen:
 
 #### Sponsor screens in the sponsor's language
 
-The staff area is English only. The sponsor tree shows Rails' own locale texts, which `SponsorService.GetTranslations` serves in the locale the browser chose.
+The staff area is English only. The sponsor tree shows Rails' own locale texts, which `PublicService.GetTranslations` serves for the locale `SponsorService.GetViewer` reports the browser chose.
 
 - It serves only the scopes listed in `SponsorTranslations::SCOPES` (`app/models/sponsor_translations.rb`), in sections per domain like the service's. Never list `admin.*` or a mailer's scope.
 - `SponsorLayout` provides the texts through the React Context in `ui/src/lib/i18n.tsx`. Read them with `const t = useT()`, never through props:
@@ -322,7 +325,7 @@ The staff area is English only. The sponsor tree shows Rails' own locale texts, 
   - `t.html(key, vars)` returns HTML for a key ending in `_html` and escapes every other text and every variable.
   - `t.dateTime(timestamp)` shows a time in the browser's time zone, naming the zone. The HAML pages print UTC.
   - A missing key renders as the key itself.
-- A sponsor screen writes no user-facing string itself. Reuse the HAML page's keys, adding their scope to `SCOPES`, and add the texts only the SPA shows to the same key family, such as `sponsorships.show.todo` beside `sponsorships.show.booth`, in both `config/locales/en.yml` and `ja.yml`. `spec/requests/api/sponsor/locale_spec.rb` fails on a served key missing from `ja.yml` other than those it lists.
+- A sponsor screen writes no user-facing string itself. Reuse the HAML page's keys, adding their scope to `SCOPES`, and add the texts only the SPA shows to the same key family, such as `sponsorships.show.todo` beside `sponsorships.show.booth`, in both `config/locales/en.yml` and `ja.yml`. `spec/requests/api/public/translations_spec.rb` fails on a served key missing from `ja.yml` other than those it lists.
 - protovalidate words its violations in English, so a sponsor form checks what the HAML form's required fields and scripts checked before sending, with messages under the form's key family, such as `sponsorships.form.errors` (`validateApplication` in `ui/src/routes/sponsor/applicationForm.ts`). Record validation errors arrive in the sponsor's language already.
 - The SPA's page loads never reach Rails, so the language menu calls `SponsorService.SetLocale`, and `SponsorLayout` applies a `?hl=` the page was loaded with the same way before dropping it from the URL.
 

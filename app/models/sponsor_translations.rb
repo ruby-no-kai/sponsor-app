@@ -1,7 +1,7 @@
 # typed: strict
 # frozen_string_literal: true
 
-# The locale texts SponsorService.GetTranslations serves to the sponsor area, flattened to dotted
+# The locale texts PublicService.GetTranslations serves to the sponsor area, flattened to dotted
 # keys such as "layouts.application.login". Only the scopes listed here leave the server, which
 # keeps staff and mailer texts out.
 module SponsorTranslations

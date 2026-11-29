@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package rubykaigi.sponsor_app;
+
+import "rubykaigi/sponsor_app/public_conferences.proto";
+import "rubykaigi/sponsor_app/public_translations.proto";
+
+option ruby_package = "Rk::SponsorApp";
+
+// What any visitor sees alike: the reads a page makes before anyone signs in.
+//
+// Served over the Connect protocol by GET only, and every RPC is free of side effects. An answer
+// depends on the request message alone, never on cookies or a session, so a shared cache may keep
+// it. Successful answers say so in Cache-Control.
+//
+// A request breaking a field's rules is answered `invalid_argument` with a google.rpc.BadRequest
+// naming each field. An unexpected failure carries only the Connect code. Each of these errors
+// carries a google.rpc.RequestInfo holding the ID to quote when reporting it.
+service PublicService {
+  // Returns the texts the sponsor area shows in a locale.
+  rpc GetTranslations(GetTranslationsRequest) returns (GetTranslationsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+
+  // Lists the conferences taking sponsorship applications now. A hidden conference, which takes
+  // applications by invitation only, is left out.
+  rpc ListOpenConferences(ListOpenConferencesRequest) returns (ListOpenConferencesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+}

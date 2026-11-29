@@ -3,6 +3,7 @@ import { CaretDownIcon, ListIcon, TranslateIcon } from "@phosphor-icons/react";
 import { useEffect, useMemo } from "react";
 import { useLocation, useSearchParams } from "react-router";
 import { SWRConfig, unload, useSWRConfig } from "swr";
+import { PublicService } from "../../gen/rubykaigi/sponsor_app/public_service_pb.ts";
 import { SponsorService } from "../../gen/rubykaigi/sponsor_app/sponsor_service_pb.ts";
 import type { SponsorViewer_Sponsorship } from "../../gen/rubykaigi/sponsor_app/sponsor_viewer_pb.ts";
 import { I18nProvider, useT } from "../../lib/i18n.tsx";
@@ -35,15 +36,21 @@ function isLocale(value: string): value is Locale {
 export default function SponsorLayout() {
   const hl = useLocaleParam();
   // Waits for a locale the URL asks for, so the first texts are already in it.
-  const { data, error } = useRpc(SponsorService.method.getTranslations, hl === null ? {} : null);
+  const viewer = useRpc(SponsorService.method.getViewer, hl === null ? {} : null);
+  const locale = viewer.data?.viewer?.locale;
+  // Asked for by locale, not by this browser's cookie, as shared caches keep the texts.
+  const translations = useRpc(
+    PublicService.method.getTranslations,
+    locale === undefined ? null : { locale },
+  );
+  const data = translations.data;
+  const error = viewer.error ?? translations.error;
   const i18n = useMemo<I18n | undefined>(
     () =>
-      data && {
-        locale: data.locale,
-        translations: data.translations,
-        orgName: data.orgName,
-      },
-    [data],
+      data === undefined || locale === undefined
+        ? undefined
+        : { locale, translations: data.translations, orgName: data.orgName },
+    [data, locale],
   );
 
   useEffect(() => {

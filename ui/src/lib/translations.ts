@@ -1,4 +1,4 @@
-// Rails I18n texts as SponsorService.GetTranslations serves them: flattened to dotted keys, with
+// Rails I18n texts as PublicService.GetTranslations serves them: flattened to dotted keys, with
 // `%{name}` variables and plural forms under ".zero", ".one" and ".other".
 
 export type Translations = Readonly<Record<string, string>>;

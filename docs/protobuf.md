@@ -19,8 +19,8 @@ This page explains how the pieces fit. [CLAUDE.md](../CLAUDE.md) holds the opera
 
 `proto/` is a [buf](https://buf.build/) module (`buf.yaml`) in the package `rubykaigi.sponsor_app`. Every file sets `option ruby_package = "Rk::SponsorApp"`. Files are grouped by who reads them:
 
-- `admin_*.proto` and `sponsor_*.proto` hold the requests and responses of `AdminService` and `SponsorService`, next to the two service definitions (`admin_service.proto`, `sponsor_service.proto`).
-- Unprefixed files (`conference.proto`, `expense_report.proto`) hold the resources both services publish.
+- `admin_*.proto`, `sponsor_*.proto` and `public_*.proto` hold the requests and responses of `AdminService`, `SponsorService` and `PublicService`, next to the service definitions (`admin_service.proto`, `sponsor_service.proto`, `public_service.proto`).
+- Unprefixed files (`conference.proto`, `expense_report.proto`) hold the resources the services publish.
 - `problem.proto` is the error catalogue.
 - `internal/` holds storage messages and job arguments that no RPC may reach.
 - `protobufable/` is copied from the protobufable gem for buf and never edited.
@@ -96,8 +96,11 @@ Every RPC declares a policy on the line above its `def`. `Api::ApplicationContro
 |---------|----------|-------------|
 | `AdminService` | `:any_staff`, `:unrestricted_staff`, `:conference` | `Api::Admin::ApplicationController` |
 | `SponsorService` | `:sponsorship`, `:public` | `Api::Sponsor::ApplicationController` |
+| `PublicService` | `:public` | `Api::Public::ApplicationController` |
 
-Order matters: authentication runs first, then the request message is validated, then the policy. A policy that looks a resource up (`:conference` reads `conference_slug`, which must be field 1) therefore sees only valid requests. `spec/proto/services_spec.rb` walks every RPC of both services and fails when one is not routed to an action with a policy, or reaches an `internal` type.
+Order matters: authentication runs first, then the request message is validated, then the policy. A policy that looks a resource up (`:conference` reads `conference_slug`, which must be field 1) therefore sees only valid requests. `spec/proto/services_spec.rb` walks every RPC of each service and fails when one is not routed to an action with a policy, or reaches an `internal` type.
+
+`PublicService` serves what a shared cache may keep: an answer depends on the request message alone. Its base controller raises on any read of the session or cookies, skips writing the session cookie, and marks a successful answer `Cache-Control: public, s-maxage=3600, max-age=0`, as the HAML landing page is. CloudFront keys it by the query string and forwards no cookie or header, and allows only GET, so every RPC there is `NO_SIDE_EFFECTS`. The SPA asks `SponsorService.GetViewer` for the browser's locale, then `PublicService.GetTranslations` for that locale's texts.
 
 Browsers are protected without a CSRF token: `ConnectForgeryProtection` refuses a POST that lacks `Connect-Protocol-Version` and any request whose `Sec-Fetch-Site` or `Origin` names another origin. The app never grants a CORS preflight.
 
@@ -283,4 +286,5 @@ These are facts about the design as it stands.
 
 **Dependencies**
 - `protobufable` and `connect_rpc_rails` install from Git (`Gemfile`), each pinned to a commit of its main branch until a release carries what this app uses. `proto/protobufable/` is a vendored copy, and `spec/proto/vendored_protobufable_spec.rb` fails when it drifts from the gem.
-- Connect routes are drawn only when `config.x.connect_rpc.enabled` is set, because CloudFront does not forward `Connect-Protocol-Version`, `Connect-Timeout-Ms` or `Sec-Fetch-Site`. The SPA is development only.
+- Connect routes are drawn in production only with `SPONSOR_APP_CONNECT_RPC`, as the default CloudFront behaviors drop `Connect-Protocol-Version`, `Connect-Timeout-Ms` and `Sec-Fetch-Site`. `tf/`'s `enable_ui` sets it along with a behavior for the RPCs that forwards them, one caching `PublicService`, and serves the SPA.
+- The CloudFront Function routing SPA page loads is generated from `ui/src/routes/paths.ts` and deployed by `terraform apply`, apart from the image. A new SPA path keeps its HAML page until both are out.

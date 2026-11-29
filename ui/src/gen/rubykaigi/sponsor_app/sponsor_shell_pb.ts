@@ -25,61 +25,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file rubykaigi/sponsor_app/sponsor_shell.proto.
  */
 export const file_rubykaigi_sponsor_app_sponsor_shell: GenFile = /*@__PURE__*/
-  fileDesc("CilydWJ5a2FpZ2kvc3BvbnNvcl9hcHAvc3BvbnNvcl9zaGVsbC5wcm90bxIVcnVieWthaWdpLnNwb25zb3JfYXBwIhgKFkdldFRyYW5zbGF0aW9uc1JlcXVlc3QiyAEKF0dldFRyYW5zbGF0aW9uc1Jlc3BvbnNlEg4KBmxvY2FsZRgBIAEoCRJWCgx0cmFuc2xhdGlvbnMYAiADKAsyQC5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuR2V0VHJhbnNsYXRpb25zUmVzcG9uc2UuVHJhbnNsYXRpb25zRW50cnkSEAoIb3JnX25hbWUYAyABKAkaMwoRVHJhbnNsYXRpb25zRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4ASIxChBTZXRMb2NhbGVSZXF1ZXN0Eh0KBmxvY2FsZRgBIAEoCUINukgKcghSAmVuUgJqYSITChFTZXRMb2NhbGVSZXNwb25zZSIcChpMaXN0T3BlbkNvbmZlcmVuY2VzUmVxdWVzdCJVChtMaXN0T3BlbkNvbmZlcmVuY2VzUmVzcG9uc2USNgoLY29uZmVyZW5jZXMYASADKAsyIS5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuQ29uZmVyZW5jZSJQChVHZXRTcG9uc29yc2hpcFJlcXVlc3QSNwoPY29uZmVyZW5jZV9zbHVnGAEgASgJQh66SBtyGRABMhVeW2EtejAtOV1bYS16MC05Xy1dKiQiuQYKFkdldFNwb25zb3JzaGlwUmVzcG9uc2USNQoKY29uZmVyZW5jZRgBIAEoCzIhLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5Db25mZXJlbmNlEjcKC3Nwb25zb3JzaGlwGAIgASgLMiIucnVieWthaWdpLnNwb25zb3JfYXBwLlNwb25zb3JzaGlwEhYKDmFtZW5kbWVudF9vcGVuGAMgASgIEh0KFWV2ZW50X3N1Ym1pc3Npb25fb3BlbhgEIAEoCBIcChRkaXN0cmlidXRpbmdfdGlja2V0cxgFIAEoCBIXCg90aWNrZXRzX29uX3RpdG8YBiABKAgSOgoKZXhoaWJpdGlvbhgHIAEoCzIhLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5FeGhpYml0aW9uSACIAQESWAoOc3BvbnNvcl9ldmVudHMYCCABKAsyOy5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuR2V0U3BvbnNvcnNoaXBSZXNwb25zZS5TcG9uc29yRXZlbnRzSAGIAQESSAoOZXhwZW5zZV9yZXBvcnQYCSABKAsyKy5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuRXhwZW5zZVJlcG9ydFN1bW1hcnlIAogBARJLCgd0aWNrZXRzGAogASgLMjUucnVieWthaWdpLnNwb25zb3JfYXBwLkdldFNwb25zb3JzaGlwUmVzcG9uc2UuVGlja2V0c0gDiAEBEjoKDWFubm91bmNlbWVudHMYCyADKAsyIy5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuQW5ub3VuY2VtZW50GksKDVNwb25zb3JFdmVudHMSOgoGZXZlbnRzGAEgAygLMioucnVieWthaWdpLnNwb25zb3JfYXBwLlNwb25zb3JFdmVudFN1bW1hcnkaSgoHVGlja2V0cxI/Cg5kaXNjb3VudF9jb2RlcxgBIAMoCzInLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5UaXRvRGlzY291bnRDb2RlQg0KC19leGhpYml0aW9uQhEKD19zcG9uc29yX2V2ZW50c0IRCg9fZXhwZW5zZV9yZXBvcnRCCgoIX3RpY2tldHNCEeoCDlJrOjpTcG9uc29yQXBwYgZwcm90bzM", [file_buf_validate_validate, file_rubykaigi_sponsor_app_announcement, file_rubykaigi_sponsor_app_conference, file_rubykaigi_sponsor_app_exhibition, file_rubykaigi_sponsor_app_expense_report_summary, file_rubykaigi_sponsor_app_sponsor_event_summary, file_rubykaigi_sponsor_app_sponsorship, file_rubykaigi_sponsor_app_tito_discount_code]);
-
-/**
- * Request for SponsorService.GetTranslations.
- *
- * @generated from message rubykaigi.sponsor_app.GetTranslationsRequest
- */
-export type GetTranslationsRequest = Message<"rubykaigi.sponsor_app.GetTranslationsRequest"> & {
-};
-
-/**
- * Describes the message rubykaigi.sponsor_app.GetTranslationsRequest.
- * Use `create(GetTranslationsRequestSchema)` to create a new message.
- */
-export const GetTranslationsRequestSchema: GenMessage<GetTranslationsRequest> = /*@__PURE__*/
-  messageDesc(file_rubykaigi_sponsor_app_sponsor_shell, 0);
-
-/**
- * Response for SponsorService.GetTranslations.
- *
- * @generated from message rubykaigi.sponsor_app.GetTranslationsResponse
- */
-export type GetTranslationsResponse = Message<"rubykaigi.sponsor_app.GetTranslationsResponse"> & {
-  /**
-   * Locale the texts are in, "en" or "ja", as chosen with SetLocale or the `hl` query parameter and
-   * remembered in a cookie.
-   *
-   * @generated from field: string locale = 1;
-   */
-  locale: string;
-
-  /**
-   * Texts by dotted key, such as "layouts.application.login". A text the locale lacks is given in
-   * English. A text that varies with a count is split into keys ending in ".zero", ".one" and
-   * ".other", of which ".zero" is optional. A text names its variables as `%{name}`, and only a
-   * key ending in "_html" holds markup.
-   *
-   * @generated from field: map<string, string> translations = 2;
-   */
-  translations: { [key: string]: string };
-
-  /**
-   * Name of the organization running the conferences, which texts take as `%{org_name}`.
-   *
-   * @generated from field: string org_name = 3;
-   */
-  orgName: string;
-};
-
-/**
- * Describes the message rubykaigi.sponsor_app.GetTranslationsResponse.
- * Use `create(GetTranslationsResponseSchema)` to create a new message.
- */
-export const GetTranslationsResponseSchema: GenMessage<GetTranslationsResponse> = /*@__PURE__*/
-  messageDesc(file_rubykaigi_sponsor_app_sponsor_shell, 1);
+  fileDesc("CilydWJ5a2FpZ2kvc3BvbnNvcl9hcHAvc3BvbnNvcl9zaGVsbC5wcm90bxIVcnVieWthaWdpLnNwb25zb3JfYXBwIjEKEFNldExvY2FsZVJlcXVlc3QSHQoGbG9jYWxlGAEgASgJQg26SApyCFICZW5SAmphIhMKEVNldExvY2FsZVJlc3BvbnNlIlAKFUdldFNwb25zb3JzaGlwUmVxdWVzdBI3Cg9jb25mZXJlbmNlX3NsdWcYASABKAlCHrpIG3IZEAEyFV5bYS16MC05XVthLXowLTlfLV0qJCK5BgoWR2V0U3BvbnNvcnNoaXBSZXNwb25zZRI1Cgpjb25mZXJlbmNlGAEgASgLMiEucnVieWthaWdpLnNwb25zb3JfYXBwLkNvbmZlcmVuY2USNwoLc3BvbnNvcnNoaXAYAiABKAsyIi5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuU3BvbnNvcnNoaXASFgoOYW1lbmRtZW50X29wZW4YAyABKAgSHQoVZXZlbnRfc3VibWlzc2lvbl9vcGVuGAQgASgIEhwKFGRpc3RyaWJ1dGluZ190aWNrZXRzGAUgASgIEhcKD3RpY2tldHNfb25fdGl0bxgGIAEoCBI6CgpleGhpYml0aW9uGAcgASgLMiEucnVieWthaWdpLnNwb25zb3JfYXBwLkV4aGliaXRpb25IAIgBARJYCg5zcG9uc29yX2V2ZW50cxgIIAEoCzI7LnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5HZXRTcG9uc29yc2hpcFJlc3BvbnNlLlNwb25zb3JFdmVudHNIAYgBARJICg5leHBlbnNlX3JlcG9ydBgJIAEoCzIrLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5FeHBlbnNlUmVwb3J0U3VtbWFyeUgCiAEBEksKB3RpY2tldHMYCiABKAsyNS5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuR2V0U3BvbnNvcnNoaXBSZXNwb25zZS5UaWNrZXRzSAOIAQESOgoNYW5ub3VuY2VtZW50cxgLIAMoCzIjLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5Bbm5vdW5jZW1lbnQaSwoNU3BvbnNvckV2ZW50cxI6CgZldmVudHMYASADKAsyKi5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuU3BvbnNvckV2ZW50U3VtbWFyeRpKCgdUaWNrZXRzEj8KDmRpc2NvdW50X2NvZGVzGAEgAygLMicucnVieWthaWdpLnNwb25zb3JfYXBwLlRpdG9EaXNjb3VudENvZGVCDQoLX2V4aGliaXRpb25CEQoPX3Nwb25zb3JfZXZlbnRzQhEKD19leHBlbnNlX3JlcG9ydEIKCghfdGlja2V0c0IR6gIOUms6OlNwb25zb3JBcHBiBnByb3RvMw", [file_buf_validate_validate, file_rubykaigi_sponsor_app_announcement, file_rubykaigi_sponsor_app_conference, file_rubykaigi_sponsor_app_exhibition, file_rubykaigi_sponsor_app_expense_report_summary, file_rubykaigi_sponsor_app_sponsor_event_summary, file_rubykaigi_sponsor_app_sponsorship, file_rubykaigi_sponsor_app_tito_discount_code]);
 
 /**
  * Request for SponsorService.SetLocale.
@@ -100,7 +46,7 @@ export type SetLocaleRequest = Message<"rubykaigi.sponsor_app.SetLocaleRequest">
  * Use `create(SetLocaleRequestSchema)` to create a new message.
  */
 export const SetLocaleRequestSchema: GenMessage<SetLocaleRequest> = /*@__PURE__*/
-  messageDesc(file_rubykaigi_sponsor_app_sponsor_shell, 2);
+  messageDesc(file_rubykaigi_sponsor_app_sponsor_shell, 0);
 
 /**
  * Response for SponsorService.SetLocale.
@@ -115,43 +61,7 @@ export type SetLocaleResponse = Message<"rubykaigi.sponsor_app.SetLocaleResponse
  * Use `create(SetLocaleResponseSchema)` to create a new message.
  */
 export const SetLocaleResponseSchema: GenMessage<SetLocaleResponse> = /*@__PURE__*/
-  messageDesc(file_rubykaigi_sponsor_app_sponsor_shell, 3);
-
-/**
- * Request for SponsorService.ListOpenConferences.
- *
- * @generated from message rubykaigi.sponsor_app.ListOpenConferencesRequest
- */
-export type ListOpenConferencesRequest = Message<"rubykaigi.sponsor_app.ListOpenConferencesRequest"> & {
-};
-
-/**
- * Describes the message rubykaigi.sponsor_app.ListOpenConferencesRequest.
- * Use `create(ListOpenConferencesRequestSchema)` to create a new message.
- */
-export const ListOpenConferencesRequestSchema: GenMessage<ListOpenConferencesRequest> = /*@__PURE__*/
-  messageDesc(file_rubykaigi_sponsor_app_sponsor_shell, 4);
-
-/**
- * Response for SponsorService.ListOpenConferences.
- *
- * @generated from message rubykaigi.sponsor_app.ListOpenConferencesResponse
- */
-export type ListOpenConferencesResponse = Message<"rubykaigi.sponsor_app.ListOpenConferencesResponse"> & {
-  /**
-   * Conferences taking applications now, oldest first.
-   *
-   * @generated from field: repeated rubykaigi.sponsor_app.Conference conferences = 1;
-   */
-  conferences: Conference[];
-};
-
-/**
- * Describes the message rubykaigi.sponsor_app.ListOpenConferencesResponse.
- * Use `create(ListOpenConferencesResponseSchema)` to create a new message.
- */
-export const ListOpenConferencesResponseSchema: GenMessage<ListOpenConferencesResponse> = /*@__PURE__*/
-  messageDesc(file_rubykaigi_sponsor_app_sponsor_shell, 5);
+  messageDesc(file_rubykaigi_sponsor_app_sponsor_shell, 1);
 
 /**
  * Request for SponsorService.GetSponsorship.
@@ -172,7 +82,7 @@ export type GetSponsorshipRequest = Message<"rubykaigi.sponsor_app.GetSponsorshi
  * Use `create(GetSponsorshipRequestSchema)` to create a new message.
  */
 export const GetSponsorshipRequestSchema: GenMessage<GetSponsorshipRequest> = /*@__PURE__*/
-  messageDesc(file_rubykaigi_sponsor_app_sponsor_shell, 6);
+  messageDesc(file_rubykaigi_sponsor_app_sponsor_shell, 2);
 
 /**
  * Response for SponsorService.GetSponsorship: the sponsorship and everything its dashboard shows.
@@ -273,7 +183,7 @@ export type GetSponsorshipResponse = Message<"rubykaigi.sponsor_app.GetSponsorsh
  * Use `create(GetSponsorshipResponseSchema)` to create a new message.
  */
 export const GetSponsorshipResponseSchema: GenMessage<GetSponsorshipResponse> = /*@__PURE__*/
-  messageDesc(file_rubykaigi_sponsor_app_sponsor_shell, 7);
+  messageDesc(file_rubykaigi_sponsor_app_sponsor_shell, 3);
 
 /**
  * The events a sponsor hosts, as the dashboard lists them.
@@ -294,7 +204,7 @@ export type GetSponsorshipResponse_SponsorEvents = Message<"rubykaigi.sponsor_ap
  * Use `create(GetSponsorshipResponse_SponsorEventsSchema)` to create a new message.
  */
 export const GetSponsorshipResponse_SponsorEventsSchema: GenMessage<GetSponsorshipResponse_SponsorEvents> = /*@__PURE__*/
-  messageDesc(file_rubykaigi_sponsor_app_sponsor_shell, 7, 0);
+  messageDesc(file_rubykaigi_sponsor_app_sponsor_shell, 3, 0);
 
 /**
  * The tickets a sponsorship includes, as the dashboard links them.
@@ -316,5 +226,5 @@ export type GetSponsorshipResponse_Tickets = Message<"rubykaigi.sponsor_app.GetS
  * Use `create(GetSponsorshipResponse_TicketsSchema)` to create a new message.
  */
 export const GetSponsorshipResponse_TicketsSchema: GenMessage<GetSponsorshipResponse_Tickets> = /*@__PURE__*/
-  messageDesc(file_rubykaigi_sponsor_app_sponsor_shell, 7, 1);
+  messageDesc(file_rubykaigi_sponsor_app_sponsor_shell, 3, 1);
 

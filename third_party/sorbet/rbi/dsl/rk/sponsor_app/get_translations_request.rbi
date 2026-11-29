@@ -6,6 +6,15 @@
 
 
 class Rk::SponsorApp::GetTranslationsRequest < Google::Protobuf::AbstractMessage
+  sig { params(locale: T.nilable(String)).void }
+  def initialize(locale: nil); end
+
   sig { void }
-  def initialize; end
+  def clear_locale; end
+
+  sig { returns(String) }
+  def locale; end
+
+  sig { params(value: String).void }
+  def locale=(value); end
 end

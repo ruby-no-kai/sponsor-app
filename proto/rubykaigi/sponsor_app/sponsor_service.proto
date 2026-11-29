@@ -32,21 +32,9 @@ option ruby_package = "Rk::SponsorApp";
 service SponsorService {
   // Shell
 
-  // Returns the texts the sponsor area shows, in the locale chosen for this browser. Answers
-  // without a session too.
-  rpc GetTranslations(GetTranslationsRequest) returns (GetTranslationsResponse) {
-    option idempotency_level = NO_SIDE_EFFECTS;
-  }
-
   // Chooses the locale the sponsor area is shown in, and remembers it for this browser in a
   // cookie. Answers without a session too.
   rpc SetLocale(SetLocaleRequest) returns (SetLocaleResponse);
-
-  // Lists the conferences taking sponsorship applications now. A hidden conference, which takes
-  // applications by invitation only, is left out. Answers without a session too.
-  rpc ListOpenConferences(ListOpenConferencesRequest) returns (ListOpenConferencesResponse) {
-    option idempotency_level = NO_SIDE_EFFECTS;
-  }
 
   // Returns the signed-in contact's sponsorship of a conference, with what its dashboard shows:
   // the booth, events, expense report and tickets as they stand, and the announcements to

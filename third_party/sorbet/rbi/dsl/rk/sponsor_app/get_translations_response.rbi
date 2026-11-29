@@ -8,27 +8,17 @@
 class Rk::SponsorApp::GetTranslationsResponse < Google::Protobuf::AbstractMessage
   sig do
     params(
-      locale: T.nilable(String),
       org_name: T.nilable(String),
       translations: T.nilable(T.any(Google::Protobuf::Map[String, String], T::Hash[String, String]))
     ).void
   end
-  def initialize(locale: nil, org_name: nil, translations: T.unsafe(nil)); end
-
-  sig { void }
-  def clear_locale; end
+  def initialize(org_name: nil, translations: T.unsafe(nil)); end
 
   sig { void }
   def clear_org_name; end
 
   sig { void }
   def clear_translations; end
-
-  sig { returns(String) }
-  def locale; end
-
-  sig { params(value: String).void }
-  def locale=(value); end
 
   sig { returns(String) }
   def org_name; end
