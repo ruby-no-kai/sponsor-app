@@ -46,5 +46,23 @@ RSpec.describe "Sessions", type: :request do
       expect(response).to have_http_status(:forbidden)
       expect(session[:sponsorship_ids]).to be_nil
     end
+
+    it "remembers the email the link was sent to" do
+      token = FactoryBot.create(:session_token, email: sponsorship.contact.email)
+
+      get claim_user_session_path(token.handle)
+      expect(session[:email]).to eq(sponsorship.contact.email)
+    end
+  end
+
+  describe "DELETE destroy" do
+    it "signs the contact out, forgetting their email with their sponsorships" do
+      get claim_user_session_path(FactoryBot.create(:session_token, email: sponsorship.contact.email).handle)
+
+      delete user_session_path
+      expect(response).to redirect_to('/')
+      expect(session[:sponsorship_ids]).to be_nil
+      expect(session[:email]).to be_nil
+    end
   end
 end

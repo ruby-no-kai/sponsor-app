@@ -33,6 +33,7 @@ RSpec.describe "Sponsorships", type: :request do
       expect(sponsorship.locale).to eq('ja')
       expect(sponsorship.asset_file.id).to eq(asset_file_id)
       expect(session[:asset_file_ids]).not_to include(asset_file_id)
+      expect(session[:email]).to eq('contact@contoso.invalid')
     end
   end
 
