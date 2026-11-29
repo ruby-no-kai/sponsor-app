@@ -6,6 +6,8 @@ import type { GenFile, GenService } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
 import type { AdminGetConferenceRequestSchema, AdminGetConferenceResponseSchema, AdminListConferencesRequestSchema, AdminListConferencesResponseSchema } from "./admin_conferences_pb.ts";
 import { file_rubykaigi_sponsor_app_admin_conferences } from "./admin_conferences_pb.ts";
+import type { AdminCreateFormDescriptionRequestSchema, AdminCreateFormDescriptionResponseSchema, AdminGetFormDescriptionRequestSchema, AdminGetFormDescriptionResponseSchema, AdminUpdateFormDescriptionRequestSchema, AdminUpdateFormDescriptionResponseSchema } from "./admin_form_descriptions_pb.ts";
+import { file_rubykaigi_sponsor_app_admin_form_descriptions } from "./admin_form_descriptions_pb.ts";
 import type { AdminGetViewerRequestSchema, AdminGetViewerResponseSchema, AdminSignOutRequestSchema, AdminSignOutResponseSchema } from "./admin_viewer_pb.ts";
 import { file_rubykaigi_sponsor_app_admin_viewer } from "./admin_viewer_pb.ts";
 
@@ -13,7 +15,7 @@ import { file_rubykaigi_sponsor_app_admin_viewer } from "./admin_viewer_pb.ts";
  * Describes the file rubykaigi/sponsor_app/admin_service.proto.
  */
 export const file_rubykaigi_sponsor_app_admin_service: GenFile = /*@__PURE__*/
-  fileDesc("CilydWJ5a2FpZ2kvc3BvbnNvcl9hcHAvYWRtaW5fc2VydmljZS5wcm90bxIVcnVieWthaWdpLnNwb25zb3JfYXBwMt0DCgxBZG1pblNlcnZpY2USfwoPTGlzdENvbmZlcmVuY2VzEjIucnVieWthaWdpLnNwb25zb3JfYXBwLkFkbWluTGlzdENvbmZlcmVuY2VzUmVxdWVzdBozLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5BZG1pbkxpc3RDb25mZXJlbmNlc1Jlc3BvbnNlIgOQAgESeQoNR2V0Q29uZmVyZW5jZRIwLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5BZG1pbkdldENvbmZlcmVuY2VSZXF1ZXN0GjEucnVieWthaWdpLnNwb25zb3JfYXBwLkFkbWluR2V0Q29uZmVyZW5jZVJlc3BvbnNlIgOQAgESbQoJR2V0Vmlld2VyEiwucnVieWthaWdpLnNwb25zb3JfYXBwLkFkbWluR2V0Vmlld2VyUmVxdWVzdBotLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5BZG1pbkdldFZpZXdlclJlc3BvbnNlIgOQAgESYgoHU2lnbk91dBIqLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5BZG1pblNpZ25PdXRSZXF1ZXN0GisucnVieWthaWdpLnNwb25zb3JfYXBwLkFkbWluU2lnbk91dFJlc3BvbnNlQhHqAg5Sazo6U3BvbnNvckFwcGIGcHJvdG8z", [file_rubykaigi_sponsor_app_admin_conferences, file_rubykaigi_sponsor_app_admin_viewer]);
+  fileDesc("CilydWJ5a2FpZ2kvc3BvbnNvcl9hcHAvYWRtaW5fc2VydmljZS5wcm90bxIVcnVieWthaWdpLnNwb25zb3JfYXBwMoYHCgxBZG1pblNlcnZpY2USfwoPTGlzdENvbmZlcmVuY2VzEjIucnVieWthaWdpLnNwb25zb3JfYXBwLkFkbWluTGlzdENvbmZlcmVuY2VzUmVxdWVzdBozLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5BZG1pbkxpc3RDb25mZXJlbmNlc1Jlc3BvbnNlIgOQAgESeQoNR2V0Q29uZmVyZW5jZRIwLnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5BZG1pbkdldENvbmZlcmVuY2VSZXF1ZXN0GjEucnVieWthaWdpLnNwb25zb3JfYXBwLkFkbWluR2V0Q29uZmVyZW5jZVJlc3BvbnNlIgOQAgESiAEKEkdldEZvcm1EZXNjcmlwdGlvbhI1LnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5BZG1pbkdldEZvcm1EZXNjcmlwdGlvblJlcXVlc3QaNi5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuQWRtaW5HZXRGb3JtRGVzY3JpcHRpb25SZXNwb25zZSIDkAIBEowBChVDcmVhdGVGb3JtRGVzY3JpcHRpb24SOC5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuQWRtaW5DcmVhdGVGb3JtRGVzY3JpcHRpb25SZXF1ZXN0GjkucnVieWthaWdpLnNwb25zb3JfYXBwLkFkbWluQ3JlYXRlRm9ybURlc2NyaXB0aW9uUmVzcG9uc2USjAEKFVVwZGF0ZUZvcm1EZXNjcmlwdGlvbhI4LnJ1YnlrYWlnaS5zcG9uc29yX2FwcC5BZG1pblVwZGF0ZUZvcm1EZXNjcmlwdGlvblJlcXVlc3QaOS5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuQWRtaW5VcGRhdGVGb3JtRGVzY3JpcHRpb25SZXNwb25zZRJtCglHZXRWaWV3ZXISLC5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuQWRtaW5HZXRWaWV3ZXJSZXF1ZXN0Gi0ucnVieWthaWdpLnNwb25zb3JfYXBwLkFkbWluR2V0Vmlld2VyUmVzcG9uc2UiA5ACARJiCgdTaWduT3V0EioucnVieWthaWdpLnNwb25zb3JfYXBwLkFkbWluU2lnbk91dFJlcXVlc3QaKy5ydWJ5a2FpZ2kuc3BvbnNvcl9hcHAuQWRtaW5TaWduT3V0UmVzcG9uc2VCEeoCDlJrOjpTcG9uc29yQXBwYgZwcm90bzM", [file_rubykaigi_sponsor_app_admin_conferences, file_rubykaigi_sponsor_app_admin_form_descriptions, file_rubykaigi_sponsor_app_admin_viewer]);
 
 /**
  * The staff area: conferences, their sponsorships and everything organizers manage.
@@ -57,6 +59,38 @@ export const AdminService: GenService<{
     methodKind: "unary";
     input: typeof AdminGetConferenceRequestSchema;
     output: typeof AdminGetConferenceResponseSchema;
+  },
+  /**
+   * Returns a conference's application form description in one locale.
+   *
+   * @generated from rpc rubykaigi.sponsor_app.AdminService.GetFormDescription
+   */
+  getFormDescription: {
+    methodKind: "unary";
+    input: typeof AdminGetFormDescriptionRequestSchema;
+    output: typeof AdminGetFormDescriptionResponseSchema;
+  },
+  /**
+   * Describes a conference's application form in a locale it is not described in yet. A locale
+   * already described is answered `aborted` with PROBLEM_TYPE_CONFLICT.
+   *
+   * @generated from rpc rubykaigi.sponsor_app.AdminService.CreateFormDescription
+   */
+  createFormDescription: {
+    methodKind: "unary";
+    input: typeof AdminCreateFormDescriptionRequestSchema;
+    output: typeof AdminCreateFormDescriptionResponseSchema;
+  },
+  /**
+   * Replaces every writable field of a form description and renders its texts again. Moving it to
+   * a locale already described is answered `aborted` with PROBLEM_TYPE_CONFLICT.
+   *
+   * @generated from rpc rubykaigi.sponsor_app.AdminService.UpdateFormDescription
+   */
+  updateFormDescription: {
+    methodKind: "unary";
+    input: typeof AdminUpdateFormDescriptionRequestSchema;
+    output: typeof AdminUpdateFormDescriptionResponseSchema;
   },
   /**
    * Returns the signed-in staff member.
