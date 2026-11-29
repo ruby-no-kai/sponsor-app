@@ -316,7 +316,7 @@ export function ApplicationEditor({
     const label = (name: string) => t(`activerecord.attributes.contact.${name}`);
     const optional = t("sponsorships.form.optional");
     return (
-      <div className="grid gap-3 md:grid-cols-2">
+      <div className="flex flex-col gap-3">
         <form.Field name={`${prefix}.email`}>
           {(field) =>
             textInput(field, label("email"), {
