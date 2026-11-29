@@ -84,5 +84,13 @@ RSpec.describe AssetFileUploadable do
       expect(s3_client).not_to have_received(:delete_object)
       expect(SponsorEventAssetFile.exists?(file.id)).to be(true)
     end
+
+    it 'destroys the record when the S3 object cannot be reached' do
+      allow(s3_client).to receive(:delete_object).and_raise(Seahorse::Client::NetworkingError.new(Errno::ECONNRESET.new))
+      file = FactoryBot.create(:sponsor_event_asset_file)
+
+      expect { file.destroy! }.not_to raise_error
+      expect(SponsorEventAssetFile.exists?(file.id)).to be(false)
+    end
   end
 end

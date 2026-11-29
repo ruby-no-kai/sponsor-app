@@ -115,11 +115,12 @@ module AssetFileUploadable
   end
 
   #: () -> void
+  # The row is gone by now, so a failure leaves only an orphaned object and must not fail the request.
   private def destroy_s3_object
     return unless @object_key_for_cleanup
 
     s3_client.delete_object(bucket: asset_file_bucket, key: @object_key_for_cleanup)
-  rescue Aws::S3::Errors::ServiceError => e
+  rescue Aws::Errors::ServiceError, Seahorse::Client::NetworkingError => e
     Rails.logger.warn("Failed to delete S3 object #{@object_key_for_cleanup}: #{e.message}")
   end
 
