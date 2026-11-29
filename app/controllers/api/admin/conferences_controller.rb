@@ -4,6 +4,8 @@
 module Api
   module Admin
     class ConferencesController < Api::Admin::ApplicationController
+      include Api::Admin::ConferenceInputAttributes
+
       # Open to restricted staff, who see only the conferences they may manage.
       authorize :any_staff
       #: () -> Rk::SponsorApp::AdminListConferencesResponse
@@ -82,16 +84,7 @@ module Api
       # Errors::InvalidRecord on the input's fields.
       #: (Conference, Rk::SponsorApp::ConferenceInput) -> void
       private def save_input!(conference, input)
-        conference.assign_attributes(
-          **InputAttributes.slice(
-            input,
-            :name, :slug, :contact_email_address, :application_opens_at, :application_closes_at, :amendment_closes_at,
-            :event_submission_starts_at, :ticket_distribution_starts_at, :pass_retraction_disables_at, :no_plan_allowed,
-            :booth_capacity, :additional_attendees_registration_open, :hidden, :allow_restricted_access, :github_repo,
-            :github_repo_images_path, :tito_slug,
-          ),
-          tito_booth_paid_flat_discount_amount: BigDecimal(input.tito_booth_paid_flat_discount_amount),
-        )
+        conference.assign_attributes(conference_input_attributes(input))
         conference.save!
       rescue ActiveRecord::RecordNotUnique
         # Only a concurrent save gets past the slug's uniqueness validation.

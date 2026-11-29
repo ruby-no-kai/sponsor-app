@@ -5,6 +5,7 @@ package rubykaigi.sponsor_app;
 import "rubykaigi/sponsor_app/admin_announcements.proto";
 import "rubykaigi/sponsor_app/admin_booth_assignments.proto";
 import "rubykaigi/sponsor_app/admin_broadcasts.proto";
+import "rubykaigi/sponsor_app/admin_conference_templates.proto";
 import "rubykaigi/sponsor_app/admin_conferences.proto";
 import "rubykaigi/sponsor_app/admin_expense_reports.proto";
 import "rubykaigi/sponsor_app/admin_form_descriptions.proto";
@@ -54,6 +55,17 @@ service AdminService {
   // `permission_denied`. A slug another conference has is answered with
   // PROBLEM_TYPE_INVALID_RECORD.
   rpc UpdateConference(AdminUpdateConferenceRequest) returns (AdminUpdateConferenceResponse);
+
+  // Returns a conference's settings, plans and form descriptions as a template to start another
+  // conference from.
+  rpc GetConferenceTemplate(AdminGetConferenceTemplateRequest) returns (AdminGetConferenceTemplateResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+
+  // Creates a conference with the plans and form descriptions of a template, all or none.
+  // Restricted staff are answered `permission_denied`. A slug another conference has is answered
+  // with PROBLEM_TYPE_INVALID_RECORD.
+  rpc CreateConferenceFromTemplate(AdminCreateConferenceFromTemplateRequest) returns (AdminCreateConferenceFromTemplateResponse);
 
   // Returns the conference tickets that each active sponsorship of a conference receives.
   rpc GetAttendeesKeeper(AdminGetAttendeesKeeperRequest) returns (AdminGetAttendeesKeeperResponse) {

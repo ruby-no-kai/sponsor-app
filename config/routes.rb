@@ -129,6 +129,8 @@ Rails.application.routes.draw do
       rpc 'GetConference' => 'api/admin/conferences'
       rpc 'CreateConference' => 'api/admin/conferences'
       rpc 'UpdateConference' => 'api/admin/conferences'
+      rpc 'GetConferenceTemplate' => 'api/admin/conference_templates'
+      rpc 'CreateConferenceFromTemplate' => 'api/admin/conference_templates'
       rpc 'GetAttendeesKeeper' => 'api/admin/conferences'
       rpc 'ListSponsorshipTableRows' => 'api/admin/conferences'
 
