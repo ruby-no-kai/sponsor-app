@@ -13,13 +13,16 @@ import useSWR from "swr";
 import type { SWRConfiguration, SWRResponse } from "swr";
 import useSWRMutation from "swr/mutation";
 import type { SWRMutationResponse } from "swr/mutation";
+import { paths } from "../routes/paths.ts";
 import { notifyError } from "./toast.ts";
 
 // The sign-in page that brings the browser back to location afterwards.
 export function signInUrl(location: { pathname: string; search: string }): string {
   const { pathname, search } = location;
   const signIn =
-    pathname === "/admin" || pathname.startsWith("/admin/") ? "/admin/session/new" : "/session/new";
+    pathname === "/admin" || pathname.startsWith("/admin/")
+      ? paths.adminSignIn
+      : paths.sponsorSignIn;
   return `${signIn}?back_to=${encodeURIComponent(pathname + search)}`;
 }
 

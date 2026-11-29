@@ -9,8 +9,10 @@ describe("isSpaPathname", () => {
     assert.ok(isSpaPathname("/admin"));
     assert.ok(isSpaPathname("/admin/conferences"));
     assert.ok(isSpaPathname("/admin/conferences/rubykaigi2048"));
-    assert.ok(!isSpaPathname("/admin/session/new"));
-    assert.ok(!isSpaPathname("/session/new"));
+    assert.ok(isSpaPathname("/admin/session/new"));
+    assert.ok(!isSpaPathname("/admin/session/github"));
+    assert.ok(isSpaPathname("/session/new"));
+    assert.ok(!isSpaPathname("/session/claim/abc"));
   });
 
   it("matches the sponsor shell", () => {

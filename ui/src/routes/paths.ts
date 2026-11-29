@@ -5,6 +5,7 @@ import { matchPath } from "react-router";
 export const paths = {
   // Conferences
   admin: "/admin",
+  adminSignIn: "/admin/session/new",
   conferences: "/admin/conferences",
   conferenceNew: "/admin/conferences/new",
   conference: "/admin/conferences/:slug",
@@ -67,6 +68,7 @@ export const paths = {
   // Sponsor: Shell
   sponsorLanding: "/",
   sponsorConferences: "/conferences",
+  sponsorSignIn: "/session/new",
   sponsorDashboard: "/conferences/:slug/sponsorship",
 
   // Sponsor: Applications

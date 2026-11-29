@@ -47,6 +47,7 @@ const SAMPLES = [
   "/admin/conferences/rubykaigi2048/plans/12",
   "/admin/organizations/example.co.jp",
   "/admin/session/new",
+  "/admin/session/github",
   "/conferences/rubykaigi2048/sponsorship",
   "/conferences/rubykaigi2048/sponsorship/events/3/edit",
   "/conferences/rubykaigi2048/sponsorship/expense_files/3",
@@ -72,7 +73,7 @@ describe("routerFunctionSource", () => {
   it("sends anything else to Rails as it is", () => {
     assert.equal(routed("/admin", { "sec-fetch-dest": "empty" }), "/admin");
     assert.equal(routed("/admin", { "sec-fetch-dest": "document" }, "POST"), "/admin");
-    assert.equal(routed("/admin/session/new"), "/admin/session/new");
+    assert.equal(routed("/admin/session/github"), "/admin/session/github");
   });
 
   it("takes Accept for clients without Sec-Fetch-Dest", () => {
@@ -85,7 +86,7 @@ describe("routerFunctionSource", () => {
     const shell = route("/admin");
     assert.deepEqual([shell.cookies, shell.querystring], [{}, {}]);
 
-    const rails = route("/admin/session/new");
+    const rails = route("/admin/session/github");
     assert.deepEqual(Object.keys(rails.cookies), ["__Host-rk-sponsorapp2-sess"]);
     assert.deepEqual(Object.keys(rails.querystring), ["hl"]);
   });

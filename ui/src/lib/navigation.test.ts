@@ -35,11 +35,11 @@ describe("goTo", () => {
       navigator,
       BASE,
     );
-    goTo("/session/new", {}, navigator, BASE);
+    goTo("/session/claim/abc", {}, navigator, BASE);
 
     assert.deepEqual(calls, [
       "replace /conferences/rubykaigi2048/sponsorship_asset_files/42",
-      "assign /session/new",
+      "assign /session/claim/abc",
     ]);
   });
 });
