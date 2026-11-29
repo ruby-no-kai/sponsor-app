@@ -2,6 +2,7 @@ syntax = "proto3";
 
 package rubykaigi.sponsor_app;
 
+import "buf/validate/validate.proto";
 import "rubykaigi/sponsor_app/conference.proto";
 
 option ruby_package = "Rk::SponsorApp";
@@ -46,6 +47,21 @@ message SponsorViewer {
   // parameter, then remembered in a cookie.
   string locale = 4;
 }
+
+// Request for SponsorService.SendSignInLink.
+message SendSignInLinkRequest {
+  // Address of a sponsorship's primary contact.
+  string email = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.max_len = 255
+  ];
+
+  // Path on this site to return to once the link is claimed. Ignored unless it is one.
+  optional string back_to = 2 [(buf.validate.field).string.max_len = 2048];
+}
+
+// Response for SponsorService.SendSignInLink.
+message SendSignInLinkResponse {}
 
 // Request for SponsorService.SignOut.
 message SignOutRequest {}

@@ -12,6 +12,12 @@ export const router = createBrowserRouter([
     HydrateFallback: RootFallback,
     children: [
       {
+        // Outside the admin tree, as its layout needs a staff session.
+        path: paths.adminSignIn,
+        ErrorBoundary: RouteError,
+        lazy: { Component: async () => (await import("./routes/admin/SignIn.tsx")).default },
+      },
+      {
         path: paths.admin,
         lazy: { Component: async () => (await import("./routes/admin/AdminLayout.tsx")).default },
         children: [
@@ -324,6 +330,12 @@ export const router = createBrowserRouter([
                 path: paths.sponsorLanding,
                 lazy: {
                   Component: async () => (await import("./routes/sponsor/Landing.tsx")).default,
+                },
+              },
+              {
+                path: paths.sponsorSignIn,
+                lazy: {
+                  Component: async () => (await import("./routes/sponsor/SignIn.tsx")).default,
                 },
               },
               {

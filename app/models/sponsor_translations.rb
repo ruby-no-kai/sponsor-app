@@ -9,6 +9,8 @@ module SponsorTranslations
     # Shell
     'layouts.application',
     'root.index',
+    'sessions.new',
+    'sessions.create',
     'conferences.index',
     'sponsorships.show',
     'activerecord.attributes.expense_report/status',

@@ -63,6 +63,50 @@ RSpec.describe 'SponsorService viewer', type: :request do
     end
   end
 
+  describe 'SendSignInLink' do
+    let(:send_link) { connect_method('SponsorService', 'SendSignInLink') }
+    let(:sponsorship) { FactoryBot.create(:sponsorship) }
+    let(:email) { sponsorship.contact.email }
+
+    before { ActionMailer::Base.deliveries.clear }
+
+    it 'emails a link that signs the contact in and returns to back_to' do
+      response_message = connect_call(send_link, Rk::SponsorApp::SendSignInLinkRequest.new(email:, back_to: '/conferences/rk26/sponsorship/edit'))
+
+      expect(response_message).to eq(Rk::SponsorApp::SendSignInLinkResponse.new)
+      expect(ActionMailer::Base.deliveries.sole.to).to eq([email])
+      token = SessionToken.find_by!(email:)
+      expect(ActionMailer::Base.deliveries.sole.body.encoded).to include(token.handle)
+
+      get claim_user_session_path(handle: token.handle)
+      expect(response).to redirect_to('/conferences/rk26/sponsorship/edit')
+      expect(session[:sponsorship_ids]).to eq([sponsorship.id])
+    end
+
+    it 'forgets a back_to that leads off-site' do
+      connect_call(send_link, Rk::SponsorApp::SendSignInLinkRequest.new(email:, back_to: '///evil.invalid/'))
+
+      expect(session[:back_to]).to be_nil
+    end
+
+    it 'answers not_found in the viewer language for an address no sponsorship lists' do
+      https! # The locale cookie is Secure.
+      connect_call(connect_method('SponsorService', 'SetLocale'), Rk::SponsorApp::SetLocaleRequest.new(locale: 'ja'))
+      error = connect_call(send_link, Rk::SponsorApp::SendSignInLinkRequest.new(email: 'nobody@sponsor.invalid'))
+
+      expect(error).to have_attributes(code: 'not_found')
+      expect(problem_type_of(error)).to eq('not-found')
+      expect(error.message).to eq(I18n.t('sessions.create.no_email_found', locale: :ja))
+      expect(ActionMailer::Base.deliveries).to be_empty
+    end
+
+    it 'answers invalid_argument without an address' do
+      error = connect_call(send_link, Rk::SponsorApp::SendSignInLinkRequest.new)
+
+      expect(bad_request_of(error).field_violations.map(&:field)).to eq(['email'])
+    end
+  end
+
   describe 'SignOut' do
     let(:sign_out) { connect_method('SponsorService', 'SignOut') }
     let(:sign_out_request) { Rk::SponsorApp::SignOutRequest.new }

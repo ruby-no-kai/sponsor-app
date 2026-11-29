@@ -6,9 +6,8 @@ import { useT } from "../../lib/i18n.tsx";
 import { useGoTo } from "../../lib/navigation.ts";
 import { useRpc } from "../../lib/rpc.ts";
 import { useDocumentTitle } from "../../lib/title.ts";
+import { paths } from "../paths.ts";
 import { applicationPath, landingRedirect } from "./shellRedirects.ts";
-
-const SIGN_IN_PATH = "/session/new";
 
 export default function Landing() {
   const t = useT();
@@ -38,7 +37,7 @@ export default function Landing() {
       {conferences.length === 0 ? (
         <div className="flex flex-col items-center gap-4 text-center">
           <Text>{t("root.index.no_open_applications")}</Text>
-          <LinkButton href={SIGN_IN_PATH} variant="primary">
+          <LinkButton href={paths.sponsorSignIn} variant="primary">
             {t("root.index.login")}
           </LinkButton>
         </div>
@@ -63,7 +62,7 @@ export default function Landing() {
             <Text variant="heading" as="h2">
               {t("root.index.already_a_sponsor")}
             </Text>
-            <LinkButton href={SIGN_IN_PATH} variant="primary">
+            <LinkButton href={paths.sponsorSignIn} variant="primary">
               {t("root.index.login")}
             </LinkButton>
           </section>

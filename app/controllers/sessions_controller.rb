@@ -2,6 +2,8 @@
 # frozen_string_literal: true
 
 class SessionsController < ApplicationController
+  include BackToPath
+
   #: () -> void
   def new
   end
@@ -55,11 +57,7 @@ class SessionsController < ApplicationController
 
   #: () -> void
   private def set_back_to
-    if params[:back_to]
-      uri = Addressable::URI.parse(params[:back_to])
-      if uri && uri.host.nil? && uri.scheme.nil? && uri.path.start_with?('/')
-        session[:back_to] = params[:back_to]
-      end
-    end
+    back_to = safe_back_to(params[:back_to])
+    session[:back_to] = back_to if back_to
   end
 end

@@ -305,7 +305,7 @@ To add an SPA screen:
 - The expense report editor (`ui/src/routes/expense_report/`) serves both areas. `AdminExpenseReport.tsx` and `sponsor/ExpenseReport.tsx` give it a `role`, an `ExpenseRpc` adapter (`expenseRpc.ts`) over the AdminService or SponsorService methods, and an `EditorText` (`text.ts`): the sponsor reads the `expense_reports.show.editor` texts through `useT()`, the staff area its English table in `adminText.ts`. A new editor text goes into both locale files, `PLAIN_KEYS` and that table.
 - A check the SPA runs before sending reads its rule (a limit, pattern or allowed values) from the Input's `buf.validate` options with `getOption(<Input>Schema.field.<fieldName>, field)` and `field` from `ui/src/gen/buf/validate/validate_pb.ts`, so the `.proto` stays the one place the rule is set (`REASON_MAX_LENGTH` in `ui/src/routes/sponsor/passesView.ts`, `FORM_LOCALES` in `ui/src/routes/admin/formDescriptionForm.ts`).
 - A read that asks Tito on every call, such as `SponsorService.ListPassRedemptions`, passes `{revalidateOnFocus: false}` to `useRpc` and never polls.
-- An RPC answering `unauthenticated` sends the browser to the Rails sign-in page, which brings it back afterwards. RPCs are same-origin and need no CSRF token.
+- An RPC answering `unauthenticated` sends the browser to the SPA sign-in page, `/admin/session/new` or `/session/new`, with `back_to`. Signing in itself stays in Rails: GitHub sign-in starts at `/admin/session/github`, and the link `SponsorService.SendSignInLink` emails is claimed at `/session/claim/:handle`, each returning to `back_to`. RPCs are same-origin and need no CSRF token.
 - A screen showing what a background job moves on, such as a broadcast's status, passes `useRpc` a `refreshInterval` function that polls until the job is done (`refreshIntervalFor` in `ui/src/routes/admin/broadcastView.ts`).
 - A group of fields two forms share is one form field holding an object, rendered by a controlled component that reads the errors below it with `errorsUnder` from `ui/src/lib/fieldErrors.ts` and sets `data-field` on each input (`ui/src/routes/admin/RecipientFilterFields.tsx`).
 - Navigate from code with `useGoTo()` from `ui/src/lib/navigation.ts`. It navigates in place only to a path in `paths.ts` and loads any other as a page, where the router would render its NotFound instead of the HAML page.
@@ -333,7 +333,7 @@ The staff area is English only. The sponsor tree shows Rails' own locale texts, 
 
 ### Authentication Backdoor
 
-In development, visit http://sponsor-app.localhost:1355/admin/session/new and use the "Development Backdoor" form to sign in without GitHub OAuth. It returns to the `back_to` path when there is one, as the SPA's sign-in redirect sets. Sign in on http://sponsor-app-rails.localhost:1355 separately to use the HAML pages there.
+In development, visit http://sponsor-app.localhost:1355/admin/session/new and use the "Development backdoor" form to sign in without GitHub OAuth. The form posts without a CSRF token, which the action accepts only from a page on the same origin. It returns to the `back_to` path when there is one, as the SPA's sign-in redirect sets. Sign in on http://sponsor-app-rails.localhost:1355 separately to use the HAML pages there.
 
 ### Email Testing
 

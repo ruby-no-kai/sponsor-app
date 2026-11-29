@@ -68,6 +68,7 @@ Rails.application.routes.draw do
 
     resource :session, only: %i(new destroy) do
       get :rise, as: :rise
+      get :github
       post :backdoor
     end
   end
@@ -261,6 +262,7 @@ Rails.application.routes.draw do
 
       # Viewer
       rpc 'GetViewer' => 'api/sponsor/viewer'
+      rpc 'SendSignInLink' => 'api/sponsor/viewer'
       rpc 'SignOut' => 'api/sponsor/viewer'
     end
 

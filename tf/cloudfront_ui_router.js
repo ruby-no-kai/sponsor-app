@@ -1,6 +1,7 @@
 // Generated from ui/src/routes/paths.ts by ui/vite/cloudfront-router.ts. Run `mise run gen`.
 var SPA_PATHS = [
   /^\/admin\/*$/i,
+  /^\/admin\/session\/new\/*$/i,
   /^\/admin\/conferences\/*$/i,
   /^\/admin\/conferences\/new\/*$/i,
   /^\/admin\/conferences\/new\/template\/*$/i,
@@ -40,6 +41,7 @@ var SPA_PATHS = [
   /^\/admin\/conferences\/[^\/]+\/invoices\/*$/i,
   /^\/*$/i,
   /^\/conferences\/*$/i,
+  /^\/session\/new\/*$/i,
   /^\/conferences\/[^\/]+\/sponsorship\/*$/i,
   /^\/conferences\/[^\/]+\/sponsorship\/new\/*$/i,
   /^\/conferences\/[^\/]+\/sponsorship\/edit\/*$/i,

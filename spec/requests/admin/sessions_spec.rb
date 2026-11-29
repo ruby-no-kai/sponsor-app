@@ -138,16 +138,16 @@ RSpec.describe "GET /auth/github/callback", type: :request do
     end
   end
 
-  describe "GET /admin/session/new" do
+  describe "GET /admin/session/github" do
     it "remembers a path on this site to return to after GitHub sign-in" do
-      get '/admin/session/new', params: {proceed: 1, back_to: '/admin/conferences/rk26'}
+      get '/admin/session/github', params: {back_to: '/admin/conferences/rk26'}
 
       expect(response).to redirect_to('/auth/github')
       expect(session[:back_to]).to eq('/admin/conferences/rk26')
     end
 
     it "forgets a back_to that leads off-site" do
-      get '/admin/session/new', params: {proceed: 1, back_to: '//evil.invalid/'}
+      get '/admin/session/github', params: {back_to: '//evil.invalid/'}
 
       expect(session[:back_to]).to be_nil
     end
@@ -181,6 +181,28 @@ RSpec.describe "GET /auth/github/callback", type: :request do
 
         expect(response).to redirect_to('/')
       end
+    end
+
+    it "accepts a post without a CSRF token from a page on this site" do
+      ActionController::Base.allow_forgery_protection = true
+      post '/admin/session/backdoor', params: {login: 'dev'}, headers: {'Sec-Fetch-Site' => 'same-origin', 'Origin' => 'http://www.example.com'}
+
+      expect(session[:staff_id]).to eq(Staff.find_by!(login: 'dev').id)
+    ensure
+      ActionController::Base.allow_forgery_protection = false
+    end
+
+    it "refuses a post from another site" do
+      post '/admin/session/backdoor', params: {login: 'dev'}, headers: {'Sec-Fetch-Site' => 'cross-site'}
+
+      expect(response).to have_http_status(:forbidden)
+      expect(session[:staff_id]).to be_nil
+    end
+
+    it "refuses a post naming another origin" do
+      post '/admin/session/backdoor', params: {login: 'dev'}, headers: {'Origin' => 'https://evil.invalid'}
+
+      expect(response).to have_http_status(:forbidden)
     end
 
     it "is not found outside development" do

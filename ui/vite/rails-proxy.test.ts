@@ -62,10 +62,10 @@ describe("destinationOf", () => {
   it("proxies paths the SPA does not render", () => {
     for (const url of [
       "/admin/conferences/rubykaigi2048/sponsors_yml",
-      "/admin/session/new?back_to=%2Fadmin",
+      "/admin/session/github?back_to=%2Fadmin",
       "/auth/github/callback",
       "/conferences/rubykaigi2048/sponsorship_asset_files/42",
-      "/session/new",
+      "/session/claim/abc",
       "/letter_opener",
       "/vite-dev/@vite/client",
     ]) {
@@ -264,7 +264,7 @@ describe("railsProxyMiddleware", () => {
     });
     const orphan = await listen((incoming, res) => middleware(incoming, res, () => {}));
 
-    const res = await send(orphan, "GET", "/admin/session/new");
+    const res = await send(orphan, "GET", "/admin/session/github");
     await close(orphan);
 
     assert.equal(res.status, 502);
