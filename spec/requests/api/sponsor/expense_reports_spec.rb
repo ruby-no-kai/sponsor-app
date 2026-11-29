@@ -159,6 +159,17 @@ RSpec.describe 'SponsorService expense reports', type: :request do
 
         expect(connect_call(rpc, rpc_request).report.id).to eq(winner.id)
       end
+
+      it 'answers the report a concurrent call committed before the uniqueness check' do
+        winner = nil
+        allow(ExpenseReport).to receive(:create!).and_wrap_original do |create, **attributes|
+          winner = FactoryBot.create(:expense_report, sponsorship:)
+          create.call(**attributes)
+        end
+
+        expect(connect_call(rpc, rpc_request).report.id).to eq(winner&.id)
+        expect(ExpenseReport.where(sponsorship:).count).to eq(1)
+      end
     end
   end
 end

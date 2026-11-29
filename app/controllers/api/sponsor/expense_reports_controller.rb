@@ -30,8 +30,11 @@ module Api
         unless report
           begin
             report = ExpenseReport.create!(sponsorship:)
-          rescue ActiveRecord::RecordNotUnique
-            # A concurrent call started it first.
+          rescue ActiveRecord::RecordNotUnique, ActiveRecord::RecordInvalid => e
+            # A concurrent call started it first, caught by the unique index or, once that call has
+            # committed, by the uniqueness validation.
+            raise if e.is_a?(ActiveRecord::RecordInvalid) && !e.record.errors.of_kind?(:sponsorship_id, :taken)
+
             report = expense_report_of(sponsorship.reload)
           end
         end
