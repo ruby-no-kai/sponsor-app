@@ -49,9 +49,7 @@ class SessionsController < ApplicationController
 
   #: () -> void
   def destroy
-    session.delete(:sponsorship_ids)
-    session.delete(:sponsorship_id)
-    session.delete(:session_token_id)
+    [:sponsorship_ids, :sponsorship_id, :session_token_id, :email, :asset_file_ids].each { session.delete(it) }
     redirect_to '/'
   end
 
