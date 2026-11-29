@@ -40,6 +40,21 @@ RSpec.describe 'UI shell', type: :request do
     expect(response.headers['Set-Cookie']).to be_blank
   end
 
+  context 'with forgery protection on, as in production' do
+    around do |example|
+      ActionController::Base.allow_forgery_protection = true
+      example.run
+    ensure
+      ActionController::Base.allow_forgery_protection = false
+    end
+
+    it 'serves the shell without reading the session' do
+      get '/_ui/shell'
+
+      expect(response).to have_http_status(:ok)
+    end
+  end
+
   it 'answers not found while the SPA is not built' do
     stub_const('UiShellsController::SHELL_PATH', Pathname('/nonexistent.invalid/index.html'))
 
