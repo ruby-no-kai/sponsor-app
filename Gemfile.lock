@@ -229,7 +229,7 @@ GEM
       mini_portile2 (>= 2.2.0)
     jwt (3.3.0)
       base64
-    lambdakiq (2.3.0)
+    lambdakiq (2.4.0)
       activejob
       aws-sdk-sqs
       concurrent-ruby
