@@ -193,8 +193,8 @@ function Editor({
               })
             }
           </form.Field>
-          <form.Field name="contact.name">
-            {(field) => textInput(field, FIELD_LABELS.name)}
+          <form.Field name="contact.address">
+            {(field) => textInput(field, FIELD_LABELS.address)}
           </form.Field>
           <form.Field name="contact.organization">
             {(field) => textInput(field, FIELD_LABELS.organization)}
@@ -202,8 +202,8 @@ function Editor({
           <form.Field name="contact.unit">
             {(field) => textInput(field, FIELD_LABELS.unit, { description: "Optional." })}
           </form.Field>
-          <form.Field name="contact.address">
-            {(field) => textInput(field, FIELD_LABELS.address)}
+          <form.Field name="contact.name">
+            {(field) => textInput(field, FIELD_LABELS.name)}
           </form.Field>
         </div>
       </Section>
@@ -219,8 +219,8 @@ function Editor({
                 <form.Field name="alternateBillingContact.email">
                   {(field) => textInput(field, FIELD_LABELS.email, { type: "email" })}
                 </form.Field>
-                <form.Field name="alternateBillingContact.name">
-                  {(field) => textInput(field, FIELD_LABELS.name)}
+                <form.Field name="alternateBillingContact.address">
+                  {(field) => textInput(field, FIELD_LABELS.address)}
                 </form.Field>
                 <form.Field name="alternateBillingContact.organization">
                   {(field) => textInput(field, FIELD_LABELS.organization)}
@@ -228,8 +228,8 @@ function Editor({
                 <form.Field name="alternateBillingContact.unit">
                   {(field) => textInput(field, FIELD_LABELS.unit, { description: "Optional." })}
                 </form.Field>
-                <form.Field name="alternateBillingContact.address">
-                  {(field) => textInput(field, FIELD_LABELS.address)}
+                <form.Field name="alternateBillingContact.name">
+                  {(field) => textInput(field, FIELD_LABELS.name)}
                 </form.Field>
               </div>
             )
